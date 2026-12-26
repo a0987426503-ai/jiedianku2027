@@ -1,0 +1,347 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PriceDisplay from '../../../components/ui/PriceDisplay.astro';
+import FaqAccordion from '../../../components/ui/FaqAccordion.astro';
+import { getAllBrandsWithPlans, type BrandWithPlans } from '../../../lib/ssot';
+import { getBrandProfile, getBrandFaqs } from '../../../lib/content';
+import { buildBreadcrumbSchema, buildFaqPageSchema } from '../../../lib/schema';
+
+export function getStaticPaths() {
+  return getAllBrandsWithPlans().map((brand) => ({
+    params: { slug: brand.slug },
+    props: { brand },
+  }));
+}
+
+interface Props {
+  brand: BrandWithPlans;
+}
+
+const { brand } = Astro.props;
+const profile = getBrandProfile(brand.slug);
+const faqs = getBrandFaqs(brand.slug);
+const allBrands = getAllBrandsWithPlans();
+const prevBrand = allBrands.find((b) => b.rank === brand.rank - 1);
+const nextBrand = allBrands.find((b) => b.rank === brand.rank + 1);
+
+const schemas = [
+  buildBreadcrumbSchema([
+    { name: '首页', href: '/' },
+    { name: '节点品牌', href: '/providers/' },
+    { name: brand.name, href: `/providers/${brand.slug}/` },
+  ]),
+  ...(faqs.length > 0 ? [buildFaqPageSchema(faqs)] : []),
+];
+---
+
+<BaseLayout
+  title={`${brand.name}档案与套餐参考（#${brand.rank}） | 节点库2027`}
+  description={`${brand.name}归档档案：汇总 ${brand.lineType}、${brand.protocols.join('/')} 协议、${brand.planCount} 档参考套餐、计费周期说明及 ${faqs.length} 条专属常见问答。`}
+  pathname={`/providers/${brand.slug}/`}
+  schemas={schemas}
+  dateModified="2026-12-26"
+>
+  <section class="jdk-page-head">
+    <div class="jdk-container">
+      <nav class="jdk-breadcrumb" aria-label="面包屑">
+        <a href="/">首页</a><span>/</span><a href="/providers/">节点品牌</a><span>/</span><span>{brand.name}</span>
+      </nav>
+
+      <div class="jdk-profile-head">
+        <div class="jdk-profile-title-col">
+          <div class="jdk-profile-badges">
+            <span class="jdk-mono-badge">总榜 #{brand.rank}</span>
+            <span class="jdk-tag">{brand.lineType}</span>
+            {brand.protocols.map((pr) => <span class="jdk-tag">{pr}</span>)}
+          </div>
+          <h1>{brand.name} 节点与资费档案</h1>
+          {profile && <p class="jdk-answer-first">{profile.editorialLead}</p>}
+        </div>
+
+        <aside class="jdk-profile-side">
+          <dl class="jdk-spec-dl">
+            <div>
+              <dt>归档套餐</dt>
+              <dd class="jdk-mono">{brand.planCount} 档</dd>
+            </div>
+            <div>
+              <dt>邀请码</dt>
+              <dd class="jdk-mono">{brand.inviteCode}</dd>
+            </div>
+            <div>
+              <dt>公开优惠码</dt>
+              <dd>
+                {brand.promoCode ? (
+                  <button type="button" class="jdk-inline-copy" data-copy-code={brand.promoCode}>
+                    <code>{brand.promoCode}</code> 复制
+                  </button>
+                ) : '暂无公开券码'}
+              </dd>
+            </div>
+            {brand.officialUrl && (
+              <div>
+                <dt>独立主域</dt>
+                <dd class="jdk-url-wrap">
+                  <a href={brand.officialUrl} target="_blank" rel="noopener noreferrer">{brand.officialUrl}</a>
+                </dd>
+              </div>
+            )}
+            <div>
+              <dt>归档基准</dt>
+              <dd class="jdk-mono">{brand.sourceVerifiedAt}</dd>
+            </div>
+          </dl>
+
+          <a
+            href={brand.affiliateUrl}
+            target="_blank"
+            rel="nofollow sponsored noopener noreferrer"
+            class="jdk-btn jdk-btn-primary jdk-profile-cta"
+          >
+            前往 {brand.name} 服务页
+          </a>
+          <p class="jdk-footnote-note">含推广链接，实际价格与条款以服务商结算页为准。</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 套餐全表 -->
+  <section class="jdk-section">
+    <div class="jdk-container">
+      <h2 class="jdk-section-title">{brand.name} 归档参考套餐（{brand.planCount} 档）</h2>
+      {profile && <p class="jdk-prose-lead">{profile.planStructureNote}</p>}
+      <div class="jdk-table-wrap">
+        <table class="jdk-ledger-table">
+          <thead>
+            <tr>
+              <th>档位名称</th>
+              <th>计费周期</th>
+              <th>参考价格</th>
+              <th>流量配额与重置规则</th>
+              <th>参考单 GB 成本</th>
+            </tr>
+          </thead>
+          <tbody>
+            {brand.plans.map((p) => (
+              <tr>
+                <td class="jdk-strong">{p.name}</td>
+                <td>{p.pricing.billingLabel}</td>
+                <td><PriceDisplay pricing={p.pricing} /></td>
+                <td>{p.pricing.quotaLabel}</td>
+                <td class="jdk-mono">{p.pricing.costPerGbDisplay}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {brand.slug === 'huanqiuti' && (
+        <p class="jdk-footnote-note jdk-mt-sm">
+          注：本页环球梯套餐以 8折参考价为主展示并附划线原价；优惠适用与最终实付请以服务商结算页面实显为准。
+        </p>
+      )}
+    </div>
+  </section>
+
+  <!-- 特点、留意事项与适用场景 -->
+  {profile && (
+    <section class="jdk-section">
+      <div class="jdk-container jdk-three-col">
+        <div class="jdk-panel">
+          <h3>档案特点梳理</h3>
+          <ul>
+            {profile.strengths.map((s) => <li>{s}</li>)}
+          </ul>
+        </div>
+        <div class="jdk-panel">
+          <h3>选购留意事项</h3>
+          <ul>
+            {profile.considerations.map((c) => <li>{c}</li>)}
+          </ul>
+        </div>
+        <div class="jdk-panel">
+          <h3>适合参考人群</h3>
+          <ul>
+            {profile.bestFor.map((bf) => <li>{bf}</li>)}
+          </ul>
+          <div class="jdk-tag-row">
+            {profile.scenarioTags.map((t) => <span class="jdk-tag">{t}</span>)}
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- 专属 FAQ -->
+  <section class="jdk-section">
+    <div class="jdk-container">
+      <h2 class="jdk-section-title">{brand.name} 常见问答（{faqs.length} 条）</h2>
+      <p class="jdk-section-sub">围绕该服务商真实套餐结构、计费周期与协议参数整理的独立问答。</p>
+      <FaqAccordion items={faqs} openFirst={true} />
+    </div>
+  </section>
+
+  <!-- 上下档案导航 -->
+  <section class="jdk-section">
+    <div class="jdk-container jdk-pager">
+      <div>
+        {prevBrand ? <a href={`/providers/${prevBrand.slug}/`}>← 上一家：#{prevBrand.rank} {prevBrand.name}</a> : <a href="/providers/">← 返回品牌库</a>}
+      </div>
+      <div>
+        <a href={`/tools/compare/?a=${brand.slug}`}>与其他品牌对比</a>
+      </div>
+      <div>
+        {nextBrand ? <a href={`/providers/${nextBrand.slug}/`}>下一家：#{nextBrand.rank} {nextBrand.name} →</a> : <a href="/rankings/">返回综合总榜 →</a>}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .jdk-profile-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.75fr);
+    gap: 28px;
+    align-items: start;
+  }
+  .jdk-profile-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .jdk-mono-badge {
+    font-family: var(--jdk-font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    background: var(--jdk-ink);
+    color: #fff;
+    border-radius: var(--jdk-radius-xs);
+  }
+  .jdk-profile-side {
+    background: var(--jdk-surface);
+    border: 1px solid var(--jdk-border-strong);
+    border-top: 3px solid var(--jdk-accent);
+    border-radius: var(--jdk-radius-sm);
+    padding: 16px;
+    min-width: 0;
+  }
+  .jdk-spec-dl {
+    margin: 0 0 14px;
+    display: grid;
+    gap: 10px;
+  }
+  .jdk-spec-dl > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed var(--jdk-border);
+    font-size: 0.86rem;
+  }
+  .jdk-spec-dl dt {
+    color: var(--jdk-ink-muted);
+    flex-shrink: 0;
+  }
+  .jdk-spec-dl dd {
+    margin: 0;
+    text-align: right;
+    color: var(--jdk-ink);
+    overflow-wrap: anywhere;
+  }
+  .jdk-inline-copy {
+    border: 1px dashed var(--jdk-bronze);
+    background: var(--jdk-bronze-wash);
+    color: var(--jdk-bronze);
+    padding: 2px 7px;
+    border-radius: var(--jdk-radius-xs);
+    font-size: 0.78rem;
+    cursor: pointer;
+  }
+  .jdk-profile-cta {
+    width: 100%;
+    justify-content: center;
+    min-height: 40px;
+  }
+  .jdk-section {
+    padding-top: 32px;
+  }
+  .jdk-section-title {
+    margin: 0 0 8px;
+    font-family: var(--jdk-font-display);
+    font-size: 1.3rem;
+  }
+  .jdk-section-sub,
+  .jdk-prose-lead {
+    margin: 0 0 14px;
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: var(--jdk-ink-secondary);
+  }
+  .jdk-strong {
+    font-weight: 600;
+    color: var(--jdk-ink);
+  }
+  .jdk-mt-sm {
+    margin-top: 10px;
+  }
+  .jdk-three-col {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .jdk-panel {
+    background: var(--jdk-surface);
+    border: 1px solid var(--jdk-border);
+    border-radius: var(--jdk-radius-sm);
+    padding: 18px;
+    min-width: 0;
+  }
+  .jdk-panel h3 {
+    margin: 0 0 10px;
+    font-size: 1rem;
+    color: var(--jdk-ink);
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--jdk-border);
+  }
+  .jdk-panel ul {
+    margin: 0;
+    padding-left: 18px;
+    display: grid;
+    gap: 7px;
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: var(--jdk-ink-secondary);
+  }
+  .jdk-tag-row {
+    margin-top: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .jdk-pager {
+    padding-top: 18px;
+    border-top: 1px solid var(--jdk-border);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 0.88rem;
+  }
+  .jdk-pager a {
+    color: var(--jdk-accent);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .jdk-pager a:hover {
+    text-decoration: underline;
+  }
+  @media (max-width: 900px) {
+    .jdk-profile-head,
+    .jdk-three-col {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

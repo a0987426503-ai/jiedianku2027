@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { buildBreadcrumbSchema } from '../../lib/schema';
+
+const schemas = [
+  buildBreadcrumbSchema([
+    { name: '首页', href: '/' },
+    { name: '收录与排序口径', href: '/methodology/' },
+  ]),
+];
+---
+
+<BaseLayout
+  title="收录与排序口径 — 档案标准与价格展示说明 | 节点库2027"
+  description="说明节点库2027 的品牌收录范围、综合推荐排序构成、年付月均换算方法以及归档参考价的使用边界。"
+  pathname="/methodology/"
+  schemas={schemas}
+>
+  <section class="jdk-page-head">
+    <div class="jdk-container">
+      <nav class="jdk-breadcrumb" aria-label="面包屑">
+        <a href="/">首页</a><span>/</span><span>收录与排序口径</span>
+      </nav>
+      <h1>收录与排序口径说明</h1>
+      <p class="jdk-page-lead">这里说明编辑台如何维护这份跨商家的标本式档案：既把固定展示顺序讲透，也把折算单价的算式摊在明面。</p>
+    </div>
+  </section>
+
+  <section class="jdk-section">
+    <div class="jdk-container jdk-prose">
+      <h2>一、编号顺序如何产生</h2>
+      <p>
+        图鉴总榜中的一至二十号属于既定编排队列：头部一至三号及中段七至九号依照建库规则固定落位；四至六号与十至二十号则在首次成库时执行一次洗牌并长期写入锁文件，确保翻阅首页、档案卡与双商对比页时序号前后吻合。这套序号方便读者按册定位，不能用来代替实时测速排行；若您的首要诉求是压低预算或追求单位流量便宜度，请直接跳去<a href="/pricing/">资费对比账本</a>切换排序方式。
+      </p>
+
+      <h2>二、账面标价与周期换算约定</h2>
+      <ul>
+        <li><strong>快照时间边界：</strong>当前刊载的全部档位出自 2026-12 归档抄录，实付账单、续费条件与节点权益一律以目标平台付款页实显数值为准。</li>
+        <li><strong>长期包优先折合月支出：</strong>跨一整年付清的方案会把总价除以十二摆在主位，同时小字注明一次结清的年费总额，防止把折算价误读成按月续订。</li>
+        <li><strong>两种流量池绝不混算：</strong>写明整年共享总额的弹性年付档，不会强行劈成十二份月额度；买断型永久有效流量包也不参与月均支出折算。</li>
+        <li><strong>关于券后测算口径：</strong>仅第一顺位的环球梯附带统一八折参考值并保留划线原标，其余十九家全部维持账面原额，不套用统一系数。</li>
+      </ul>
+
+      <h2>三、编辑克制与缺项处理</h2>
+      <p>
+        凡是缺少可溯源记录的节点总数、延迟毫秒数、流媒体解锁列表或运营年限，编辑台宁可留白也不杜撰填满。同样，仅持有推广注册入口而未见独立无参主域的商家，账本只原样留存原始入口，绝不私自截断域名冒充官方主页。
+      </p>
+
+      <h2>四、给首次阅读者的核查节奏</h2>
+      <p>
+        浏览新商家的稳妥顺序通常是：先看周期是否支持小额月付试水 → 再核对客户端核心能不能直读所列协议 → 最后在付款前核查券码是否仍处于可用状态。遵循这一三步检查，往往比盯着宣传海报上的速率口号更有实效。
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .jdk-section {
+    padding-top: 28px;
+  }
+  .jdk-prose h2 {
+    margin: 24px 0 10px;
+    font-family: var(--jdk-font-display);
+    font-size: 1.25rem;
+  }
+  .jdk-prose h2:first-child {
+    margin-top: 0;
+  }
+  .jdk-prose p,
+  .jdk-prose li {
+    font-size: 0.94rem;
+    line-height: 1.8;
+    color: var(--jdk-ink-secondary);
+  }
+  .jdk-prose ul {
+    padding-left: 20px;
+    display: grid;
+    gap: 8px;
+  }
+</style>

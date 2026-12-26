@@ -1,0 +1,200 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { buildBreadcrumbSchema } from '../../../lib/schema';
+
+const schemas = [
+  buildBreadcrumbSchema([
+    { name: '首页', href: '/' },
+    { name: '实用工具', href: '/tools/' },
+    { name: '单 GB 成本计算器', href: '/tools/cost-calculator/' },
+  ]),
+];
+---
+
+<BaseLayout
+  title="单 GB 成本计算器 — 区分年付月均与全年总量 | 节点库2027"
+  description="输入任意套餐金额、流量额度与计费周期，实时计算月均成本及每 GB 参考单价，避免将全年共用总量误看作每月流量。"
+  pathname="/tools/cost-calculator/"
+  schemas={schemas}
+>
+  <section class="jdk-page-head">
+    <div class="jdk-container">
+      <nav class="jdk-breadcrumb" aria-label="面包屑">
+        <a href="/">首页</a><span>/</span><a href="/tools/">实用工具</a><span>/</span><span>单 GB 成本计算器</span>
+      </nav>
+      <h1>单 GB 成本与月均价计算器</h1>
+      <p class="jdk-page-lead">用于快速核算任意套餐的实际每 GB 成本。年付方案自动展示折合月均价；全年共用总量套餐保持真实年总量计算，不折算月流量。</p>
+    </div>
+  </section>
+
+  <section class="jdk-section">
+    <div class="jdk-container jdk-calc-grid">
+      <form class="jdk-calc-panel" id="jdk-calc-form">
+        <label class="jdk-field">
+          <span>计费与重置模式</span>
+          <select id="calc-mode">
+            <option value="monthly">月付（每月重置流量）</option>
+            <option value="annual_monthly_reset">年付（每月重置流量）</option>
+            <option value="annual_pool">年付（全年共用总流量）</option>
+            <option value="onetime">一次性买断（不限时）</option>
+          </select>
+        </label>
+        <label class="jdk-field">
+          <span>套餐标价（人民币元）</span>
+          <input type="number" id="calc-price" min="0.01" step="0.01" value="96" />
+        </label>
+        <label class="jdk-field">
+          <span id="calc-gb-label">标称流量额度（GB）</span>
+          <input type="number" id="calc-gb" min="1" step="1" value="60" />
+        </label>
+        <label class="jdk-field">
+          <span>折扣系数（选填，1 表示原价，0.8 表示 8折）</span>
+          <input type="number" id="calc-factor" min="0.1" max="1" step="0.05" value="1" />
+        </label>
+      </form>
+
+      <div class="jdk-calc-output" aria-live="polite">
+        <div class="jdk-out-block">
+          <span class="jdk-out-label">折后实际总价</span>
+          <strong class="jdk-out-val" id="out-total">¥96</strong>
+        </div>
+        <div class="jdk-out-block">
+          <span class="jdk-out-label">周期有效总流量</span>
+          <strong class="jdk-out-val" id="out-gb">60 GB</strong>
+        </div>
+        <div class="jdk-out-block">
+          <span class="jdk-out-label">折合月均费用</span>
+          <strong class="jdk-out-val" id="out-monthly">¥96/月</strong>
+        </div>
+        <div class="jdk-out-block">
+          <span class="jdk-out-label">参考单 GB 成本</span>
+          <strong class="jdk-out-val jdk-out-accent" id="out-pergb">¥1.60/GB</strong>
+        </div>
+        <p class="jdk-footnote-note" id="out-note">提示：请结合节点流量倍率与自身月度用量综合评估。</p>
+      </div>
+    </div>
+
+    <div class="jdk-container" style="margin-top:26px;">
+      <article class="jdk-tool-guide">
+        <h2>三种常见算式举例（帮助核对账单陷阱）</h2>
+        <div class="jdk-example-grid">
+          <div class="jdk-example-card">
+            <h3>按月刷新型年包</h3>
+            <p>假设整年付清 120 元且每月重新给足 80 GB，则全年可用总额度为 960 GB，折合每月花费 10 元、每 GB 成本约 ¥0.125。</p>
+          </div>
+          <div class="jdk-example-card">
+            <h3>整年共享弹性池</h3>
+            <p>假设整年付清 99 元但一年内共用 70 GB，则总流量依旧是 70 GB（不可劈成月额度），折算月费为 8.25 元、每 GB 约 ¥1.41。</p>
+          </div>
+          <div class="jdk-example-card">
+            <h3>一次性买断备包</h3>
+            <p>假设 169 元买断 120 GB 且不设到期清零，则适合差旅应急或低频留存，不应强行除以 12 去和周期订阅混比。</p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .jdk-tool-guide {
+    background: var(--jdk-surface);
+    border: 1px solid var(--jdk-border);
+    border-radius: var(--jdk-radius-sm);
+    padding: 20px;
+  }
+  .jdk-tool-guide h2 {
+    margin: 0 0 12px;
+    font-family: var(--jdk-font-display);
+    font-size: 1.12rem;
+  }
+  .jdk-example-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .jdk-example-card {
+    background: var(--jdk-canvas);
+    border: 1px solid var(--jdk-border);
+    border-radius: var(--jdk-radius-xs);
+    padding: 14px;
+  }
+  .jdk-example-card h3 {
+    margin: 0 0 6px;
+    font-size: 0.94rem;
+    color: var(--jdk-accent);
+  }
+  .jdk-example-card p {
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.68;
+    color: var(--jdk-ink-secondary);
+  }
+  @media (max-width: 720px) {
+    .jdk-example-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .jdk-section {
+    padding-top: 28px;
+  }
+  .jdk-calc-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+  }
+  .jdk-calc-panel,
+  .jdk-calc-output {
+    background: var(--jdk-surface);
+    border: 1px solid var(--jdk-border-strong);
+    border-top: 3px solid var(--jdk-accent);
+    border-radius: var(--jdk-radius-sm);
+    padding: 20px;
+    display: grid;
+    gap: 14px;
+    min-width: 0;
+  }
+  .jdk-field {
+    display: grid;
+    gap: 6px;
+    font-size: 0.86rem;
+    color: var(--jdk-ink-secondary);
+  }
+  .jdk-field input,
+  .jdk-field select {
+    min-height: 40px;
+    padding: 6px 10px;
+    border: 1px solid var(--jdk-border-strong);
+    border-radius: var(--jdk-radius-xs);
+    background: var(--jdk-canvas);
+    color: var(--jdk-ink);
+    font-family: var(--jdk-font-mono);
+    font-size: 0.94rem;
+  }
+  .jdk-out-block {
+    padding-bottom: 10px;
+    border-bottom: 1px dashed var(--jdk-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .jdk-out-label {
+    font-size: 0.88rem;
+    color: var(--jdk-ink-muted);
+  }
+  .jdk-out-val {
+    font-family: var(--jdk-font-mono);
+    font-size: 1.2rem;
+    color: var(--jdk-ink);
+  }
+  .jdk-out-accent {
+    color: var(--jdk-accent);
+  }
+  @media (max-width: 720px) {
+    .jdk-calc-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

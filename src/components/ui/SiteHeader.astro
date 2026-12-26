@@ -1,0 +1,260 @@
+---
+import BrandLogo from '../brand/BrandLogo.astro';
+import { NAV_ITEMS } from '../../lib/ssot';
+
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+
+function isActive(href: string): boolean {
+  if (href === '/') return currentPath === '/';
+  return currentPath === href || currentPath.startsWith(href);
+}
+---
+
+<header class="jdk-masthead" data-site-header>
+  <div class="jdk-container jdk-masthead-inner">
+    <a href="/" class="jdk-masthead-brand" aria-label="节点库2027 首页">
+      <BrandLogo variant="light" compact={true} />
+    </a>
+
+    <nav class="jdk-nav-desktop" aria-label="主导航">
+      <ul class="jdk-nav-list">
+        {NAV_ITEMS.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class:list={['jdk-nav-link', { 'is-active': isActive(item.href) }]}
+              aria-current={isActive(item.href) ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="jdk-masthead-actions">
+      <a
+        href="/search/"
+        class:list={['jdk-search-trigger', { 'is-active': isActive('/search/') }]}
+        aria-label="站内检索"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.5-3.5" stroke-linecap="round" />
+        </svg>
+        <span class="jdk-search-label">检索</span>
+      </a>
+
+      <button
+        type="button"
+        class="jdk-drawer-toggle"
+        aria-expanded="false"
+        aria-controls="jdk-mobile-drawer"
+        aria-label="展开导航菜单"
+        data-drawer-toggle
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="jdk-mobile-drawer" class="jdk-mobile-drawer" hidden data-mobile-drawer>
+    <nav aria-label="移动端主导航" class="jdk-container jdk-mobile-nav-inner">
+      <ul class="jdk-mobile-nav-list">
+        {NAV_ITEMS.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class:list={['jdk-mobile-nav-link', { 'is-active': isActive(item.href) }]}
+              aria-current={isActive(item.href) ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+        <li>
+          <a
+            href="/search/"
+            class:list={['jdk-mobile-nav-link', { 'is-active': isActive('/search/') }]}
+            aria-current={isActive('/search/') ? 'page' : undefined}
+          >
+            站内检索
+          </a>
+        </li>
+      </ul>
+      <div class="jdk-mobile-sub-links">
+        <a href="/topics/">专题索引</a>
+        <a href="/methodology/">评测方法论</a>
+        <a href="/disclosure/">推广披露</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .jdk-masthead {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--jdk-surface);
+    border-bottom: 1px solid var(--jdk-border);
+  }
+  .jdk-masthead-inner {
+    height: 62px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .jdk-masthead-brand {
+    text-decoration: none;
+    color: inherit;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+  }
+  .jdk-nav-desktop {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-width: 0;
+    justify-content: center;
+  }
+  .jdk-nav-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .jdk-nav-link {
+    display: inline-flex;
+    align-items: center;
+    height: 62px;
+    padding: 0 12px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--jdk-ink-secondary);
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: color 0.15s ease, border-color 0.15s ease;
+  }
+  .jdk-nav-link:hover {
+    color: var(--jdk-accent);
+  }
+  .jdk-nav-link.is-active {
+    color: var(--jdk-accent);
+    border-bottom-color: var(--jdk-accent);
+    font-weight: 600;
+  }
+  .jdk-masthead-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .jdk-search-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 36px;
+    padding: 0 12px;
+    border: 1px solid var(--jdk-border);
+    border-radius: var(--jdk-radius-sm);
+    background: var(--jdk-canvas);
+    color: var(--jdk-ink);
+    font-size: 0.875rem;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .jdk-search-trigger:hover,
+  .jdk-search-trigger.is-active {
+    border-color: var(--jdk-accent);
+    color: var(--jdk-accent);
+  }
+  .jdk-drawer-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--jdk-border);
+    border-radius: var(--jdk-radius-sm);
+    background: var(--jdk-canvas);
+    color: var(--jdk-ink);
+    cursor: pointer;
+  }
+  .jdk-mobile-drawer {
+    background: var(--jdk-surface);
+    border-top: 1px solid var(--jdk-border);
+    border-bottom: 1px solid var(--jdk-border-strong);
+    max-height: calc(100vh - 62px);
+    overflow-y: auto;
+  }
+  .jdk-mobile-nav-inner {
+    padding-top: 12px;
+    padding-bottom: 18px;
+  }
+  .jdk-mobile-nav-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 2px;
+  }
+  .jdk-mobile-nav-link {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 12px;
+    border-left: 3px solid transparent;
+    color: var(--jdk-ink);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+  .jdk-mobile-nav-link.is-active {
+    border-left-color: var(--jdk-accent);
+    background: var(--jdk-accent-wash);
+    color: var(--jdk-accent);
+  }
+  .jdk-mobile-sub-links {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--jdk-border);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding-left: 12px;
+    font-size: 0.85rem;
+  }
+  .jdk-mobile-sub-links a {
+    color: var(--jdk-ink-muted);
+    text-decoration: none;
+  }
+  @media (max-width: 920px) {
+    .jdk-nav-desktop {
+      display: none;
+    }
+    .jdk-search-label {
+      display: none;
+    }
+    .jdk-search-trigger {
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      justify-content: center;
+    }
+    .jdk-drawer-toggle {
+      display: inline-flex;
+    }
+  }
+</style>

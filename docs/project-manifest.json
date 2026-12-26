@@ -1,0 +1,100 @@
+{
+  "project": "节点库2027",
+  "domain": "jiedianku2027.top",
+  "canonicalOrigin": "https://jiedianku2027.top/",
+  "phase": "TASK_01",
+  "directive": {
+    "file": "最高指令_20261223_最终交付后ZIP备份与冗余清理永久规则更新完整版.txt",
+    "bytes": 498298,
+    "totalLines": 4312,
+    "nonEmptyLines": 3309,
+    "sha256": "CB58058055A719561B228841FF5C124F90EC59B6AA581110FB815348CD7B6C33"
+  },
+  "siteDna": {
+    "archetype": "Archival Atlas & Specimen Ledger (档案式跨境节点与资费检索图鉴)",
+    "cssPrefix": "--jdk-",
+    "palette": {
+      "canvas": "#F2F4F0",
+      "surface": "#FBFCFA",
+      "tray": "#E6EAE3",
+      "border": "#CFD6CA",
+      "ink": "#16201C",
+      "inkSecondary": "#3E4D46",
+      "inkMuted": "#5A6860",
+      "accent": "#1E5B43",
+      "accentHover": "#14402F",
+      "accentSecondary": "#8C5A2B",
+      "footerBg": "#12201A"
+    },
+    "fontStyle": "Noto Serif SC display + HarmonyOS Sans SC / PingFang SC / Microsoft YaHei body + Cascadia Mono / Consolas tabular data",
+    "radiusStyle": "sharp architectural 2-3px index ledger"
+  },
+  "rulesEnabled": {
+    "brandDisplayRestraint": true,
+    "noSingleBrandHeroBanner": true,
+    "noBrandTopicNav": true,
+    "noRepeatedCommercialBoxes": true,
+    "zeroInternalProdExposure": true,
+    "independentArticlesAndFaqNav": true,
+    "footerSectionsMin": 7,
+    "footerSectionsPlanned": 8,
+    "telegramHandle": "@swbl1100",
+    "telegramUrl": "https://t.me/swbl1100",
+    "bannedOldTelegram": "@ace668811",
+    "hideRssSitemapForeground": true,
+    "huanqiutiOnly80PctDiscount": true,
+    "othersRealOriginalPrice": true,
+    "ban15CnyHuanqiutiPlan": true,
+    "batchSizeRule": 50,
+    "pilotArticlesRequiredBeforeBatch": 10,
+    "plannedArticlesTotal": 200,
+    "faqsPerArticle": 10,
+    "faqsPerBrandMin": 10,
+    "faqAnswerMinHanChars": 50,
+    "originalityThresholds": {
+      "normal": 0.10,
+      "ranking_pricing_index": 0.15,
+      "brand_archive": 0.20,
+      "visual_template": 0.10
+    },
+    "zipBackupCleanupOnlyAfterFinalSitePass": true
+  },
+  "pageTypeRegistry": {
+    "/": "normal",
+    "/rankings/": "ranking_pricing_index",
+    "/pricing/": "ranking_pricing_index",
+    "/providers/": "ranking_pricing_index",
+    "/providers/[slug]/": "brand_archive",
+    "/articles/": "normal",
+    "/faq/": "normal",
+    "/tools/": "normal",
+    "/tools/cost-calculator/": "normal",
+    "/tools/compare/": "normal",
+    "/tools/budget-finder/": "normal",
+    "/tools/client-matrix/": "normal",
+    "/topics/": "normal",
+    "/topics/clients/": "normal",
+    "/topics/protocols/": "normal",
+    "/topics/billing/": "normal",
+    "/topics/risks/": "normal",
+    "/methodology/": "normal",
+    "/disclosure/": "normal",
+    "/about/": "normal",
+    "/privacy/": "normal",
+    "/disclaimer/": "normal",
+    "/contact/": "normal"
+  },
+  "workflows": {
+    "A": { "owner": "subagent-workflow-a", "scope": ["docs/design-brief.md", "src/styles/**", "public/favicon.svg", "public/og-cover.svg", "src/components/brand/**"] },
+    "B": { "owner": "main+subagent-workflow-b", "scope": ["src/data/rankings.lock.json", "src/data/huanqiuti-ssot.json", "src/data/brands.json", "src/data/plans.json", "src/data/brand-profiles.json", "src/data/brand-faqs.json", "src/data/site-faqs.json", "src/lib/**", "scripts/verify-ssot.mjs", "scripts/verify-pricing.mjs"] },
+    "C": { "owner": "main+subagent-workflow-c", "scope": ["docs/articles-plan.json", "src/pages/**", "src/components/ui/**", "src/components/tools/**"] },
+    "D": { "owner": "main", "scope": ["src/components/seo/**", "public/llms.txt", "public/llms-full.txt", "scripts/qa-verify.mjs", "scripts/check-originality.mjs", "scripts/check-template-diff.mjs", "scripts/run-browser-qa.mjs", "scripts/build-zips.mjs"] }
+  },
+  "historicalCorpus": {
+    "root": "d:\\公司赞助",
+    "totalBlogDirs": 52,
+    "withDist": 47,
+    "withLocalPreviewOnly": 5,
+    "excludedNonBlogDirs": ["jiedianku2027.top", "新建文件夹"]
+  }
+}

@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { buildBreadcrumbSchema } from '../../../lib/schema';
+
+const clients = [
+  { name: 'Clash Verge Rev', os: 'Windows / macOS / Linux', core: 'Mihomo (Clash Meta)', proto: 'VLESS / Trojan / SS / Hysteria 2', note: '适合桌面端规则分流与订阅管理，导入前需确认服务商导出 Mihomo 订阅格式。' },
+  { name: 'FlClash / Clash Mi', os: 'Android / Windows / macOS', core: 'Mihomo', proto: 'VLESS / Trojan / SS / Hysteria 2', note: '跨平台界面统一，移动端使用前注意开启省电白名单并核对 TUN 权限。' },
+  { name: 'v2rayN', os: 'Windows / Linux / macOS', core: 'Xray / sing-box', proto: 'VLESS / Trojan / SS', note: '老牌桌面工具，参数可见度高，适合需要手动检查核心版本的用户。' },
+  { name: 'v2rayNG', os: 'Android', core: 'Xray', proto: 'VLESS / Trojan / SS', note: 'Android 端轻量方案，关注系统后台保活与分应用代理设定。' },
+  { name: 'Shadowrocket（小火箭）', os: 'iOS / iPadOS', core: '闭源独立实现', proto: 'VLESS / Trojan / SS / Hysteria 2', note: 'iOS 常用订阅工具，通过外区 App Store 获取，支持多种常见订阅格式。' },
+  { name: 'Stash', os: 'iOS / macOS / tvOS', core: 'Clash 规则兼容', proto: 'VLESS / Trojan / SS / Hysteria 2', note: '适合习惯 YAML 规则集与 Apple 多端同步的用户。' },
+  { name: 'sing-box', os: '全平台', core: 'sing-box', proto: 'VLESS / Trojan / SS / Hysteria 2', note: '现代通用内核，配置结构严谨，订阅导出时留意 JSON 格式匹配。' },
+  { name: 'Hiddify / Karing', os: '多平台', core: 'sing-box', proto: 'VLESS / Trojan / SS / Hysteria 2', note: '面向入门用户的整合前端，减少手写配置负担。' },
+  { name: 'OpenClash', os: 'OpenWrt 路由器', core: 'Mihomo', proto: 'VLESS / Trojan / SS', note: '适合软路由整网分流，部署前留意路由器闪存与 DNS 转发设置。' },
+];
+
+const schemas = [
+  buildBreadcrumbSchema([
+    { name: '首页', href: '/' },
+    { name: '实用工具', href: '/tools/' },
+    { name: '客户端与协议速查', href: '/tools/client-matrix/' },
+  ]),
+];
+---
+
+<BaseLayout
+  title="客户端与协议速查矩阵 — 桌面与移动端兼容说明 | 节点库2027"
+  description="整理 Clash Verge Rev、v2rayN、Shadowrocket、Stash、sing-box 与 OpenClash 等客户端的公开协议支持概况与选购核对提示。"
+  pathname="/tools/client-matrix/"
+  schemas={schemas}
+>
+  <section class="jdk-page-head">
+    <div class="jdk-container">
+      <nav class="jdk-breadcrumb" aria-label="面包屑">
+        <a href="/">首页</a><span>/</span><a href="/tools/">实用工具</a><span>/</span><span>客户端与协议速查</span>
+      </nav>
+      <h1>客户端与协议速查矩阵</h1>
+      <p class="jdk-page-lead">下表按各客户端公开文档的一般能力整理，供选择订阅格式时参考。具体服务商的客户端适配与订阅转换请以服务商文档实际说明为准。</p>
+    </div>
+  </section>
+
+  <section class="jdk-section">
+    <div class="jdk-container">
+      <div class="jdk-table-wrap">
+        <table class="jdk-ledger-table">
+          <thead>
+            <tr>
+              <th>客户端</th>
+              <th>常见系统</th>
+              <th>内核 / 类型</th>
+              <th>常见公开协议</th>
+              <th>使用留意事项</th>
+            </tr>
+          </thead>
+          <tbody>
+            {clients.map((c) => (
+              <tr>
+                <td class="jdk-strong">{c.name}</td>
+                <td>{c.os}</td>
+                <td class="jdk-mono">{c.core}</td>
+                <td class="jdk-mono">{c.proto}</td>
+                <td>{c.note}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="jdk-footnote-note jdk-mt-sm">
+        回到 <a href="/providers/">20 家服务商档案</a> 查看各服务商当前记录的协议标识（VLESS / Trojan）。
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .jdk-section {
+    padding-top: 26px;
+  }
+  .jdk-strong {
+    font-weight: 600;
+    color: var(--jdk-ink);
+  }
+  .jdk-mt-sm {
+    margin-top: 12px;
+  }
+</style>

@@ -1,0 +1,906 @@
+@import "./tokens.css";
+
+/**
+ * 节点库2027 (https://jiedianku2027.top/)
+ * Global Stylesheet — Archival Atlas & Specimen Ledger
+ *
+ * Strictly zero overflow-x masking on html/body.
+ * Zero loud commercial alert boxes.
+ * All utility classes use the `.jdk-` namespace.
+ */
+
+/* ---- Minimal Architectural Reset ---- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  background-color: var(--jdk-canvas);
+  color: var(--jdk-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--jdk-canvas);
+  color: var(--jdk-ink);
+  font-family: var(--jdk-font-sans);
+  font-size: var(--jdk-text-base);
+  line-height: var(--jdk-leading-normal);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+main {
+  flex: 1 0 auto;
+  width: 100%;
+  min-width: 0;
+}
+
+/* ---- Media Safety ---- */
+img,
+picture,
+video,
+canvas,
+iframe {
+  max-width: 100%;
+}
+
+img,
+picture,
+video {
+  height: auto;
+  display: block;
+}
+
+svg {
+  max-width: 100%;
+}
+
+/* ---- Base Typography & Links ---- */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+  color: var(--jdk-ink);
+  font-family: var(--jdk-font-display);
+  font-weight: 700;
+  line-height: var(--jdk-leading-tight);
+  letter-spacing: -0.01em;
+  overflow-wrap: break-word;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--jdk-accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: color var(--jdk-dur-fast) var(--jdk-ease),
+    border-color var(--jdk-dur-fast) var(--jdk-ease),
+    background-color var(--jdk-dur-fast) var(--jdk-ease);
+}
+
+a:hover {
+  color: var(--jdk-accent-hover);
+}
+
+code,
+kbd,
+samp,
+pre {
+  font-family: var(--jdk-font-mono);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+/* ---- Accessible Focus Ring ---- */
+:focus-visible {
+  outline: 2px solid var(--jdk-accent);
+  outline-offset: 2px;
+  border-radius: var(--jdk-radius-xs);
+}
+
+/* ---- Skip Link & Screen Reader Only ---- */
+.jdk-skip-link {
+  position: fixed;
+  top: -120px;
+  left: 14px;
+  z-index: var(--jdk-z-skip);
+  padding: 0.625rem 1rem;
+  background-color: var(--jdk-accent);
+  color: var(--jdk-surface);
+  font-size: var(--jdk-text-sm);
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid var(--jdk-accent-hover);
+  border-radius: var(--jdk-radius-sm);
+  box-shadow: var(--jdk-shadow-popover);
+}
+
+.jdk-skip-link:focus,
+.jdk-skip-link:focus-visible {
+  top: 12px;
+  color: var(--jdk-surface);
+  outline: 2px solid var(--jdk-ink);
+  outline-offset: 2px;
+}
+
+.jdk-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---- Containers & Sections ---- */
+.jdk-container {
+  width: 100%;
+  max-width: var(--jdk-container-max);
+  margin-inline: auto;
+  padding-inline: 14px;
+  min-width: 0;
+}
+
+@media (min-width: 480px) {
+  .jdk-container {
+    padding-inline: 20px;
+  }
+}
+
+@media (min-width: 768px) {
+  .jdk-container {
+    padding-inline: 28px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .jdk-container {
+    padding-inline: 32px;
+  }
+}
+
+.jdk-container-narrow {
+  width: 100%;
+  max-width: 860px;
+  margin-inline: auto;
+  padding-inline: 14px;
+  min-width: 0;
+}
+
+@media (min-width: 480px) {
+  .jdk-container-narrow {
+    padding-inline: 20px;
+  }
+}
+
+.jdk-section {
+  padding-block: clamp(2rem, 1.5rem + 2.2vw, 3.75rem);
+  min-width: 0;
+}
+
+.jdk-section-tight {
+  padding-block: clamp(1.25rem, 1rem + 1vw, 2rem);
+  min-width: 0;
+}
+
+/* ---- Flex / Grid Zero-Overflow Primitives ---- */
+.jdk-grid,
+.jdk-grid-2,
+.jdk-grid-3,
+.jdk-grid-4 {
+  display: grid;
+  gap: var(--jdk-space-4);
+  min-width: 0;
+}
+
+.jdk-grid > *,
+.jdk-grid-2 > *,
+.jdk-grid-3 > *,
+.jdk-grid-4 > *,
+.jdk-flex > *,
+.jdk-cluster > *,
+.jdk-stack > * {
+  min-width: 0;
+}
+
+.jdk-flex {
+  display: flex;
+  min-width: 0;
+}
+
+.jdk-cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--jdk-space-2);
+  min-width: 0;
+}
+
+.jdk-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--jdk-space-4);
+  min-width: 0;
+}
+
+@media (min-width: 640px) {
+  .jdk-grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .jdk-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 768px) {
+  .jdk-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .jdk-grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .jdk-grid-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* ---- Archival Rules & Kicker Labels ---- */
+.jdk-rule {
+  border: 0;
+  border-top: var(--jdk-rule-hairline);
+  margin-block: var(--jdk-space-6);
+}
+
+.jdk-rule-strong {
+  border: 0;
+  border-top: var(--jdk-rule-strong-line);
+  margin-block: var(--jdk-space-6);
+}
+
+.jdk-rule-dashed {
+  border: 0;
+  border-top: 1px dashed var(--jdk-border-strong);
+  margin-block: var(--jdk-space-6);
+}
+
+.jdk-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--jdk-font-mono);
+  font-size: var(--jdk-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--jdk-accent);
+  line-height: 1.2;
+}
+
+.jdk-kicker::before {
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 2px;
+  background-color: var(--jdk-accent);
+  flex-shrink: 0;
+}
+
+.jdk-kicker-bronze {
+  color: var(--jdk-bronze);
+}
+
+.jdk-kicker-bronze::before {
+  background-color: var(--jdk-bronze);
+}
+
+/* ---- Architectural Specimen Cards ---- */
+.jdk-card {
+  background-color: var(--jdk-surface);
+  border: var(--jdk-rule-hairline);
+  border-radius: var(--jdk-radius-sm);
+  padding: clamp(1rem, 0.85rem + 0.6vw, 1.5rem);
+  box-shadow: var(--jdk-shadow-ledger);
+  min-width: 0;
+}
+
+.jdk-card-tray {
+  background-color: var(--jdk-tray);
+  border: var(--jdk-rule-hairline);
+  border-radius: var(--jdk-radius-sm);
+  padding: clamp(1rem, 0.85rem + 0.6vw, 1.5rem);
+  min-width: 0;
+}
+
+.jdk-card-ledger {
+  background-color: var(--jdk-surface);
+  border: var(--jdk-rule-hairline);
+  border-top: var(--jdk-rule-accent);
+  border-radius: var(--jdk-radius-xs);
+  padding: clamp(1rem, 0.85rem + 0.6vw, 1.5rem);
+  min-width: 0;
+}
+
+/* ---- Buttons ---- */
+.jdk-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 38px;
+  padding: 0.5rem 1rem;
+  font-family: var(--jdk-font-sans);
+  font-size: var(--jdk-text-sm);
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+  white-space: nowrap;
+  border: 1px solid var(--jdk-border-strong);
+  border-radius: var(--jdk-radius-sm);
+  background-color: var(--jdk-surface);
+  color: var(--jdk-ink);
+  cursor: pointer;
+  transition: background-color var(--jdk-dur-fast) var(--jdk-ease),
+    border-color var(--jdk-dur-fast) var(--jdk-ease),
+    color var(--jdk-dur-fast) var(--jdk-ease);
+}
+
+.jdk-btn:hover {
+  background-color: var(--jdk-tray);
+  border-color: var(--jdk-ink-muted);
+  color: var(--jdk-ink);
+}
+
+.jdk-btn:disabled,
+.jdk-btn[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.jdk-btn-primary {
+  background-color: var(--jdk-accent);
+  border-color: var(--jdk-accent);
+  color: var(--jdk-surface);
+}
+
+.jdk-btn-primary:hover {
+  background-color: var(--jdk-accent-hover);
+  border-color: var(--jdk-accent-hover);
+  color: var(--jdk-surface);
+}
+
+.jdk-btn-ghost {
+  background-color: transparent;
+  border-color: var(--jdk-border);
+  color: var(--jdk-ink-secondary);
+}
+
+.jdk-btn-ghost:hover {
+  background-color: var(--jdk-accent-wash);
+  border-color: var(--jdk-accent);
+  color: var(--jdk-accent-hover);
+}
+
+.jdk-btn-bronze {
+  background-color: var(--jdk-bronze-wash);
+  border-color: rgba(140, 90, 43, 0.45);
+  color: var(--jdk-bronze);
+}
+
+.jdk-btn-bronze:hover {
+  background-color: var(--jdk-bronze);
+  border-color: var(--jdk-bronze);
+  color: var(--jdk-surface);
+}
+
+.jdk-btn-sm {
+  min-height: 32px;
+  padding: 0.3125rem 0.7rem;
+  font-size: var(--jdk-text-xs);
+}
+
+/* ---- Index Tags / Specimen Labels ---- */
+.jdk-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.5rem;
+  font-family: var(--jdk-font-sans);
+  font-size: var(--jdk-text-xs);
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--jdk-ink-secondary);
+  background-color: var(--jdk-tray);
+  border: 1px solid var(--jdk-border);
+  border-radius: var(--jdk-radius-xs);
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.jdk-tag-accent {
+  color: var(--jdk-accent);
+  background-color: var(--jdk-accent-wash);
+  border-color: rgba(30, 91, 67, 0.28);
+}
+
+.jdk-tag-bronze {
+  color: var(--jdk-bronze);
+  background-color: var(--jdk-bronze-wash);
+  border-color: rgba(140, 90, 43, 0.3);
+}
+
+.jdk-tag-ok {
+  color: var(--jdk-ok);
+  background-color: var(--jdk-ok-wash);
+  border-color: rgba(27, 107, 74, 0.28);
+}
+
+.jdk-tag-warn {
+  color: var(--jdk-warn);
+  background-color: var(--jdk-warn-wash);
+  border-color: rgba(143, 96, 24, 0.28);
+}
+
+.jdk-tag-err {
+  color: var(--jdk-err);
+  background-color: var(--jdk-err-wash);
+  border-color: rgba(154, 52, 52, 0.28);
+}
+
+/* ---- Ledger Tables (Scrollable on 320px) ---- */
+.jdk-table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  background-color: var(--jdk-surface);
+  border: var(--jdk-rule-hairline);
+  border-radius: var(--jdk-radius-sm);
+}
+
+.jdk-ledger-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--jdk-text-sm);
+  line-height: 1.5;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+
+.jdk-ledger-table thead {
+  background-color: var(--jdk-tray);
+  border-bottom: 1px solid var(--jdk-border-strong);
+}
+
+.jdk-ledger-table th {
+  padding: 0.7rem 0.875rem;
+  font-family: var(--jdk-font-sans);
+  font-size: var(--jdk-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--jdk-ink-secondary);
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+
+.jdk-ledger-table td {
+  padding: 0.75rem 0.875rem;
+  border-bottom: var(--jdk-rule-hairline);
+  color: var(--jdk-ink);
+  vertical-align: top;
+}
+
+.jdk-ledger-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.jdk-ledger-table tbody tr:hover {
+  background-color: var(--jdk-row-hover);
+}
+
+.jdk-ledger-table .is-num {
+  text-align: right;
+  font-family: var(--jdk-font-mono);
+  white-space: nowrap;
+}
+
+.jdk-ledger-table .is-rank {
+  width: 3.25rem;
+  font-family: var(--jdk-font-mono);
+  font-weight: 600;
+  color: var(--jdk-ink-muted);
+  white-space: nowrap;
+}
+
+/* ---- Tabular Price Typography ---- */
+.jdk-price-main {
+  font-family: var(--jdk-font-mono);
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.1875rem);
+  font-weight: 700;
+  color: var(--jdk-ink);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.jdk-price-sub {
+  display: block;
+  font-family: var(--jdk-font-mono);
+  font-size: var(--jdk-text-xs);
+  color: var(--jdk-ink-muted);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
+}
+
+.jdk-price-strike {
+  font-family: var(--jdk-font-mono);
+  font-size: var(--jdk-text-xs);
+  color: var(--jdk-ink-muted);
+  text-decoration: line-through;
+  text-decoration-color: var(--jdk-bronze);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ---- Native <details>/<summary> FAQ Accordion ---- */
+.jdk-faq-list {
+  display: flex;
+  flex-direction: column;
+  border-top: var(--jdk-rule-strong-line);
+  border-bottom: var(--jdk-rule-hairline);
+  background-color: var(--jdk-surface);
+}
+
+.jdk-faq-item {
+  border-bottom: var(--jdk-rule-hairline);
+  background-color: var(--jdk-surface);
+  min-width: 0;
+}
+
+.jdk-faq-item:last-child {
+  border-bottom: 0;
+}
+
+.jdk-faq-item > summary {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.95rem 1rem;
+  font-family: var(--jdk-font-sans);
+  font-size: var(--jdk-text-base);
+  font-weight: 600;
+  line-height: 1.48;
+  color: var(--jdk-ink);
+  cursor: pointer;
+  list-style: none;
+  overflow-wrap: anywhere;
+  transition: background-color var(--jdk-dur-fast) var(--jdk-ease),
+    color var(--jdk-dur-fast) var(--jdk-ease);
+}
+
+.jdk-faq-item > summary::-webkit-details-marker {
+  display: none;
+}
+
+.jdk-faq-item > summary::marker {
+  content: "";
+}
+
+.jdk-faq-item > summary::after {
+  content: "";
+  width: 0.52rem;
+  height: 0.52rem;
+  margin-top: 0.45rem;
+  margin-inline-end: 0.2rem;
+  flex-shrink: 0;
+  border-right: 1.6px solid var(--jdk-accent);
+  border-bottom: 1.6px solid var(--jdk-accent);
+  transform: rotate(45deg);
+  transition: transform var(--jdk-dur-base) var(--jdk-ease);
+}
+
+.jdk-faq-item[open] > summary {
+  background-color: var(--jdk-tray);
+  color: var(--jdk-accent-hover);
+}
+
+.jdk-faq-item[open] > summary::after {
+  transform: rotate(-135deg);
+  margin-top: 0.6rem;
+}
+
+.jdk-faq-item > summary:hover {
+  background-color: var(--jdk-row-hover);
+}
+
+.jdk-faq-answer {
+  padding: 0.95rem 1rem 1.15rem;
+  font-size: 0.9375rem;
+  line-height: var(--jdk-leading-relaxed);
+  color: var(--jdk-ink-secondary);
+  border-top: var(--jdk-rule-hairline);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  min-width: 0;
+}
+
+.jdk-faq-answer > p + p {
+  margin-top: 0.65rem;
+}
+
+/* ---- Editorial Answer-First Strip & Restrained Disclosure Footnote ---- */
+.jdk-answer-first {
+  background-color: var(--jdk-surface);
+  border: var(--jdk-rule-hairline);
+  border-left: 3px solid var(--jdk-accent);
+  border-radius: var(--jdk-radius-xs);
+  padding: 1rem 1.125rem;
+  font-size: 0.96875rem;
+  line-height: var(--jdk-leading-relaxed);
+  color: var(--jdk-ink);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  min-width: 0;
+}
+
+.jdk-footnote-note {
+  display: block;
+  padding: 0.65rem 0.875rem;
+  font-size: var(--jdk-text-xs);
+  line-height: 1.6;
+  color: var(--jdk-ink-muted);
+  background-color: var(--jdk-tray);
+  border-left: 2px solid var(--jdk-border-strong);
+  border-radius: var(--jdk-radius-xs);
+  overflow-wrap: anywhere;
+}
+
+.jdk-footnote-note a {
+  color: var(--jdk-ink-secondary);
+  text-decoration: underline;
+}
+
+.jdk-footnote-note a:hover {
+  color: var(--jdk-accent);
+}
+
+/* ---- Long-Form Prose Styling ---- */
+.jdk-prose {
+  max-width: var(--jdk-prose-max);
+  font-size: var(--jdk-text-base);
+  line-height: var(--jdk-leading-relaxed);
+  color: var(--jdk-ink);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  min-width: 0;
+}
+
+.jdk-prose > * + * {
+  margin-top: 1.15em;
+}
+
+.jdk-prose h2 {
+  margin-top: 2.1em;
+  padding-top: 0.75em;
+  border-top: var(--jdk-rule-hairline);
+  font-size: var(--jdk-text-xl);
+  line-height: var(--jdk-leading-snug);
+}
+
+.jdk-prose h3 {
+  margin-top: 1.65em;
+  font-size: var(--jdk-text-lg);
+  line-height: var(--jdk-leading-snug);
+}
+
+.jdk-prose h4 {
+  margin-top: 1.35em;
+  font-size: var(--jdk-text-md);
+  line-height: var(--jdk-leading-snug);
+}
+
+.jdk-prose ul,
+.jdk-prose ol {
+  padding-inline-start: 1.35rem;
+  margin-block: 0.9em;
+}
+
+.jdk-prose li + li {
+  margin-top: 0.42em;
+}
+
+.jdk-prose blockquote {
+  margin-inline: 0;
+  padding: 0.75rem 1rem;
+  background-color: var(--jdk-tray);
+  border-left: 2px solid var(--jdk-bronze);
+  color: var(--jdk-ink-secondary);
+  font-size: 0.95rem;
+}
+
+.jdk-prose code {
+  padding: 0.12em 0.36em;
+  font-size: 0.875em;
+  background-color: var(--jdk-tray);
+  border: 1px solid var(--jdk-border);
+  border-radius: var(--jdk-radius-xs);
+  color: var(--jdk-ink);
+  overflow-wrap: anywhere;
+}
+
+.jdk-prose pre {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 0.9rem 1rem;
+  background-color: var(--jdk-footer-bg);
+  color: var(--jdk-footer-ink);
+  border: 1px solid var(--jdk-footer-border);
+  border-radius: var(--jdk-radius-sm);
+  font-size: 0.84375rem;
+  line-height: 1.6;
+}
+
+.jdk-prose pre code {
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+.jdk-prose table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-collapse: collapse;
+  font-size: var(--jdk-text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.jdk-prose th,
+.jdk-prose td {
+  padding: 0.6rem 0.75rem;
+  border: var(--jdk-rule-hairline);
+  text-align: left;
+  vertical-align: top;
+}
+
+.jdk-prose th {
+  background-color: var(--jdk-tray);
+  font-weight: 600;
+  color: var(--jdk-ink-secondary);
+}
+
+/* ---- URL & Monospace Wrapping Utilities ---- */
+.jdk-url-wrap {
+  font-family: var(--jdk-font-mono);
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}
+
+.jdk-mono {
+  font-family: var(--jdk-font-mono);
+}
+
+.jdk-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.jdk-secondary {
+  color: var(--jdk-ink-secondary);
+}
+
+.jdk-muted {
+  color: var(--jdk-ink-muted);
+}
+
+/* ---- Status Indicator Dot ---- */
+.jdk-status-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 1px;
+  background-color: var(--jdk-ink-muted);
+  flex-shrink: 0;
+}
+
+.jdk-status-dot--ok {
+  background-color: var(--jdk-ok);
+}
+
+.jdk-status-dot--warn {
+  background-color: var(--jdk-warn);
+}
+
+.jdk-status-dot--err {
+  background-color: var(--jdk-err);
+}
+
+/* ---- Form Controls (for quick-finder & tools) ---- */
+.jdk-input,
+.jdk-select {
+  width: 100%;
+  min-height: 38px;
+  padding: 0.45rem 0.75rem;
+  font-size: var(--jdk-text-sm);
+  color: var(--jdk-ink);
+  background-color: var(--jdk-surface);
+  border: 1px solid var(--jdk-border-strong);
+  border-radius: var(--jdk-radius-sm);
+  transition: border-color var(--jdk-dur-fast) var(--jdk-ease),
+    box-shadow var(--jdk-dur-fast) var(--jdk-ease);
+}
+
+.jdk-input::placeholder {
+  color: var(--jdk-ink-muted);
+}
+
+.jdk-input:hover,
+.jdk-select:hover {
+  border-color: var(--jdk-accent);
+}
+
+.jdk-input:focus-visible,
+.jdk-select:focus-visible {
+  outline: 2px solid var(--jdk-accent);
+  outline-offset: 1px;
+  border-color: var(--jdk-accent);
+}
+
+/* ---- Print Cleanliness ---- */
+@media print {
+  body {
+    background: #ffffff;
+    color: #000000;
+  }
+  .jdk-skip-link {
+    display: none;
+  }
+  .jdk-table-wrap {
+    overflow: visible;
+    border-color: #999999;
+  }
+}

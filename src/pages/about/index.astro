@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getSiteStats } from '../../lib/ssot';
+import { getFaqStats } from '../../lib/content';
+import { buildBreadcrumbSchema } from '../../lib/schema';
+
+const stats = getSiteStats();
+const faqStats = getFaqStats();
+
+const schemas = [
+  buildBreadcrumbSchema([
+    { name: '首页', href: '/' },
+    { name: '关于本站', href: '/about/' },
+  ]),
+];
+---
+
+<BaseLayout
+  title="关于节点库2027 — 档案式选型参考站点简介"
+  description="了解节点库2027 的定位、数据收录规模、内容整理原则与联系渠道。"
+  pathname="/about/"
+  schemas={schemas}
+>
+  <section class="jdk-page-head">
+    <div class="jdk-container">
+      <nav class="jdk-breadcrumb" aria-label="面包屑">
+        <a href="/">首页</a><span>/</span><span>关于本站</span>
+      </nav>
+      <h1>关于节点库2027</h1>
+      <p class="jdk-page-lead">一个以结构化档案、统一资费口径和实用核对工具为核心的中文跨境节点选型参考站。</p>
+    </div>
+  </section>
+
+  <section class="jdk-section">
+    <div class="jdk-container jdk-prose">
+      <h2>站点定位</h2>
+      <p>
+        面对分散且计费口径不一的网络服务商宣传页，普通用户往往难以快速分辨“年付月均”与“真实月付”、“全年共用总量”与“每月重置流量”。节点库2027 希望通过统一的档案卡片、账本式表格与本地计算工具，降低基础比对成本。
+      </p>
+      <h2>当前收录规模</h2>
+      <ul>
+        <li>核心服务商独立档案：{stats.brandCount} 家</li>
+        <li>归档参考套餐记录：{stats.planCount} 档（含月付 {stats.monthlyPlanCount}、年付/弹性年付 {stats.annualPlanCount}、不限时包 {stats.onetimePlanCount}）</li>
+        <li>全站独立常见问答：{faqStats.totalUniqueFaqCount} 条（含 {faqStats.brandFaqCount} 条品牌专属问答）</li>
+        <li>本地交互工具：单 GB 成本计算器、双品牌对比、预算筛选器与客户端协议速查矩阵</li>
+      </ul>
+      <h2>边界声明</h2>
+      <p>
+        本站仅提供公开资料整理、计费换算与选型参考，不自建亦不售卖任何代理节点服务，不作无证据的性能保证。更多规则请查阅<a href="/methodology/">收录与排序口径</a>及<a href="/disclaimer/">免责声明</a>。
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .jdk-section { padding-top: 28px; }
+  .jdk-prose h2 { margin: 24px 0 10px; font-family: var(--jdk-font-display); font-size: 1.25rem; }
+  .jdk-prose h2:first-child { margin-top: 0; }
+  .jdk-prose p, .jdk-prose li { font-size: 0.94rem; line-height: 1.8; color: var(--jdk-ink-secondary); }
+  .jdk-prose ul { padding-left: 20px; display: grid; gap: 6px; }
+</style>

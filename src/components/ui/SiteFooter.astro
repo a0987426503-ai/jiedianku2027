@@ -1,0 +1,249 @@
+---
+import BrandLogo from '../brand/BrandLogo.astro';
+import { ALL_BRANDS, SITE_META } from '../../lib/ssot';
+
+const topBrands = ALL_BRANDS.slice(0, 6);
+---
+
+<footer class="jdk-footer">
+  <div class="jdk-container">
+    <div class="jdk-footer-grid">
+      <!-- 1. 品牌标识与联系 -->
+      <section class="jdk-footer-col jdk-footer-col-brand">
+        <a href="/" class="jdk-footer-logo-link" aria-label="节点库2027 首页">
+          <BrandLogo variant="dark" compact={true} />
+        </a>
+        <p class="jdk-footer-desc">
+          聚焦跨境网络服务商档案、参考资费比对、计费口径解释与客户端选型索引，坚持以可追溯来源与清晰边界辅助理性选择。
+        </p>
+        <div class="jdk-footer-tg">
+          <span class="jdk-footer-tg-label">Telegram 联系</span>
+          <a
+            href={SITE_META.telegramUrl}
+            target="_blank"
+            rel="nofollow noopener noreferrer"
+            class="jdk-footer-tg-link"
+          >
+            {SITE_META.telegramHandle}
+          </a>
+        </div>
+      </section>
+
+      <!-- 2. 榜单分类 -->
+      <section class="jdk-footer-col">
+        <h2 class="jdk-footer-heading">榜单与分类</h2>
+        <ul class="jdk-footer-links">
+          <li><a href="/rankings/">综合推荐总榜</a></li>
+          <li><a href="/rankings/#tier-monthly">月付常见方案</a></li>
+          <li><a href="/rankings/#tier-annual">年付月均对照</a></li>
+          <li><a href="/rankings/#tier-onetime">不限时流量包</a></li>
+          <li><a href="/providers/">全部 20 家档案</a></li>
+        </ul>
+      </section>
+
+      <!-- 3. 重点品牌档案（动态读取排名锁前 6 名，无专题强推） -->
+      <section class="jdk-footer-col">
+        <h2 class="jdk-footer-heading">品牌档案索引</h2>
+        <ul class="jdk-footer-links">
+          {topBrands.map((b) => (
+            <li><a href={`/providers/${b.slug}/`}>#{b.rank} {b.name}</a></li>
+          ))}
+        </ul>
+      </section>
+
+      <!-- 4. 资费与工具 -->
+      <section class="jdk-footer-col">
+        <h2 class="jdk-footer-heading">资费与决策工具</h2>
+        <ul class="jdk-footer-links">
+          <li><a href="/pricing/">套餐资费账本</a></li>
+          <li><a href="/tools/">实用工具中心</a></li>
+          <li><a href="/tools/cost-calculator/">单 GB 成本计算器</a></li>
+          <li><a href="/tools/compare/">双品牌并排对比</a></li>
+          <li><a href="/tools/budget-finder/">预算与周期筛选</a></li>
+          <li><a href="/tools/client-matrix/">客户端协议速查</a></li>
+        </ul>
+      </section>
+
+      <!-- 5. 专题知识库 -->
+      <section class="jdk-footer-col">
+        <h2 class="jdk-footer-heading">技术与选型专题</h2>
+        <ul class="jdk-footer-links">
+          <li><a href="/topics/">专题索引总览</a></li>
+          <li><a href="/topics/clients/">客户端与设备选型</a></li>
+          <li><a href="/topics/protocols/">线路类型与协议基础</a></li>
+          <li><a href="/topics/billing/">计费周期与流量规则</a></li>
+          <li><a href="/topics/risks/">订阅避坑与风险清单</a></li>
+        </ul>
+      </section>
+
+      <!-- 6. 阅读与问答 -->
+      <section class="jdk-footer-col">
+        <h2 class="jdk-footer-heading">阅读与问答服务</h2>
+        <ul class="jdk-footer-links">
+          <li><a href="/articles/">文章目录</a></li>
+          <li><a href="/faq/">常见问答中心</a></li>
+          <li><a href="/search/">站内全文检索</a></li>
+          <li><a href="/about/">关于本站</a></li>
+          <li><a href="/methodology/">收录与排序口径</a></li>
+        </ul>
+      </section>
+
+      <!-- 7. 规范与声明 -->
+      <section class="jdk-footer-col">
+        <h2 class="jdk-footer-heading">合规与联系</h2>
+        <ul class="jdk-footer-links">
+          <li><a href="/disclosure/">推广合作披露</a></li>
+          <li><a href="/contact/">联系与信息更正</a></li>
+          <li><a href="/privacy/">隐私说明</a></li>
+          <li><a href="/disclaimer/">免责声明</a></li>
+        </ul>
+      </section>
+
+      <!-- 8. 口径与版权 -->
+      <section class="jdk-footer-col jdk-footer-col-note">
+        <h2 class="jdk-footer-heading">数据与版权说明</h2>
+        <p class="jdk-footer-note-text">
+          本站综合总榜包含业务推荐排序与固定名次规则，非独立第三方测速名次；套餐数据基于 2026-12 归档参考口径整理，实际计费周期与结算金额以各服务商官方结算页为准。
+        </p>
+        <p class="jdk-footer-note-text">
+          站内部分外部服务链接为推广链接，注册可能带来合作收益；编辑内容与商业推广已作清晰区分。
+        </p>
+      </section>
+    </div>
+
+    <div class="jdk-footer-bottom">
+      <div class="jdk-footer-copy">
+        © 2026 {SITE_META.name}（{SITE_META.domain}） · 独立整理的跨境节点与资费档案图鉴
+      </div>
+      <div class="jdk-footer-bottom-meta">
+        <span>数据归档口径：{SITE_META.dataBaseline}</span>
+        <span>·</span>
+        <a href={SITE_META.telegramUrl} target="_blank" rel="nofollow noopener noreferrer">
+          TG: {SITE_META.telegramHandle}
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .jdk-footer {
+    margin-top: 64px;
+    background: var(--jdk-footer-bg);
+    color: var(--jdk-footer-ink);
+    border-top: 3px solid var(--jdk-accent);
+    padding: 48px 0 28px;
+  }
+  .jdk-footer-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 28px 24px;
+  }
+  .jdk-footer-col {
+    min-width: 0;
+  }
+  .jdk-footer-logo-link {
+    display: inline-flex;
+    text-decoration: none;
+    margin-bottom: 12px;
+  }
+  .jdk-footer-desc {
+    margin: 0 0 14px;
+    font-size: 0.85rem;
+    line-height: 1.65;
+    color: var(--jdk-footer-muted);
+  }
+  .jdk-footer-tg {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    border: 1px solid var(--jdk-footer-border);
+    border-radius: var(--jdk-radius-xs);
+    background: var(--jdk-footer-surface);
+    font-size: 0.82rem;
+  }
+  .jdk-footer-tg-label {
+    color: var(--jdk-footer-muted);
+  }
+  .jdk-footer-tg-link {
+    font-family: var(--jdk-font-mono);
+    color: var(--jdk-footer-ink);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .jdk-footer-tg-link:hover {
+    text-decoration: underline;
+  }
+  .jdk-footer-heading {
+    margin: 0 0 12px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--jdk-footer-ink);
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--jdk-footer-border);
+  }
+  .jdk-footer-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+  }
+  .jdk-footer-links a {
+    color: var(--jdk-footer-muted);
+    text-decoration: none;
+    font-size: 0.86rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+  .jdk-footer-links a:hover {
+    color: var(--jdk-footer-ink);
+    text-decoration: underline;
+  }
+  .jdk-footer-note-text {
+    margin: 0 0 10px;
+    font-size: 0.81rem;
+    line-height: 1.6;
+    color: var(--jdk-footer-muted);
+  }
+  .jdk-footer-bottom {
+    margin-top: 36px;
+    padding-top: 18px;
+    border-top: 1px solid var(--jdk-footer-border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 20px;
+    font-size: 0.82rem;
+    color: var(--jdk-footer-muted);
+  }
+  .jdk-footer-bottom-meta {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .jdk-footer-bottom-meta a {
+    color: var(--jdk-footer-ink);
+    text-decoration: none;
+    font-family: var(--jdk-font-mono);
+  }
+  @media (max-width: 960px) {
+    .jdk-footer-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px 20px;
+    }
+  }
+  @media (max-width: 520px) {
+    .jdk-footer {
+      padding: 36px 0 24px;
+    }
+    .jdk-footer-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 22px;
+    }
+  }
+</style>

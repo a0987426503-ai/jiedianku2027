@@ -1,0 +1,209 @@
+---
+import type { BrandWithPlans } from '../../lib/ssot';
+import PriceDisplay from './PriceDisplay.astro';
+
+interface Props {
+  brand: BrandWithPlans;
+  tagline?: string;
+}
+
+const { brand, tagline } = Astro.props;
+const repPlan = brand.lowestMonthlyEquiv;
+---
+
+<article class="jdk-bcard" data-brand-slug={brand.slug} data-has-onetime={brand.hasOnetime ? '1' : '0'} data-has-monthly={brand.hasMonthly ? '1' : '0'} data-has-annual={brand.hasAnnual ? '1' : '0'}>
+  <div class="jdk-bcard-head">
+    <div class="jdk-bcard-rank-wrap">
+      <span class="jdk-bcard-rank">{String(brand.rank).padStart(2, '0')}</span>
+      <div class="jdk-bcard-title-block">
+        <h3 class="jdk-bcard-name">
+          <a href={`/providers/${brand.slug}/`}>{brand.name}</a>
+        </h3>
+        <span class="jdk-bcard-meta">{brand.lineType} · {brand.protocols.join(' / ')}</span>
+      </div>
+    </div>
+    <span class="jdk-bcard-plancount">{brand.planCount} 档方案</span>
+  </div>
+
+  {tagline && <p class="jdk-bcard-tagline">{tagline}</p>}
+
+  <div class="jdk-bcard-price-row">
+    <div class="jdk-bcard-price-label">入门月均参考</div>
+    <PriceDisplay pricing={repPlan.pricing} compact={true} />
+  </div>
+
+  <div class="jdk-bcard-specs">
+    <span>{repPlan.name}</span>
+    <span>·</span>
+    <span>{repPlan.pricing.quotaLabel}</span>
+  </div>
+
+  <div class="jdk-bcard-foot">
+    {brand.promoCode ? (
+      <button
+        type="button"
+        class="jdk-promo-copy"
+        data-copy-code={brand.promoCode}
+        title={`点击复制优惠码 ${brand.promoCode}`}
+      >
+        <span>券码</span>
+        <code>{brand.promoCode}</code>
+      </button>
+    ) : (
+      <span class="jdk-promo-none">无公开优惠码</span>
+    )}
+    <div class="jdk-bcard-actions">
+      <a href={`/providers/${brand.slug}/`} class="jdk-btn jdk-btn-ghost">查看档案</a>
+      <a
+        href={brand.affiliateUrl}
+        target="_blank"
+        rel="nofollow sponsored noopener noreferrer"
+        class="jdk-btn jdk-btn-primary"
+      >
+        前往服务商
+      </a>
+    </div>
+  </div>
+</article>
+
+<style>
+  .jdk-bcard {
+    background: var(--jdk-surface);
+    border: 1px solid var(--jdk-border);
+    border-top: 2px solid var(--jdk-border-strong);
+    border-radius: var(--jdk-radius-sm);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+  }
+  .jdk-bcard:hover {
+    border-top-color: var(--jdk-accent);
+  }
+  .jdk-bcard-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    min-width: 0;
+  }
+  .jdk-bcard-rank-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .jdk-bcard-rank {
+    font-family: var(--jdk-font-mono);
+    font-size: 0.9rem;
+    font-weight: 700;
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--jdk-tray);
+    color: var(--jdk-ink);
+    border: 1px solid var(--jdk-border);
+    border-radius: var(--jdk-radius-xs);
+    flex-shrink: 0;
+  }
+  .jdk-bcard-title-block {
+    min-width: 0;
+  }
+  .jdk-bcard-name {
+    margin: 0;
+    font-family: var(--jdk-font-display);
+    font-size: 1.08rem;
+    line-height: 1.25;
+  }
+  .jdk-bcard-name a {
+    color: var(--jdk-ink);
+    text-decoration: none;
+  }
+  .jdk-bcard-name a:hover {
+    color: var(--jdk-accent);
+  }
+  .jdk-bcard-meta {
+    display: block;
+    margin-top: 2px;
+    font-size: 0.78rem;
+    color: var(--jdk-ink-muted);
+    overflow-wrap: anywhere;
+  }
+  .jdk-bcard-plancount {
+    font-family: var(--jdk-font-mono);
+    font-size: 0.74rem;
+    color: var(--jdk-ink-secondary);
+    background: var(--jdk-canvas);
+    border: 1px solid var(--jdk-border);
+    padding: 2px 6px;
+    border-radius: var(--jdk-radius-xs);
+    white-space: nowrap;
+  }
+  .jdk-bcard-tagline {
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: var(--jdk-ink-secondary);
+    overflow-wrap: anywhere;
+  }
+  .jdk-bcard-price-row {
+    padding: 10px 12px;
+    background: var(--jdk-canvas);
+    border-left: 3px solid var(--jdk-accent);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .jdk-bcard-price-label {
+    font-size: 0.72rem;
+    color: var(--jdk-ink-muted);
+    letter-spacing: 0.03em;
+  }
+  .jdk-bcard-specs {
+    font-size: 0.78rem;
+    color: var(--jdk-ink-muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    overflow-wrap: anywhere;
+  }
+  .jdk-bcard-foot {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px dashed var(--jdk-border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .jdk-promo-copy {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 8px;
+    min-height: 32px;
+    font-size: 0.76rem;
+    border: 1px dashed var(--jdk-bronze);
+    background: var(--jdk-bronze-wash);
+    color: var(--jdk-bronze);
+    border-radius: var(--jdk-radius-xs);
+    cursor: pointer;
+  }
+  .jdk-promo-copy code {
+    font-family: var(--jdk-font-mono);
+    font-weight: 700;
+  }
+  .jdk-promo-none {
+    font-size: 0.76rem;
+    color: var(--jdk-ink-muted);
+  }
+  .jdk-bcard-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+</style>

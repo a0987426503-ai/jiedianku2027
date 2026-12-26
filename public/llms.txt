@@ -1,0 +1,65 @@
+# 节点库2027 (jiedianku2027.top)
+
+> 面向中文用户的代理服务与节点选购参考站，基于统一归档参考口径（2026-12）整理 20 个核心品牌的公开信息、套餐定价框架、线路与协议特征、客户端兼容及风险避坑要点。
+
+## 站点口径说明
+- 数据口径：归档参考口径（2026-12）。价格与套餐仅作横向参考，实际结账金额以各服务商实时页面为准。
+- 折扣政策：仅第 1 名「环球梯」按 80% 参考折后价展示（`huanqiuti_80pct_reference`）；其余 19 个品牌均按原价展示（`original_price_only`）。
+- 套餐口径：不收录已失效或非现行口径下的 15 元套餐作为现行方案。
+- 商务与反馈联系：Telegram `@swbl1100`
+- 声明：本站含推广合作链接，详请参阅披露说明页面；不作绝对化承诺或虚构实时测速数据。
+
+## 主要页面路由
+- [首页](https://jiedianku2027.top/) — 站点定位、精选参考、工具入口与专题导航
+- [综合排行](https://jiedianku2027.top/rankings/) — 20 个核心品牌固定排序参考榜
+- [服务商列表](https://jiedianku2027.top/providers/) — 品牌档案、线路标签、协议支持与优惠口径总览
+- [套餐价格](https://jiedianku2027.top/pricing/) — 归档口径下的套餐与价格对照视图
+- [文章目录](https://jiedianku2027.top/articles/) — 选购指南、品牌参考、客户端与避坑文章索引
+- [常见问题](https://jiedianku2027.top/faq/) — 计费、线路、客户端、安全与数据口径解答
+
+## 实用工具
+- [工具总览](https://jiedianku2027.top/tools/) — 交互式选购辅助工具入口
+- [年度成本计算器](https://jiedianku2027.top/tools/cost-calculator/) — 测算月付/季付/年付与单 GB 参考成本
+- [品牌横向对比](https://jiedianku2027.top/tools/compare/) — 并排对照线路、协议、价格口径与套餐数量
+- [预算匹配工具](https://jiedianku2027.top/tools/budget-finder/) — 按月度预算、用量与偏好筛选参考品牌
+- [客户端兼容矩阵](https://jiedianku2027.top/tools/client-matrix/) — 核对常见客户端对协议与平台的支持情况
+
+## 知识专题
+- [专题总览](https://jiedianku2027.top/topics/) — 四大核心评估专题导航
+- [客户端与分流专题](https://jiedianku2027.top/topics/clients/) — Clash Verge Rev、Shadowrocket、Mihomo、sing-box 等配置要点
+- [线路与协议专题](https://jiedianku2027.top/topics/protocols/) — IEPL、IPLC、BGP 与 VLESS、Trojan、Hysteria2 解析
+- [计费与预算专题](https://jiedianku2027.top/topics/billing/) — 周期换算、流量倍率、折扣口径与总成本评估
+- [风险与避坑专题](https://jiedianku2027.top/topics/risks/) — 试错策略、退款边界、订阅防护与迁移预案
+
+## 站点说明与合规
+- [方法论](https://jiedianku2027.top/methodology/) — 排序规则、数据采集口径与更新原则
+- [推广披露](https://jiedianku2027.top/disclosure/) — 合作链接说明与编辑独立性声明
+- [关于我们](https://jiedianku2027.top/about/) — 站点定位与维护说明
+- [联系我们](https://jiedianku2027.top/contact/) — 勘误与联系渠道（Telegram `@swbl1100`）
+- [隐私政策](https://jiedianku2027.top/privacy/) — 数据与 Cookie 处理说明
+- [免责声明](https://jiedianku2027.top/disclaimer/) — 使用边界与风险提示
+
+## 核心品牌清单（按当前固定顺序 1–20）
+1. 环球梯 (`huanqiuti`) — IEPL 物理专线 | VLESS | 80% 参考折后价口径 | 优惠码 `HQ66`
+2. 大佬云 (`dalaoyun`) — IEPL / IPLC 专线 | VLESS | 原价口径 | 优惠码 `dly88`
+3. 云界线 (`yunjixiexian`) — IEPL 专线 | VLESS | 原价口径 | 优惠码 `yjx888`
+4. 神行加速 (`shenxingjiasu`) — IEPL / IPLC 专线 | VLESS | 原价口径 | 优惠码 `sx0077`
+5. 榴莲云 (`liulianyun`) — IEPL / IPLC 专线 | VLESS | 原价口径 | 优惠码 `ll88`
+6. 闪电鼠 (`shandianshu`) — IEPL / IPLC 专线 | VLESS | 原价口径 | 优惠码 `sds88`
+7. 闪跃 (`shanyue`) — IEPL 专线 | VLESS | 原价口径 | 优惠码 `shanyue`
+8. 极连云 (`jilianyun`) — IPLC / IEPL 专线 | Trojan / VLESS | 原价口径 | 优惠码 `JLY888`
+9. 光速云 (`guangsuyun`) — IEPL / IPLC 专线 | VLESS | 原价口径 | 优惠码 `AMM`
+10. 飞V (`feiv`) — IEPL / BGP 专线 | VLESS | 原价口径
+11. 隐形人 (`yinxingren`) — IEPL / IPLC 专线 | VLESS | 原价口径
+12. 浪网 (`langwang`) — BGP 多线 / 专线出口 | VLESS / Trojan | 原价口径
+13. 暮光加速 (`muguangjiasu`) — IPLC / BGP 专线 | VLESS | 原价口径
+14. 光年梯 (`guangnianti`) — IEPL 专线 | VLESS | 原价口径 | 优惠码 `GNT80`
+15. 速界 (`sujie`) — IEPL / IPLC 专线 | VLESS | 原价口径 | 优惠码 `sujie888`
+16. 灵动云 (`lingdongyun`) — IEPL / IPLC 专线 | VLESS / Trojan | 原价口径
+17. 梯子云 (`tiziyun`) — IEPL / IPLC 专线 | VLESS | 原价口径
+18. 边缘节点 (`bianyuanjiedian`) — IPLC / VLESS 专线 | VLESS | 原价口径 | 优惠码 `xk808`
+19. 快狸 (`kuaili`) — IPLC / 专线 | VLESS | 原价口径 | 优惠码 `kl888`
+20. 可信云 (`kexinyun`) — IPLC / IEPL 专线 | VLESS | 原价口径 | 优惠码 `kxy80`
+
+## 详细资料
+完整品牌参数、入口地址、邀请码与数据说明见：[llms-full.txt](https://jiedianku2027.top/llms-full.txt)。

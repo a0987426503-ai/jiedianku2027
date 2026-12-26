@@ -1,0 +1,97 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { ALL_TOPICS } from '../../lib/content';
+import { buildBreadcrumbSchema } from '../../lib/schema';
+
+const schemas = [
+  buildBreadcrumbSchema([
+    { name: '首页', href: '/' },
+    { name: '专题索引', href: '/topics/' },
+  ]),
+];
+---
+
+<BaseLayout
+  title="专题索引总览 — 客户端、协议、计费与风险知识库 | 节点库2027"
+  description="节点库2027 四大知识专题：覆盖客户端与设备选型、线路与协议基础、计费周期规则及订阅风险防范要点。"
+  pathname="/topics/"
+  schemas={schemas}
+>
+  <section class="jdk-page-head">
+    <div class="jdk-container">
+      <nav class="jdk-breadcrumb" aria-label="面包屑">
+        <a href="/">首页</a><span>/</span><span>专题索引</span>
+      </nav>
+      <h1>知识与选型专题总览</h1>
+      <p class="jdk-page-lead">按实际选购与使用场景拆分为四个独立专题入口，帮助用户在查看服务商档案前先建立统一的判断标准。</p>
+    </div>
+  </section>
+
+  <section class="jdk-section">
+    <div class="jdk-container jdk-topic-list">
+      {ALL_TOPICS.map((t, i) => (
+        <a href={`/topics/${t.slug}/`} class="jdk-topic-item">
+          <span class="jdk-mono jdk-topic-num">TOPIC-0{i + 1}</span>
+          <h2>{t.title}</h2>
+          <p>{t.shortDesc}</p>
+          <div class="jdk-tag-row">
+            {t.keyEntities.slice(0, 6).map((k) => <span class="jdk-tag">{k}</span>)}
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .jdk-section {
+    padding-top: 28px;
+  }
+  .jdk-topic-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .jdk-topic-item {
+    background: var(--jdk-surface);
+    border: 1px solid var(--jdk-border);
+    border-left: 3px solid var(--jdk-accent);
+    border-radius: var(--jdk-radius-sm);
+    padding: 20px;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .jdk-topic-item:hover {
+    background: var(--jdk-accent-wash);
+  }
+  .jdk-topic-num {
+    font-size: 0.76rem;
+    color: var(--jdk-bronze);
+    font-weight: 700;
+  }
+  .jdk-topic-item h2 {
+    margin: 0;
+    font-family: var(--jdk-font-display);
+    font-size: 1.2rem;
+  }
+  .jdk-topic-item p {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: var(--jdk-ink-secondary);
+  }
+  .jdk-tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: auto;
+  }
+  @media (max-width: 720px) {
+    .jdk-topic-list {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

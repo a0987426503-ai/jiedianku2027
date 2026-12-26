@@ -1,0 +1,99 @@
+---
+import type { FaqItem } from '../../lib/schema';
+
+interface ExtendedFaq extends FaqItem {
+  id?: string;
+  category?: string;
+  brandName?: string;
+}
+
+interface Props {
+  items: ExtendedFaq[];
+  openFirst?: boolean;
+}
+
+const { items, openFirst = false } = Astro.props;
+---
+
+<div class="jdk-faq-list">
+  {items.map((item, idx) => (
+    <details class="jdk-faq-item" open={openFirst && idx === 0} data-faq-item data-faq-category={item.category || ''} data-faq-brand={item.brandName || ''}>
+      <summary class="jdk-faq-q">
+        <span class="jdk-faq-q-text">
+          {item.category && <span class="jdk-faq-cat">{item.category}</span>}
+          <span>{item.question}</span>
+        </span>
+        <span class="jdk-faq-chevron" aria-hidden="true">+</span>
+      </summary>
+      <div class="jdk-faq-answer">
+        <p>{item.answer}</p>
+      </div>
+    </details>
+  ))}
+</div>
+
+<style>
+  .jdk-faq-list {
+    border-top: 1px solid var(--jdk-border);
+  }
+  .jdk-faq-item {
+    border-bottom: 1px solid var(--jdk-border);
+    background: var(--jdk-surface);
+  }
+  .jdk-faq-q {
+    list-style: none;
+    cursor: pointer;
+    padding: 14px 16px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--jdk-ink);
+  }
+  .jdk-faq-q::-webkit-details-marker {
+    display: none;
+  }
+  .jdk-faq-q:hover {
+    background: var(--jdk-accent-wash);
+  }
+  .jdk-faq-q-text {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .jdk-faq-cat {
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 1px 6px;
+    border-radius: var(--jdk-radius-xs);
+    background: var(--jdk-tray);
+    color: var(--jdk-ink-secondary);
+    white-space: nowrap;
+  }
+  .jdk-faq-chevron {
+    font-family: var(--jdk-font-mono);
+    font-size: 1.1rem;
+    color: var(--jdk-accent);
+    flex-shrink: 0;
+    line-height: 1.25;
+  }
+  .jdk-faq-item[open] .jdk-faq-chevron {
+    transform: rotate(45deg);
+  }
+  .jdk-faq-answer {
+    padding: 0 16px 16px;
+    font-size: 0.9rem;
+    line-height: 1.75;
+    color: var(--jdk-ink-secondary);
+    overflow-wrap: anywhere;
+  }
+  .jdk-faq-answer p {
+    margin: 0;
+  }
+</style>

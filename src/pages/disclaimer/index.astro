@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { buildBreadcrumbSchema } from '../../lib/schema';
+
+const schemas = [
+  buildBreadcrumbSchema([
+    { name: '首页', href: '/' },
+    { name: '免责声明', href: '/disclaimer/' },
+  ]),
+];
+---
+
+<BaseLayout
+  title="免责声明 — 档案信息与第三方服务责任边界 | 节点库2027"
+  description="说明节点库2027 所载参考价格、协议资料与第三方外链的责任边界及理性消费提醒。"
+  pathname="/disclaimer/"
+  schemas={schemas}
+>
+  <section class="jdk-page-head">
+    <div class="jdk-container">
+      <nav class="jdk-breadcrumb" aria-label="面包屑">
+        <a href="/">首页</a><span>/</span><span>免责声明</span>
+      </nav>
+      <h1>免责声明</h1>
+      <p class="jdk-page-lead">使用本站参考资料前，请了解价格时效、第三方独立运营及合规使用边界。</p>
+    </div>
+  </section>
+
+  <section class="jdk-section">
+    <div class="jdk-container jdk-prose">
+      <h2>信息时效与准确度</h2>
+      <p>
+        本站展示的服务商套餐、价格、流量额度、重置规则与公开券码均依据归档快照整理，服务商有权随时调整资费、路线或暂停部分方案。任何交易决策前，请务必以目标服务商官方结算页实显条款为准。
+      </p>
+      <h2>独立运营与服务风险</h2>
+      <p>
+        所有被收录品牌均为独立第三方运营实体，本站不参与其节点运维、账单结算、客服响应或退款处理，也不对其连续可用性、速度表现或数据安全提供担保。建议用户优先选择短期周期控制风险。
+      </p>
+      <h2>合规使用</h2>
+      <p>
+        本站仅提供公开信息索引与技术概念科普，访问者应自行了解并遵守所在地区适用法律法规及各软件平台服务条款。
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .jdk-section { padding-top: 28px; }
+  .jdk-prose h2 { margin: 24px 0 10px; font-family: var(--jdk-font-display); font-size: 1.25rem; }
+  .jdk-prose h2:first-child { margin-top: 0; }
+  .jdk-prose p { font-size: 0.94rem; line-height: 1.8; color: var(--jdk-ink-secondary); }
+</style>

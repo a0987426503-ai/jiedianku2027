@@ -1,0 +1,233 @@
+---
+interface Props {
+  variant?: 'light' | 'dark';
+  compact?: boolean;
+  class?: string;
+}
+
+const {
+  variant = 'light',
+  compact = false,
+  class: className = '',
+} = Astro.props;
+
+const markSize = compact ? 28 : 34;
+---
+
+<span
+  class:list={[
+    'jdk-brand',
+    `jdk-brand--${variant}`,
+    compact && 'jdk-brand--compact',
+    className,
+  ]}
+>
+  <svg
+    class="jdk-brand-mark"
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 32 32"
+    width={markSize}
+    height={markSize}
+    aria-hidden="true"
+    focusable="false"
+  >
+    <rect
+      x="1"
+      y="1"
+      width="30"
+      height="30"
+      rx="3"
+      class="jdk-brand-frame"
+    />
+    <rect
+      x="3.5"
+      y="3.5"
+      width="25"
+      height="25"
+      rx="1.5"
+      fill="none"
+      class="jdk-brand-hairline"
+      stroke-width="1"
+    />
+    <line
+      x1="9"
+      y1="22.5"
+      x2="23"
+      y2="22.5"
+      class="jdk-brand-guide"
+      stroke-width="1.2"
+    />
+    <path
+      d="M9.5 10.5H22.5V16.5H16"
+      fill="none"
+      class="jdk-brand-path"
+      stroke-width="2"
+      stroke-linecap="square"
+      stroke-linejoin="miter"
+    />
+    <line
+      x1="9.5"
+      y1="10.5"
+      x2="9.5"
+      y2="18.5"
+      class="jdk-brand-path"
+      stroke-width="2"
+      stroke-linecap="square"
+    />
+    <rect
+      x="7"
+      y="8"
+      width="5"
+      height="5"
+      rx="0.75"
+      class="jdk-brand-node-anchor"
+      stroke-width="1.1"
+    />
+    <rect
+      x="20"
+      y="8"
+      width="5"
+      height="5"
+      rx="0.75"
+      class="jdk-brand-node"
+    />
+    <rect
+      x="13.5"
+      y="14"
+      width="5"
+      height="5"
+      rx="0.75"
+      class="jdk-brand-node"
+    />
+    <rect x="7.5" y="21.5" width="4" height="2" class="jdk-brand-tick-accent" />
+    <rect x="13.5" y="21.5" width="11" height="2" class="jdk-brand-tick" />
+  </svg>
+
+  <span class="jdk-brand-text">
+    <span class="jdk-brand-title">节点库2027</span>
+    {!compact && <span class="jdk-brand-sub">jiedianku2027.top</span>}
+  </span>
+</span>
+
+<style>
+  .jdk-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-width: 0;
+    line-height: 1;
+    text-decoration: none;
+    vertical-align: middle;
+  }
+
+  .jdk-brand--compact {
+    gap: 0.5rem;
+  }
+
+  .jdk-brand-mark {
+    display: block;
+    flex-shrink: 0;
+  }
+
+  .jdk-brand-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.22rem;
+    min-width: 0;
+  }
+
+  .jdk-brand-title {
+    font-family: var(--jdk-font-display);
+    font-size: 1.125rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    line-height: 1.05;
+    white-space: nowrap;
+  }
+
+  .jdk-brand--compact .jdk-brand-title {
+    font-size: 1rem;
+  }
+
+  .jdk-brand-sub {
+    font-family: var(--jdk-font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.03em;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  /* Light background variant (header / cards) */
+  .jdk-brand--light .jdk-brand-title {
+    color: var(--jdk-ink);
+  }
+  .jdk-brand--light .jdk-brand-sub {
+    color: var(--jdk-ink-muted);
+  }
+  .jdk-brand--light .jdk-brand-frame {
+    fill: var(--jdk-accent);
+  }
+  .jdk-brand--light .jdk-brand-hairline {
+    stroke: var(--jdk-accent-wash);
+    stroke-opacity: 0.45;
+  }
+  .jdk-brand--light .jdk-brand-guide {
+    stroke: var(--jdk-accent-wash);
+    stroke-opacity: 0.5;
+  }
+  .jdk-brand--light .jdk-brand-path {
+    stroke: var(--jdk-canvas);
+  }
+  .jdk-brand--light .jdk-brand-node-anchor {
+    fill: var(--jdk-bronze-wash);
+    stroke: var(--jdk-bronze);
+  }
+  .jdk-brand--light .jdk-brand-node {
+    fill: var(--jdk-surface);
+  }
+  .jdk-brand--light .jdk-brand-tick-accent {
+    fill: var(--jdk-bronze);
+  }
+  .jdk-brand--light .jdk-brand-tick {
+    fill: var(--jdk-accent-wash);
+    fill-opacity: 0.72;
+  }
+
+  /* Dark moss background variant (footer) */
+  .jdk-brand--dark .jdk-brand-title {
+    color: var(--jdk-footer-ink);
+  }
+  .jdk-brand--dark .jdk-brand-sub {
+    color: var(--jdk-footer-muted);
+  }
+  .jdk-brand--dark .jdk-brand-frame {
+    fill: var(--jdk-accent);
+    stroke: var(--jdk-footer-border);
+    stroke-width: 1;
+  }
+  .jdk-brand--dark .jdk-brand-hairline {
+    stroke: var(--jdk-footer-ink);
+    stroke-opacity: 0.25;
+  }
+  .jdk-brand--dark .jdk-brand-guide {
+    stroke: var(--jdk-footer-muted);
+    stroke-opacity: 0.45;
+  }
+  .jdk-brand--dark .jdk-brand-path {
+    stroke: var(--jdk-footer-ink);
+  }
+  .jdk-brand--dark .jdk-brand-node-anchor {
+    fill: var(--jdk-bronze-wash);
+    stroke: var(--jdk-bronze);
+  }
+  .jdk-brand--dark .jdk-brand-node {
+    fill: var(--jdk-footer-ink);
+  }
+  .jdk-brand--dark .jdk-brand-tick-accent {
+    fill: var(--jdk-bronze);
+  }
+  .jdk-brand--dark .jdk-brand-tick {
+    fill: var(--jdk-footer-muted);
+    fill-opacity: 0.7;
+  }
+</style>

@@ -1,0 +1,135 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE_META } from '../../lib/ssot';
+import { buildBreadcrumbSchema } from '../../lib/schema';
+
+const schemas = [
+  buildBreadcrumbSchema([
+    { name: '首页', href: '/' },
+    { name: '联系与信息更正', href: '/contact/' },
+  ]),
+];
+---
+
+<BaseLayout
+  title="联系与信息更正 — Telegram 沟通渠道 | 节点库2027"
+  description="通过指定 Telegram 账号 @swbl1100 联系节点库2027，反馈套餐变更、优惠码失效、内容勘误或合作咨询。"
+  pathname="/contact/"
+  schemas={schemas}
+>
+  <section class="jdk-page-head">
+    <div class="jdk-container">
+      <nav class="jdk-breadcrumb" aria-label="面包屑">
+        <a href="/">首页</a><span>/</span><span>联系与信息更正</span>
+      </nav>
+      <h1>Contact &amp; 资料勘误通道</h1>
+      <p class="jdk-page-lead">若您在查阅档案时发现某项标价、重置额度、优惠券码或入口地址出现变动，可通过下列专属渠道向编辑台投递核对线索。</p>
+    </div>
+  </section>
+
+  <section class="jdk-section">
+    <div class="jdk-container">
+      <div class="jdk-contact-card">
+        <div class="jdk-contact-row">
+          <span class="jdk-contact-label">指定即时联络账号</span>
+          <a
+            href={SITE_META.telegramUrl}
+            target="_blank"
+            rel="nofollow noopener noreferrer"
+            class="jdk-contact-val"
+          >
+            {SITE_META.telegramHandle}
+          </a>
+        </div>
+        <div class="jdk-contact-row">
+          <span class="jdk-contact-label">跳转链接</span>
+          <a
+            href={SITE_META.telegramUrl}
+            target="_blank"
+            rel="nofollow noopener noreferrer"
+            class="jdk-url-wrap jdk-mono"
+          >
+            {SITE_META.telegramUrl}
+          </a>
+        </div>
+        <p class="jdk-contact-note">
+          温馨提醒：该账号只接收本站档案更正、失效链接提示及常规合作洽谈，不代表任何被收录商家的客服团队，也不受理第三方平台的账务与退款纠纷。
+        </p>
+      </div>
+
+      <div class="jdk-contact-guide">
+        <h2>提交勘误建议时附带的三项信息</h2>
+        <ol>
+          <li><strong>对应档案名与页面位置：</strong>例如具体某家品牌页、总榜条目或资费账本里的某一行档位。</li>
+          <li><strong>变动前后的具体字段：</strong>包括新标价、流量上限是否改为全年共用、旧券码是否停止抵扣等可观察变化。</li>
+          <li><strong>发现时间与截图凭证：</strong>便于编辑台核对变更节奏并在下轮归档刷新时留下清晰修改记录。</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .jdk-section { padding-top: 28px; }
+  .jdk-contact-guide {
+    max-width: 640px;
+    margin-top: 22px;
+    padding: 18px 20px;
+    background: var(--jdk-surface);
+    border: 1px solid var(--jdk-border);
+    border-radius: var(--jdk-radius-sm);
+  }
+  .jdk-contact-guide h2 {
+    margin: 0 0 10px;
+    font-family: var(--jdk-font-display);
+    font-size: 1.08rem;
+  }
+  .jdk-contact-guide ol {
+    margin: 0;
+    padding-left: 20px;
+    display: grid;
+    gap: 8px;
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: var(--jdk-ink-secondary);
+  }
+  .jdk-contact-card {
+    max-width: 640px;
+    background: var(--jdk-surface);
+    border: 1px solid var(--jdk-border-strong);
+    border-top: 3px solid var(--jdk-accent);
+    border-radius: var(--jdk-radius-sm);
+    padding: 24px;
+    display: grid;
+    gap: 14px;
+  }
+  .jdk-contact-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px dashed var(--jdk-border);
+  }
+  .jdk-contact-label {
+    font-size: 0.9rem;
+    color: var(--jdk-ink-muted);
+  }
+  .jdk-contact-val {
+    font-family: var(--jdk-font-mono);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--jdk-accent);
+    text-decoration: none;
+  }
+  .jdk-contact-val:hover {
+    text-decoration: underline;
+  }
+  .jdk-contact-note {
+    margin: 0;
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: var(--jdk-ink-secondary);
+  }
+</style>

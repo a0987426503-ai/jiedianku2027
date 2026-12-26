@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="og-title og-desc">
+  <title id="og-title">节点库2027 — 档案式跨境节点与资费检索图鉴</title>
+  <desc id="og-desc">jiedianku2027.top 跨境网络节点、机场资费档案、客户端兼容矩阵与选型索引。</desc>
+
+  <!-- Base mineral-sage birch paper -->
+  <rect width="1200" height="630" fill="#F2F4F0" />
+
+  <!-- Subtle architectural vertical grid hairlines -->
+  <g stroke="#CFD6CA" stroke-opacity="0.55" stroke-width="1">
+    <line x1="60" y1="0" x2="60" y2="630" />
+    <line x1="1140" y1="0" x2="1140" y2="630" />
+    <line x1="0" y1="54" x2="1200" y2="54" />
+    <line x1="0" y1="576" x2="1200" y2="576" />
+  </g>
+
+  <!-- Main archival specimen sheet -->
+  <rect x="60" y="54" width="1080" height="522" rx="3" fill="#FBFCFA" stroke="#A5B2A1" stroke-width="1.2" />
+
+  <!-- Left moss-viridian index spine -->
+  <rect x="60" y="54" width="14" height="522" fill="#1E5B43" />
+
+  <!-- Top ledger metadata bar -->
+  <rect x="74" y="54" width="1066" height="56" fill="#E6EAE3" />
+  <line x1="74" y1="110" x2="1140" y2="110" stroke="#CFD6CA" stroke-width="1.2" />
+
+  <!-- Top bar left: geometric lattice mark + domain -->
+  <g transform="translate(106, 66)">
+    <rect width="32" height="32" rx="3" fill="#1E5B43" />
+    <path d="M9.5 10.5H22.5V16.5H16" fill="none" stroke="#F2F4F0" stroke-width="2" stroke-linecap="square" />
+    <line x1="9.5" y1="10.5" x2="9.5" y2="18.5" stroke="#F2F4F0" stroke-width="2" stroke-linecap="square" />
+    <rect x="7" y="8" width="5" height="5" rx="0.75" fill="#F3ECE4" stroke="#8C5A2B" stroke-width="1" />
+    <rect x="20" y="8" width="5" height="5" rx="0.75" fill="#FBFCFA" />
+    <rect x="13.5" y="14" width="5" height="5" rx="0.75" fill="#FBFCFA" />
+    <rect x="7.5" y="21.5" width="4" height="2" fill="#8C5A2B" />
+    <rect x="13.5" y="21.5" width="11" height="2" fill="#E0EBE5" fill-opacity="0.75" />
+  </g>
+  <text x="152" y="88" font-family="'Cascadia Mono','JetBrains Mono',Consolas,monospace" font-size="18" font-weight="600" fill="#16201C" letter-spacing="0.4">jiedianku2027.top</text>
+
+  <!-- Top bar right: archival reference badge -->
+  <rect x="926" y="69" width="180" height="26" rx="2" fill="#F3ECE4" stroke="#8C5A2B" stroke-opacity="0.45" stroke-width="1" />
+  <text x="1016" y="87" text-anchor="middle" font-family="'Cascadia Mono','JetBrains Mono',Consolas,monospace" font-size="13" font-weight="600" fill="#8C5A2B" letter-spacing="1.2">ATLAS · 2027</text>
+
+  <!-- Vertical divider between editorial block & abstract specimen ledger -->
+  <line x1="744" y1="110" x2="744" y2="576" stroke="#CFD6CA" stroke-width="1" />
+
+  <!-- Left editorial title block -->
+  <text x="112" y="182" font-family="'Cascadia Mono','JetBrains Mono',Consolas,monospace" font-size="15" font-weight="600" fill="#1E5B43" letter-spacing="2">INDEX SPECIMEN / 档案检索图鉴</text>
+  <line x1="112" y1="198" x2="184" y2="198" stroke="#1E5B43" stroke-width="2" />
+
+  <text x="112" y="294" font-family="'Noto Serif SC','Songti SC','STSong',Georgia,serif" font-size="84" font-weight="700" fill="#16201C" letter-spacing="-1">节点库2027</text>
+
+  <text x="112" y="352" font-family="'HarmonyOS Sans SC','PingFang SC','Microsoft YaHei',system-ui,sans-serif" font-size="27" font-weight="500" fill="#3E4D46">档案式跨境节点与资费检索图鉴</text>
+
+  <text x="112" y="400" font-family="'HarmonyOS Sans SC','PingFang SC','Microsoft YaHei',system-ui,sans-serif" font-size="18" fill="#5A6860">统一口径资费核验 · 排名与协议档案 · 客户端矩阵与选型工具</text>
+
+  <!-- Bottom index tags (architectural sharp 2px chips) -->
+  <g transform="translate(112, 468)" font-family="'HarmonyOS Sans SC','PingFang SC','Microsoft YaHei',system-ui,sans-serif" font-size="15" font-weight="500">
+    <rect x="0" y="0" width="98" height="34" rx="2" fill="#E0EBE5" stroke="#1E5B43" stroke-opacity="0.35" stroke-width="1" />
+    <text x="49" y="22" text-anchor="middle" fill="#1E5B43">资费档案</text>
+
+    <rect x="112" y="0" width="98" height="34" rx="2" fill="#E6EAE3" stroke="#A5B2A1" stroke-width="1" />
+    <text x="161" y="22" text-anchor="middle" fill="#3E4D46">榜单索引</text>
+
+    <rect x="224" y="0" width="114" height="34" rx="2" fill="#E6EAE3" stroke="#A5B2A1" stroke-width="1" />
+    <text x="281" y="22" text-anchor="middle" fill="#3E4D46">客户端矩阵</text>
+
+    <rect x="352" y="0" width="98" height="34" rx="2" fill="#F3ECE4" stroke="#8C5A2B" stroke-opacity="0.4" stroke-width="1" />
+    <text x="401" y="22" text-anchor="middle" fill="#8C5A2B">口径公开</text>
+  </g>
+
+  <!-- Bottom archival footer line inside sheet -->
+  <line x1="74" y1="532" x2="744" y2="532" stroke="#CFD6CA" stroke-width="1" />
+  <text x="112" y="559" font-family="'Cascadia Mono','JetBrains Mono',Consolas,monospace" font-size="13" fill="#5A6860" letter-spacing="0.6">EDITION 2027 · INDEPENDENT ARCHIVAL INDEX</text>
+
+  <!-- Right panel: abstract specimen lattice & ledger schematic -->
+  <g transform="translate(780, 146)">
+    <!-- Section header -->
+    <text x="0" y="14" font-family="'Cascadia Mono','JetBrains Mono',Consolas,monospace" font-size="13" font-weight="600" fill="#5A6860" letter-spacing="1.2">SPECIMEN LEDGER</text>
+    <line x1="0" y1="26" x2="324" y2="26" stroke="#16201C" stroke-width="1.2" />
+
+    <!-- Abstract index rows (no fabricated stats) -->
+    <g transform="translate(0, 44)">
+      <rect x="0" y="0" width="324" height="44" rx="2" fill="#E6EAE3" />
+      <text x="14" y="27" font-family="'Cascadia Mono','JetBrains Mono',Consolas,monospace" font-size="13" fill="#3E4D46">01</text>
+      <text x="46" y="27" font-family="'HarmonyOS Sans SC','PingFang SC','Microsoft YaHei',system-ui,sans-serif" font-size="15" font-weight="600" fill="#16201C">综合榜单与评定口径</text>
+      <rect x="276" y="14" width="34" height="16" rx="2" fill="#1E5B43" />
+
+      <line x1="0" y1="56" x2="324" y2="56" stroke="#CFD6CA" stroke-width="1" />
+      <text x="14" y="83" font-family="'Cascadia Mono','JetBrains Mono',Consolas,monospace" font-size="13" fill="#5A6860">02</text>
+      <text x="46" y="83" font-family="'HarmonyOS Sans SC','PingFang SC','Microsoft YaHei',system-ui,sans-serif" font-size="15" fill="#3E4D46">套餐周期与折算月费</text>
+      <rect x="276" y="70" width="34" height="16" rx="2" fill="#E0EBE5" stroke="#1E5B43" stroke-opacity="0.4" />
+
+      <line x1="0" y1="112" x2="324" y2="112" stroke="#CFD6CA" stroke-width="1" />
+      <text x="14" y="139" font-family="'Cascadia Mono','JetBrains Mono',Consolas,monospace" font-size="13" fill="#5A6860">03</text>
+      <text x="46" y="139" font-family="'HarmonyOS Sans SC','PingFang SC','Microsoft YaHei',system-ui,sans-serif" font-size="15" fill="#3E4D46">服务商独立档案卡片</text>
+      <rect x="276" y="126" width="34" height="16" rx="2" fill="#E0EBE5" stroke="#1E5B43" stroke-opacity="0.4" />
+
+      <line x1="0" y1="168" x2="324" y2="168" stroke="#CFD6CA" stroke-width="1" />
+      <text x="14" y="195" font-family="'Cascadia Mono','JetBrains Mono',Consolas,monospace" font-size="13" fill="#5A6860">04</text>
+      <text x="46" y="195" font-family="'HarmonyOS Sans SC','PingFang SC','Microsoft YaHei',system-ui,sans-serif" font-size="15" fill="#3E4D46">协议与客户端兼容表</text>
+      <rect x="276" y="182" width="34" height="16" rx="2" fill="#F3ECE4" stroke="#8C5A2B" stroke-opacity="0.45" />
+
+      <line x1="0" y1="224" x2="324" y2="224" stroke="#CFD6CA" stroke-width="1" />
+    </g>
+
+    <!-- Geometric node-lattice emblem diagram -->
+    <g transform="translate(0, 294)">
+      <rect x="0" y="0" width="324" height="96" rx="2" fill="#F2F4F0" stroke="#CFD6CA" stroke-width="1" />
+      <g stroke="#CFD6CA" stroke-width="1" stroke-dasharray="3 4">
+        <line x1="20" y1="48" x2="304" y2="48" />
+        <line x1="90" y1="12" x2="90" y2="84" />
+        <line x1="162" y1="12" x2="162" y2="84" />
+        <line x1="234" y1="12" x2="234" y2="84" />
+      </g>
+      <path d="M54 66H90V30H162V66H234V34H272" fill="none" stroke="#1E5B43" stroke-width="2.2" stroke-linecap="square" />
+      <rect x="47" y="59" width="14" height="14" rx="1" fill="#F3ECE4" stroke="#8C5A2B" stroke-width="1.6" />
+      <rect x="155" y="23" width="14" height="14" rx="1" fill="#1E5B43" />
+      <rect x="227" y="59" width="14" height="14" rx="1" fill="#FBFCFA" stroke="#1E5B43" stroke-width="1.6" />
+      <circle cx="272" cy="34" r="5" fill="#8C5A2B" />
+    </g>
+
+    <text x="0" y="416" font-family="'Cascadia Mono','JetBrains Mono',Consolas,monospace" font-size="12" fill="#5A6860" letter-spacing="0.5">REF // JDK-2027-ARCHIVE</text>
+  </g>
+</svg>

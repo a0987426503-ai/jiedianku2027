@@ -1,0 +1,305 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { CATALOG_CATEGORIES, ALL_TOPICS } from '../../lib/content';
+import { ALL_ARTICLES, getArticleStats } from '../../lib/articles';
+import { ALL_BRANDS } from '../../lib/ssot';
+import { buildBreadcrumbSchema, buildItemListSchema } from '../../lib/schema';
+
+const artStats = getArticleStats();
+const schemas = [
+  buildBreadcrumbSchema([
+    { name: '首页', href: '/' },
+    { name: '文章目录', href: '/articles/' },
+  ]),
+  buildItemListSchema(
+    '节点库2027 精选指南与解析文章',
+    ALL_ARTICLES.map((a, idx) => ({ name: a.title, url: `/articles/${a.slug}/`, position: idx + 1 }))
+  ),
+];
+---
+
+<BaseLayout
+  title="文章目录 — 阅读索引与专题导航 | 节点库2027"
+  description="节点库2027 独立文章目录页：按服务商档案、横评对比、计费精算、客户端教程、线路协议与风险避坑六个栏目组织阅读路径。"
+  pathname="/articles/"
+  schemas={schemas}
+>
+  <section class="jdk-page-head">
+    <div class="jdk-container">
+      <nav class="jdk-breadcrumb" aria-label="面包屑">
+        <a href="/">首页</a><span>/</span><span>文章目录</span>
+      </nav>
+      <h1>文章目录与阅读索引</h1>
+      <p class="jdk-page-lead">
+        本站收录深度指南、横向对比、计费精算、客户端上手教程、线路解析与故障排查手册，已上线 {artStats.articleCount} 篇独立长文（涵盖 {artStats.typeCount} 类阅读题材与 {artStats.faqTotal} 则专项答疑），可与下方六个主题书架及商家档案搭配查阅。
+      </p>
+    </div>
+  </section>
+
+  <section class="jdk-section">
+    <div class="jdk-container">
+      <h2 class="jdk-section-title">已收录指南与深度解析（{artStats.articleCount} 篇）</h2>
+      <div class="jdk-art-grid">
+        {ALL_ARTICLES.map((art) => (
+          <a href={`/articles/${art.slug}/`} class="jdk-art-card">
+            <div class="jdk-art-card-top">
+              <span class="jdk-art-type">{art.typeLabel}</span>
+              <span class="jdk-art-date">{art.updatedAt}</span>
+            </div>
+            <h3>{art.title}</h3>
+            <p>{art.description}</p>
+            <div class="jdk-art-card-foot">
+              <span>约 {art.readingMinutes} 分钟</span>
+              <span>附 {art.faqs.length} 则问答</span>
+              <span class="jdk-art-read">阅读全文 →</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="jdk-section">
+    <div class="jdk-container">
+      <h2 class="jdk-section-title">六个主题阅读书架</h2>
+      <div class="jdk-cat-grid">
+        {CATALOG_CATEGORIES.map((cat, idx) => (
+          <a href={cat.targetHref} class="jdk-cat-card">
+            <span class="jdk-cat-num">CAT-0{idx + 1}</span>
+            <h3>{cat.name}</h3>
+            <p>{cat.description}</p>
+            <span class="jdk-cat-cta">前往现有对应入口 →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="jdk-section">
+    <div class="jdk-container">
+      <h2 class="jdk-section-title">已编目的基础专题</h2>
+      <div class="jdk-hub-list">
+        {ALL_TOPICS.map((t) => (
+          <a href={`/topics/${t.slug}/`} class="jdk-hub-row">
+            <div>
+              <h3>{t.title}</h3>
+              <p>{t.shortDesc}</p>
+            </div>
+            <span class="jdk-hub-arrow">阅读 →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="jdk-section">
+    <div class="jdk-container">
+      <h2 class="jdk-section-title">阅读顺序建议</h2>
+      <p style="font-size:0.92rem;line-height:1.78;color:var(--jdk-ink-secondary);max-width:74ch;">
+        初次挑选网络工具的新手，通常先翻阅“客户端与设备选型”确认自己手头设备能顺畅导入订阅，再对照“计费周期与流量规则”理清月付、按月刷新年付及全年弹性池之间的差异；已有经验的读者则更适合直接用双商对比页核对各家公开券码与流量单价，最后回到商家档案确认具体条款。
+      </p>
+    </div>
+  </section>
+
+  <section class="jdk-section">
+    <div class="jdk-container">
+      <h2 class="jdk-section-title">快速查阅服务商档案（20 家）</h2>
+      <div class="jdk-brand-chip-grid">
+        {ALL_BRANDS.map((b) => (
+          <a href={`/providers/${b.slug}/`} class="jdk-brand-chip">
+            <span class="jdk-mono">{String(b.rank).padStart(2, '0')}</span> {b.name}
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .jdk-section {
+    padding-top: 32px;
+  }
+  .jdk-section-title {
+    margin: 0 0 14px;
+    font-family: var(--jdk-font-display);
+    font-size: 1.3rem;
+  }
+  .jdk-art-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .jdk-art-card {
+    background: var(--jdk-surface);
+    border: 1px solid var(--jdk-border);
+    border-top: 2px solid var(--jdk-accent);
+    border-radius: var(--jdk-radius-sm);
+    padding: 18px;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+  }
+  .jdk-art-card:hover {
+    border-color: var(--jdk-accent);
+    background: var(--jdk-accent-wash);
+  }
+  .jdk-art-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .jdk-art-type {
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: var(--jdk-radius-xs);
+    background: var(--jdk-tray);
+    color: var(--jdk-accent);
+    white-space: nowrap;
+  }
+  .jdk-art-date {
+    font-family: var(--jdk-font-mono);
+    font-size: 0.76rem;
+    color: var(--jdk-ink-muted);
+  }
+  .jdk-art-card h3 {
+    margin: 0;
+    font-family: var(--jdk-font-display);
+    font-size: 1.04rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+  .jdk-art-card p {
+    margin: 0;
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: var(--jdk-ink-secondary);
+    overflow-wrap: anywhere;
+  }
+  .jdk-art-card-foot {
+    margin-top: auto;
+    padding-top: 8px;
+    border-top: 1px dashed var(--jdk-border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.78rem;
+    color: var(--jdk-ink-muted);
+  }
+  .jdk-art-read {
+    margin-left: auto;
+    color: var(--jdk-accent);
+    font-weight: 600;
+  }
+  .jdk-cat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .jdk-cat-card {
+    background: var(--jdk-surface);
+    border: 1px solid var(--jdk-border);
+    border-top: 2px solid var(--jdk-accent);
+    border-radius: var(--jdk-radius-sm);
+    padding: 18px;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .jdk-cat-card:hover {
+    background: var(--jdk-accent-wash);
+  }
+  .jdk-cat-num {
+    font-family: var(--jdk-font-mono);
+    font-size: 0.75rem;
+    color: var(--jdk-bronze);
+    font-weight: 700;
+  }
+  .jdk-cat-card h3 {
+    margin: 0;
+    font-family: var(--jdk-font-display);
+    font-size: 1.08rem;
+  }
+  .jdk-cat-card p {
+    margin: 0;
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: var(--jdk-ink-secondary);
+  }
+  .jdk-cat-cta {
+    margin-top: auto;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--jdk-accent);
+  }
+  .jdk-hub-list {
+    border-top: 1px solid var(--jdk-border);
+  }
+  .jdk-hub-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 12px;
+    border-bottom: 1px solid var(--jdk-border);
+    background: var(--jdk-surface);
+    text-decoration: none;
+    color: inherit;
+  }
+  .jdk-hub-row:hover {
+    background: var(--jdk-accent-wash);
+  }
+  .jdk-hub-row h3 {
+    margin: 0 0 3px;
+    font-size: 1rem;
+  }
+  .jdk-hub-row p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--jdk-ink-muted);
+  }
+  .jdk-hub-arrow {
+    color: var(--jdk-accent);
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .jdk-brand-chip-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .jdk-brand-chip {
+    padding: 6px 12px;
+    border: 1px solid var(--jdk-border-strong);
+    border-radius: var(--jdk-radius-xs);
+    background: var(--jdk-surface);
+    color: var(--jdk-ink);
+    text-decoration: none;
+    font-size: 0.86rem;
+  }
+  .jdk-brand-chip:hover {
+    border-color: var(--jdk-accent);
+    color: var(--jdk-accent);
+  }
+  @media (max-width: 900px) {
+    .jdk-art-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .jdk-cat-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 560px) {
+    .jdk-cat-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

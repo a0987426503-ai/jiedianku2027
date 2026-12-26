@@ -1,0 +1,445 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FaqAccordion from '../../components/ui/FaqAccordion.astro';
+import { ALL_ARTICLES, type ArticleEntry } from '../../lib/articles';
+import { ALL_BRANDS } from '../../lib/ssot';
+import { buildArticleSchema, buildBreadcrumbSchema, buildFaqPageSchema } from '../../lib/schema';
+
+export function getStaticPaths() {
+  return ALL_ARTICLES.map((article, idx) => ({
+    params: { slug: article.slug },
+    props: {
+      article,
+      prevArticle: idx > 0 ? ALL_ARTICLES[idx - 1] : null,
+      nextArticle: idx < ALL_ARTICLES.length - 1 ? ALL_ARTICLES[idx + 1] : null,
+    },
+  }));
+}
+
+interface Props {
+  article: ArticleEntry;
+  prevArticle: ArticleEntry | null;
+  nextArticle: ArticleEntry | null;
+}
+
+const { article, prevArticle, nextArticle } = Astro.props;
+const brandMap = Object.fromEntries(ALL_BRANDS.map((b) => [b.slug, b]));
+const linkedBrands = article.relatedBrands.map((s) => brandMap[s]).filter(Boolean);
+const href = `/articles/${article.slug}/`;
+
+const schemas = [
+  buildBreadcrumbSchema([
+    { name: '首页', href: '/' },
+    { name: '文章目录', href: '/articles/' },
+    { name: article.title, href },
+  ]),
+  buildArticleSchema({
+    headline: article.title,
+    description: article.description,
+    href,
+    datePublished: article.publishedAt,
+    dateModified: article.updatedAt,
+    articleSection: article.typeLabel,
+    keywords: [article.primaryKeyword, article.typeLabel, ...linkedBrands.map((b) => b.name)],
+  }),
+  buildFaqPageSchema(article.faqs.map((f) => ({ question: f.question, answer: f.answer }))),
+];
+---
+
+<BaseLayout
+  title={article.seoTitle}
+  description={article.description}
+  pathname={href}
+  ogType="article"
+  datePublished={article.publishedAt}
+  dateModified={article.updatedAt}
+  schemas={schemas}
+>
+  <article class="jdk-article-page">
+    <section class="jdk-page-head">
+      <div class="jdk-container">
+        <nav class="jdk-breadcrumb" aria-label="面包屑">
+          <a href="/">首页</a><span>/</span><a href="/articles/">文章目录</a><span>/</span><span>{article.typeLabel}</span>
+        </nav>
+        <div class="jdk-art-meta-row">
+          <span class="jdk-art-badge">{article.typeLabel}</span>
+          <span class="jdk-art-meta">更新日期：{article.updatedAt}</span>
+          <span class="jdk-art-meta">预计阅读：约 {article.readingMinutes} 分钟</span>
+        </div>
+        <h1>{article.title}</h1>
+        <p class="jdk-page-lead">{article.lead}</p>
+      </div>
+    </section>
+
+    <div class="jdk-container jdk-art-layout">
+      <div class="jdk-art-main">
+        <section class="jdk-art-takeaways" aria-label="核心要点">
+          <h2>阅读速览</h2>
+          <ul>
+            {article.takeaways.map((t) => (
+              <li>{t}</li>
+            ))}
+          </ul>
+        </section>
+
+        <nav class="jdk-art-toc" aria-label="本文章节">
+          <strong>章节导航</strong>
+          <div class="jdk-art-toc-links">
+            {article.sections.map((sec, idx) => (
+              <a href={`#${sec.id}`}>{idx + 1}. {sec.heading}</a>
+            ))}
+            <a href="#article-faq">常见问答（{article.faqs.length}）</a>
+          </div>
+        </nav>
+
+        {article.sections.map((sec) => (
+          <section class="jdk-art-section" id={sec.id}>
+            <h2>{sec.heading}</h2>
+            {sec.paragraphs.map((p) => (
+              <p>{p}</p>
+            ))}
+            {sec.bullets && sec.bullets.length > 0 && (
+              <ul class="jdk-art-bullets">
+                {sec.bullets.map((b) => (
+                  <li>{b}</li>
+                ))}
+              </ul>
+            )}
+            {sec.table && (
+              <div class="jdk-table-wrap jdk-art-table-wrap">
+                <table class="jdk-ledger-table">
+                  <thead>
+                    <tr>
+                      {sec.table.headers.map((h) => (
+                        <th>{h}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {sec.table.rows.map((row) => (
+                      <tr>
+                        {row.map((cell, ci) => (
+                          <td class={ci === 0 ? 'jdk-strong' : ''}>{cell}</td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+            {sec.callout && (
+              <div class="jdk-art-callout">
+                <strong>{sec.callout.title}</strong>
+                <p>{sec.callout.body}</p>
+              </div>
+            )}
+          </section>
+        ))}
+
+        <section class="jdk-art-section" id="article-faq">
+          <h2>本文常见问答（{article.faqs.length} 条）</h2>
+          <p class="jdk-art-faq-intro">以下问答围绕本文核心概念与对应归档口径整理，供选购或排查时快速核对。</p>
+          <FaqAccordion items={article.faqs.map((f) => ({ id: f.id, question: f.question, answer: f.answer }))} openFirst={true} />
+        </section>
+
+        <nav class="jdk-art-pager" aria-label="上下篇阅读">
+          {prevArticle ? (
+            <a href={`/articles/${prevArticle.slug}/`} class="jdk-pager-card">
+              <span>← 上一篇</span>
+              <strong>{prevArticle.title}</strong>
+            </a>
+          ) : (
+            <a href="/articles/" class="jdk-pager-card">
+              <span>← 返回</span>
+              <strong>浏览文章目录</strong>
+            </a>
+          )}
+          {nextArticle ? (
+            <a href={`/articles/${nextArticle.slug}/`} class="jdk-pager-card is-next">
+              <span>下一篇 →</span>
+              <strong>{nextArticle.title}</strong>
+            </a>
+          ) : (
+            <a href="/faq/" class="jdk-pager-card is-next">
+              <span>延伸阅读 →</span>
+              <strong>前往常见问答中心</strong>
+            </a>
+          )}
+        </nav>
+      </div>
+
+      <aside class="jdk-art-aside" aria-label="关联索引">
+        <div class="jdk-aside-box">
+          <h3>涉及服务商档案</h3>
+          <div class="jdk-aside-links">
+            {linkedBrands.map((b) => (
+              <a href={`/providers/${b.slug}/`} class="jdk-aside-link">
+                <span class="jdk-mono">{String(b.rank).padStart(2, '0')}</span>
+                <span>{b.name}</span>
+                <span class="jdk-aside-arrow">→</span>
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <div class="jdk-aside-box">
+          <h3>实用工具与专题</h3>
+          <div class="jdk-aside-links">
+            {article.relatedTools.map((rt) => (
+              <a href={rt.href} class="jdk-aside-link">
+                <span>{rt.label}</span>
+                <span class="jdk-aside-arrow">→</span>
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <div class="jdk-aside-box">
+          <h3>资料口径说明</h3>
+          <p class="jdk-aside-note">
+            本文引用之价格、流量与协议参数均取自站点归档参考快照，付款前请以服务商实时结算页为准。发现变动可通过<a href="/contact/">联系勘误页</a>反馈。
+          </p>
+        </div>
+      </aside>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .jdk-art-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+    margin-bottom: 10px;
+  }
+  .jdk-art-badge {
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: var(--jdk-radius-xs);
+    background: var(--jdk-accent);
+    color: #fff;
+  }
+  .jdk-art-meta {
+    font-size: 0.82rem;
+    color: var(--jdk-ink-muted);
+  }
+  .jdk-art-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 270px;
+    gap: 28px;
+    padding-top: 28px;
+    align-items: start;
+  }
+  .jdk-art-main {
+    min-width: 0;
+  }
+  .jdk-art-takeaways {
+    background: var(--jdk-tray);
+    border-left: 3px solid var(--jdk-accent);
+    border-radius: var(--jdk-radius-xs);
+    padding: 16px 20px;
+    margin-bottom: 20px;
+  }
+  .jdk-art-takeaways h2 {
+    margin: 0 0 8px;
+    font-family: var(--jdk-font-display);
+    font-size: 1.02rem;
+    color: var(--jdk-accent);
+  }
+  .jdk-art-takeaways ul {
+    margin: 0;
+    padding-left: 18px;
+    display: grid;
+    gap: 6px;
+    font-size: 0.9rem;
+    line-height: 1.68;
+    color: var(--jdk-ink-secondary);
+  }
+  .jdk-art-toc {
+    background: var(--jdk-surface);
+    border: 1px solid var(--jdk-border);
+    border-radius: var(--jdk-radius-sm);
+    padding: 14px 16px;
+    margin-bottom: 24px;
+  }
+  .jdk-art-toc strong {
+    display: block;
+    font-size: 0.84rem;
+    color: var(--jdk-ink-muted);
+    margin-bottom: 8px;
+  }
+  .jdk-art-toc-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+  }
+  .jdk-art-toc-links a {
+    font-size: 0.85rem;
+    color: var(--jdk-ink);
+    text-decoration: none;
+  }
+  .jdk-art-toc-links a:hover {
+    color: var(--jdk-accent);
+    text-decoration: underline;
+  }
+  .jdk-art-section {
+    margin-bottom: 30px;
+    scroll-margin-top: 84px;
+  }
+  .jdk-art-section h2 {
+    margin: 0 0 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--jdk-border-strong);
+    font-family: var(--jdk-font-display);
+    font-size: 1.24rem;
+    color: var(--jdk-ink);
+  }
+  .jdk-art-section p {
+    margin: 0 0 12px;
+    font-size: 0.94rem;
+    line-height: 1.85;
+    color: var(--jdk-ink-secondary);
+    overflow-wrap: anywhere;
+  }
+  .jdk-art-bullets {
+    margin: 0 0 14px;
+    padding-left: 20px;
+    display: grid;
+    gap: 6px;
+    font-size: 0.91rem;
+    line-height: 1.72;
+    color: var(--jdk-ink-secondary);
+  }
+  .jdk-art-table-wrap {
+    margin: 14px 0;
+  }
+  .jdk-art-callout {
+    margin: 14px 0;
+    padding: 14px 16px;
+    background: var(--jdk-surface);
+    border: 1px solid var(--jdk-border-strong);
+    border-left: 3px solid var(--jdk-bronze);
+    border-radius: var(--jdk-radius-xs);
+  }
+  .jdk-art-callout strong {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 0.9rem;
+    color: var(--jdk-bronze);
+  }
+  .jdk-art-callout p {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.7;
+  }
+  .jdk-art-faq-intro {
+    font-size: 0.86rem !important;
+    color: var(--jdk-ink-muted) !important;
+  }
+  .jdk-art-pager {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid var(--jdk-border);
+  }
+  .jdk-pager-card {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px 14px;
+    background: var(--jdk-surface);
+    border: 1px solid var(--jdk-border);
+    border-radius: var(--jdk-radius-sm);
+    text-decoration: none;
+    color: inherit;
+    min-width: 0;
+  }
+  .jdk-pager-card:hover {
+    border-color: var(--jdk-accent);
+    background: var(--jdk-accent-wash);
+  }
+  .jdk-pager-card span {
+    font-size: 0.78rem;
+    color: var(--jdk-accent);
+    font-weight: 600;
+  }
+  .jdk-pager-card strong {
+    font-size: 0.88rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+  .jdk-pager-card.is-next {
+    text-align: right;
+  }
+  .jdk-art-aside {
+    display: grid;
+    gap: 16px;
+    position: sticky;
+    top: 84px;
+  }
+  .jdk-aside-box {
+    background: var(--jdk-surface);
+    border: 1px solid var(--jdk-border);
+    border-top: 2px solid var(--jdk-accent);
+    border-radius: var(--jdk-radius-sm);
+    padding: 14px;
+  }
+  .jdk-aside-box h3 {
+    margin: 0 0 10px;
+    font-family: var(--jdk-font-display);
+    font-size: 0.96rem;
+  }
+  .jdk-aside-links {
+    display: grid;
+    gap: 6px;
+  }
+  .jdk-aside-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    border-radius: var(--jdk-radius-xs);
+    font-size: 0.85rem;
+    color: var(--jdk-ink);
+    text-decoration: none;
+    background: var(--jdk-tray);
+  }
+  .jdk-aside-link:hover {
+    background: var(--jdk-accent-wash);
+    color: var(--jdk-accent);
+  }
+  .jdk-aside-arrow {
+    margin-left: auto;
+    color: var(--jdk-accent);
+  }
+  .jdk-aside-note {
+    margin: 0;
+    font-size: 0.82rem;
+    line-height: 1.65;
+    color: var(--jdk-ink-muted);
+  }
+  .jdk-strong {
+    font-weight: 600;
+    color: var(--jdk-ink);
+  }
+  @media (max-width: 900px) {
+    .jdk-art-layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .jdk-art-aside {
+      position: static;
+    }
+  }
+  @media (max-width: 600px) {
+    .jdk-art-pager {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .jdk-pager-card.is-next {
+      text-align: left;
+    }
+  }
+</style>

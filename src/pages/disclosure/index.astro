@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { buildBreadcrumbSchema } from '../../lib/schema';
+
+const schemas = [
+  buildBreadcrumbSchema([
+    { name: '首页', href: '/' },
+    { name: '推广合作披露', href: '/disclosure/' },
+  ]),
+];
+---
+
+<BaseLayout
+  title="推广合作披露 — 商业关系与链接属性说明 | 节点库2027"
+  description="透明说明节点库2027 与站内收录服务商之间的推广合作关系、链接属性标记以及编辑内容与商业推广的区分原则。"
+  pathname="/disclosure/"
+  schemas={schemas}
+>
+  <section class="jdk-page-head">
+    <div class="jdk-container">
+      <nav class="jdk-breadcrumb" aria-label="面包屑">
+        <a href="/">首页</a><span>/</span><span>推广合作披露</span>
+      </nav>
+      <h1>推广合作披露</h1>
+      <p class="jdk-page-lead">本站维持档案库整理与站点运行需要成本，本页如实说明外部推广链接的性质与使用边界。</p>
+    </div>
+  </section>
+
+  <section class="jdk-section">
+    <div class="jdk-container jdk-prose">
+      <h2>商业关系说明</h2>
+      <p>
+        节点库2027 站内指向外部跨境网络服务商的注册或访问入口属于推广链接。访问者通过相关链接完成注册或订阅时，本站可能获得合作佣金，这不会改变您在服务商官方结算页应付的实际金额。
+      </p>
+      <h2>链接属性与安全标记</h2>
+      <p>
+        所有外部商业推广链接均在新标签页打开，并附带 <code>nofollow sponsored noopener noreferrer</code> 属性，以便搜索引擎与用户清晰识别商业关系并保护页面安全。本站不会冒充任何服务商官方渠道，也不代为承诺退款、隐私政策或服务可用性。
+      </p>
+      <h2>编辑判断与商业展示区分</h2>
+      <p>
+        站内套餐金额、周期与流量口径尽量忠实反映归档来源；优惠码仅在确有公开来源时提供。若您发现某项套餐信息已变动或链接异常，欢迎通过<a href="/contact/">联系与信息更正</a>页面告知我们。
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .jdk-section { padding-top: 28px; }
+  .jdk-prose h2 { margin: 24px 0 10px; font-family: var(--jdk-font-display); font-size: 1.25rem; }
+  .jdk-prose h2:first-child { margin-top: 0; }
+  .jdk-prose p { font-size: 0.94rem; line-height: 1.8; color: var(--jdk-ink-secondary); }
+  .jdk-prose code { font-family: var(--jdk-font-mono); font-size: 0.85em; background: var(--jdk-tray); padding: 1px 5px; border-radius: 2px; }
+</style>

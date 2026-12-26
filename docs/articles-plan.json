@@ -1,0 +1,3950 @@
+{
+  "version": "1.0.0",
+  "site": "https://jiedianku2027.top/",
+  "updatedAt": "2026-12-26",
+  "ruleNote": "2026-12-21 editorial planning rule: 4 batches of 50 (20 internal 10-article shards). Pilot 10 counts within Batch 1.",
+  "totalPlanned": 200,
+  "batchPlan": [
+    50,
+    50,
+    50,
+    50
+  ],
+  "shardSize": 10,
+  "totalShards": 20,
+  "pilotCount": 10,
+  "pilotDistinctTypes": 9,
+  "totalPlannedArticleFaqs": 2000,
+  "articles": [
+    {
+      "id": "JDK-001",
+      "batch": 1,
+      "shard": "B1-S1",
+      "pilotCandidate": true,
+      "status": "published",
+      "title": "环球梯 2027 深度参考：10 档套餐、IEPL 物理专线与 80% 折后口径解析",
+      "slug": "huanqiuti-review-2027",
+      "primaryKeyword": "环球梯评测 2027",
+      "searchIntent": "commercial",
+      "articleType": "brand_review",
+      "topicSlug": "brands",
+      "uniqueAngle": "基于归档参考口径拆解环球梯 10 档套餐阶梯、VLESS 协议支持及 80% 参考折后价的真实适用边界。",
+      "relatedBrands": [
+        "huanqiuti"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-002",
+      "batch": 1,
+      "shard": "B1-S1",
+      "pilotCandidate": true,
+      "status": "published",
+      "title": "环球梯与大佬云怎么选：从折后参考口径、套餐层级到专线标签对照",
+      "slug": "huanqiuti-vs-dalaoyun-line-billing",
+      "primaryKeyword": "环球梯和大佬云对比",
+      "searchIntent": "comparison",
+      "articleType": "comparison",
+      "topicSlug": "comparisons",
+      "uniqueAngle": "将排名第一与第二的品牌放在同一原价/折后参考坐标系下，重点对比 10 档与 7 档结构差异。",
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-003",
+      "batch": 1,
+      "shard": "B1-S1",
+      "pilotCandidate": true,
+      "status": "published",
+      "title": "2027 节点服务计费精算：原价口径、80% 参考折后价与单 GB 成本算法",
+      "slug": "2027-node-billing-discount-math",
+      "primaryKeyword": "节点单GB成本计算",
+      "searchIntent": "informational",
+      "articleType": "pricing_analysis",
+      "topicSlug": "billing",
+      "uniqueAngle": "用可复算的公式讲透月付、季付、年付与流量倍率如何共同决定每 GB 实际支出。",
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "yunjixiexian"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-004",
+      "batch": 1,
+      "shard": "B1-S1",
+      "pilotCandidate": true,
+      "status": "published",
+      "title": "Clash Verge Rev 入门配置指南：订阅导入、分流策略与 Mihomo 内核要点",
+      "slug": "clash-verge-rev-setup-guide",
+      "primaryKeyword": "Clash Verge Rev 教程",
+      "searchIntent": "tutorial",
+      "articleType": "client_guide",
+      "topicSlug": "clients",
+      "uniqueAngle": "围绕桌面端 Clash Verge Rev 的安装、订阅更新、系统代理与规则组排错给出完整上手流程。",
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "jilianyun"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-005",
+      "batch": 1,
+      "shard": "B1-S1",
+      "pilotCandidate": true,
+      "status": "published",
+      "title": "IEPL、IPLC 与 BGP 中转有什么区别：入口、跨境段与成本结构拆解",
+      "slug": "iepl-iplc-bgp-line-differences",
+      "primaryKeyword": "IEPL和IPLC区别",
+      "searchIntent": "informational",
+      "articleType": "protocol_line",
+      "topicSlug": "protocols",
+      "uniqueAngle": "撇开营销标签，从国内接入层与跨境传输层两个维度说明三类线路的真实边界。",
+      "relatedBrands": [
+        "huanqiuti",
+        "langwang",
+        "muguangjiasu"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-006",
+      "batch": 1,
+      "shard": "B1-S1",
+      "pilotCandidate": true,
+      "status": "published",
+      "title": "节点订阅导入失败与全超时排查：从 HTTP 状态码到系统时间校准",
+      "slug": "subscription-import-failure-fix",
+      "primaryKeyword": "订阅导入失败怎么办",
+      "searchIntent": "troubleshooting",
+      "articleType": "troubleshooting",
+      "topicSlug": "clients",
+      "uniqueAngle": "按报错现象建立自上而下的排错顺序，快速定位网络阻断、格式不匹配与本地时钟偏差。",
+      "relatedBrands": [
+        "huanqiuti",
+        "shanyue",
+        "guangsuyun"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-007",
+      "batch": 1,
+      "shard": "B1-S1",
+      "pilotCandidate": true,
+      "status": "published",
+      "title": "远程办公与开发者选型指南：代码仓库、API 调用与低抖动线路规划",
+      "slug": "remote-work-dev-node-selection",
+      "primaryKeyword": "开发者节点选型 2027",
+      "searchIntent": "commercial",
+      "articleType": "scenario_pick",
+      "topicSlug": "comparisons",
+      "uniqueAngle": "聚焦 Git、包管理、云控制台与视频会议场景，优先衡量丢包抖动与备用协议冗余。",
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "jilianyun",
+        "feiv"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-008",
+      "batch": 1,
+      "shard": "B1-S1",
+      "pilotCandidate": true,
+      "status": "published",
+      "title": "月付试错与退款边界避坑：如何避免长周期锁定与不透明续费条款",
+      "slug": "monthly-trial-refund-risk-guide",
+      "primaryKeyword": "机场退款与月付避坑",
+      "searchIntent": "informational",
+      "articleType": "risk_avoidance",
+      "topicSlug": "risks",
+      "uniqueAngle": "总结下单前核验售后工单、重置周期与短周期试错步骤，降低一次性年付沉没风险。",
+      "relatedBrands": [
+        "yunjixiexian",
+        "sujie",
+        "kexinyun"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-009",
+      "batch": 1,
+      "shard": "B1-S1",
+      "pilotCandidate": true,
+      "status": "published",
+      "title": "商业 VPN 与代理机场有什么本质差异：架构、客户端生态与计费方式",
+      "slug": "vpn-vs-airport-concept-explainer",
+      "primaryKeyword": "VPN和机场区别",
+      "searchIntent": "informational",
+      "articleType": "concept_explainer",
+      "topicSlug": "protocols",
+      "uniqueAngle": "对比传统全流量 VPN 应用与基于订阅规则分流的节点服务，帮新手按需求选对品类。",
+      "relatedBrands": [
+        "huanqiuti",
+        "guangsuyun"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-010",
+      "batch": 1,
+      "shard": "B1-S1",
+      "pilotCandidate": true,
+      "status": "published",
+      "title": "大佬云 2027 档案解析：7 档套餐、VLESS 专线布局与原价口径评估",
+      "slug": "dalaoyun-review-2027",
+      "primaryKeyword": "大佬云怎么样 2027",
+      "searchIntent": "commercial",
+      "articleType": "brand_review",
+      "topicSlug": "brands",
+      "uniqueAngle": "围绕大佬云原价参考口径、IEPL/IPLC 混合标签与 7 档套餐跨度，分析中高频用户的适配性。",
+      "relatedBrands": [
+        "dalaoyun"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-011",
+      "batch": 1,
+      "shard": "B1-S2",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "云界线 2027 品牌参考：精简 2 档套餐与 IEPL 专线定位分析",
+      "slug": "yunjixiexian-review-2027",
+      "primaryKeyword": "云界线评测 2027",
+      "searchIntent": "commercial",
+      "articleType": "brand_review",
+      "topicSlug": "brands",
+      "uniqueAngle": "解析云界线以 2 档精简方案切入 IEPL 专线的产品逻辑，说明适合与不适合的用户类型。",
+      "relatedBrands": [
+        "yunjixiexian"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-012",
+      "batch": 1,
+      "shard": "B1-S2",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "神行加速 2027 档案拆解：4 档套餐、优惠码记录与线路参数核对",
+      "slug": "shenxingjiasu-review-2027",
+      "primaryKeyword": "神行加速评测 2027",
+      "searchIntent": "commercial",
+      "articleType": "brand_review",
+      "topicSlug": "brands",
+      "uniqueAngle": "从 4 档套餐结构、原价口径及 sx0077 优惠码记录出发，评估其日常主力与备选定位。",
+      "relatedBrands": [
+        "shenxingjiasu"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-013",
+      "batch": 1,
+      "shard": "B1-S2",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "榴莲云 2027 品牌解析：5 档套餐梯度与 IEPL/IPLC 协议兼容观察",
+      "slug": "liulianyun-review-2027",
+      "primaryKeyword": "榴莲云怎么样 2027",
+      "searchIntent": "commercial",
+      "articleType": "brand_review",
+      "topicSlug": "brands",
+      "uniqueAngle": "梳理榴莲云 5 档档位的流量与周期覆盖特征，提示下单前核验 ll88 优惠适用范围。",
+      "relatedBrands": [
+        "liulianyun"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-014",
+      "batch": 1,
+      "shard": "B1-S2",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "闪电鼠 2027 参考档案：4 档 VLESS 专线方案与使用成本观察",
+      "slug": "shandianshu-review-2027",
+      "primaryKeyword": "闪电鼠评测 2027",
+      "searchIntent": "commercial",
+      "articleType": "brand_review",
+      "topicSlug": "brands",
+      "uniqueAngle": "以原价展示口径审视闪电鼠 4 档套餐配置，分析其对主流 Mihomo 与 Xray 客户端的适配面。",
+      "relatedBrands": [
+        "shandianshu"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-015",
+      "batch": 1,
+      "shard": "B1-S2",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "闪跃 2027 品牌深读：6 档套餐覆盖面、IEPL 架构与预算适配点",
+      "slug": "shanyue-review-2027",
+      "primaryKeyword": "闪跃机场评测 2027",
+      "searchIntent": "commercial",
+      "articleType": "brand_review",
+      "topicSlug": "brands",
+      "uniqueAngle": "关注闪跃第 7 位固定排名的 6 档套餐设计，讨论多档位选择对不同用量用户的友好度。",
+      "relatedBrands": [
+        "shanyue"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-016",
+      "batch": 1,
+      "shard": "B1-S2",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "极连云 2027 档案评估：Trojan 与 VLESS 双协议专线差异化价值",
+      "slug": "jilianyun-review-2027",
+      "primaryKeyword": "极连云怎么样 2027",
+      "searchIntent": "commercial",
+      "articleType": "brand_review",
+      "topicSlug": "brands",
+      "uniqueAngle": "突出极连云同时支持 Trojan 与 VLESS 的协议冗余优势，适合对旧客户端兼容有要求的用户。",
+      "relatedBrands": [
+        "jilianyun"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-017",
+      "batch": 1,
+      "shard": "B1-S2",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "光速云 2027 品牌核验：官网信息、3 档套餐与 IEPL/IPLC 定位",
+      "slug": "guangsuyun-review-2027",
+      "primaryKeyword": "光速云评测 2027",
+      "searchIntent": "commercial",
+      "articleType": "brand_review",
+      "topicSlug": "brands",
+      "uniqueAngle": "结合已记录官网与推广入口核对注意事项，客观拆解光速云 3 档精简方案的选择思路。",
+      "relatedBrands": [
+        "guangsuyun"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-018",
+      "batch": 1,
+      "shard": "B1-S2",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "飞V 2027 品牌参考：IEPL 与 BGP 混合入口、4 档方案与无优惠码口径",
+      "slug": "feiv-review-2027",
+      "primaryKeyword": "飞V机场评测 2027",
+      "searchIntent": "commercial",
+      "articleType": "brand_review",
+      "topicSlug": "brands",
+      "uniqueAngle": "分析飞V 在无公开优惠码记录情况下按原价评估的方式，以及 IEPL/BGP 混合标签的含义。",
+      "relatedBrands": [
+        "feiv"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-019",
+      "batch": 1,
+      "shard": "B1-S2",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "隐形人 2027 档案梳理：4 档专线套餐与原价预算对比建议",
+      "slug": "yinxingren-review-2027",
+      "primaryKeyword": "隐形人评测 2027",
+      "searchIntent": "commercial",
+      "articleType": "brand_review",
+      "topicSlug": "brands",
+      "uniqueAngle": "聚焦隐形人 4 档 VLESS 方案的透明核验步骤，帮助用户识别其与头部品牌之间的定位差距。",
+      "relatedBrands": [
+        "yinxingren"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-020",
+      "batch": 1,
+      "shard": "B1-S2",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "浪网 2027 品牌解析：BGP 多线出口搭配 VLESS/Trojan 双协议评估",
+      "slug": "langwang-review-2027",
+      "primaryKeyword": "浪网机场评测 2027",
+      "searchIntent": "commercial",
+      "articleType": "brand_review",
+      "topicSlug": "brands",
+      "uniqueAngle": "探讨浪网 BGP 多线架构在跨运营商访问场景的特点，以及双协议对多设备家庭环境的意义。",
+      "relatedBrands": [
+        "langwang"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-021",
+      "batch": 1,
+      "shard": "B1-S3",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "暮光加速 2027 档案解析：IPLC/BGP 专线标签与 4 档套餐观察",
+      "slug": "muguangjiasu-review-2027",
+      "primaryKeyword": "暮光加速评测 2027",
+      "searchIntent": "commercial",
+      "articleType": "brand_review",
+      "topicSlug": "brands",
+      "uniqueAngle": "从暮光加速的 4 档方案与原价基准切入，说明跨运营商环境下的入口体验核验要点。",
+      "relatedBrands": [
+        "muguangjiasu"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-022",
+      "batch": 1,
+      "shard": "B1-S3",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "光年梯 2027 品牌参考：3 档 IEPL 专线结构与 GNT80 优惠码核验提示",
+      "slug": "guangnianti-review-2027",
+      "primaryKeyword": "光年梯怎么样 2027",
+      "searchIntent": "commercial",
+      "articleType": "brand_review",
+      "topicSlug": "brands",
+      "uniqueAngle": "强调光年梯已按最新口径更新跳转地址，并提供核验优惠码与原价成本的理性步骤。",
+      "relatedBrands": [
+        "guangnianti"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-023",
+      "batch": 1,
+      "shard": "B1-S3",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "速界 2027 档案评估：2 档精简专线方案的适用边界与备选价值",
+      "slug": "sujie-review-2027",
+      "primaryKeyword": "速界机场评测 2027",
+      "searchIntent": "commercial",
+      "articleType": "brand_review",
+      "topicSlug": "brands",
+      "uniqueAngle": "分析速界 2 档套餐的决策简单性优势，同时提示重度流量用户关注后续升级弹性。",
+      "relatedBrands": [
+        "sujie"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-024",
+      "batch": 1,
+      "shard": "B1-S3",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "灵动云 2027 品牌深读：4 档方案搭配 VLESS 与 Trojan 双协议观察",
+      "slug": "lingdongyun-review-2027",
+      "primaryKeyword": "灵动云评测 2027",
+      "searchIntent": "commercial",
+      "articleType": "brand_review",
+      "topicSlug": "brands",
+      "uniqueAngle": "以多终端兼容视角解析灵动云双协议支持，给出从月付试用到长期保留的评估清单。",
+      "relatedBrands": [
+        "lingdongyun"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-025",
+      "batch": 1,
+      "shard": "B1-S3",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "梯子云 2027 品牌梳理：4 档 IEPL/IPLC 套餐与原价横向位置",
+      "slug": "tiziyun-review-2027",
+      "primaryKeyword": "梯子云怎么样 2027",
+      "searchIntent": "commercial",
+      "articleType": "brand_review",
+      "topicSlug": "brands",
+      "uniqueAngle": "结合站内固定排序说明梯子云在 20 个收录品牌中的参数特点与新手核验注意事项。",
+      "relatedBrands": [
+        "tiziyun"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-026",
+      "batch": 1,
+      "shard": "B1-S3",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "边缘节点 2027 档案解析：2 档 IPLC/VLESS 精简方案与优惠码记录",
+      "slug": "bianyuanjiedian-review-2027",
+      "primaryKeyword": "边缘节点评测 2027",
+      "searchIntent": "commercial",
+      "articleType": "brand_review",
+      "topicSlug": "brands",
+      "uniqueAngle": "探讨边缘节点精简套餐在备用线路场景的定位，提醒核对 xk808 优惠码结账有效性。",
+      "relatedBrands": [
+        "bianyuanjiedian"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-027",
+      "batch": 1,
+      "shard": "B1-S3",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "快狸 2027 品牌参考：单档 IPLC 方案的极简定位与适用限制",
+      "slug": "kuaili-review-2027",
+      "primaryKeyword": "快狸机场评测 2027",
+      "searchIntent": "commercial",
+      "articleType": "brand_review",
+      "topicSlug": "brands",
+      "uniqueAngle": "剖析快狸仅 1 档归档套餐带来的透明感与扩展局限，帮助低频或单一需求用户做取舍。",
+      "relatedBrands": [
+        "kuaili"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-028",
+      "batch": 1,
+      "shard": "B1-S3",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "可信云 2027 档案分析：2 档 IPLC/IEPL 方案与原价核验思路",
+      "slug": "kexinyun-review-2027",
+      "primaryKeyword": "可信云怎么样 2027",
+      "searchIntent": "commercial",
+      "articleType": "brand_review",
+      "topicSlug": "brands",
+      "uniqueAngle": "从 2 档套餐结构和 kxy80 优惠记录出发，客观说明可信云作为备选方案时的检查清单。",
+      "relatedBrands": [
+        "kexinyun"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-029",
+      "batch": 1,
+      "shard": "B1-S3",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "2027 机场推荐怎么判断不踩坑：先看口径、协议与试错成本的五步法",
+      "slug": "2027-airport-selection-framework",
+      "primaryKeyword": "2027机场推荐",
+      "searchIntent": "commercial",
+      "articleType": "scenario_pick",
+      "topicSlug": "comparisons",
+      "uniqueAngle": "摒弃主观口号，用可验证的口径透明度、协议匹配、计费周期与备用冗余五维度筛选服务商。",
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "yunjixiexian",
+        "shanyue",
+        "jilianyun"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-030",
+      "batch": 1,
+      "shard": "B1-S3",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "2027 科学上网节点选购框架：从设备平台到月度预算的完整核对表",
+      "slug": "2027-node-buying-checklist",
+      "primaryKeyword": "2027节点选购指南",
+      "searchIntent": "commercial",
+      "articleType": "scenario_pick",
+      "topicSlug": "billing",
+      "uniqueAngle": "将选型过程拆成确定终端、核对协议、测算月均成本和设定退出底线四个可执行阶段。",
+      "relatedBrands": [
+        "huanqiuti",
+        "shenxingjiasu",
+        "liulianyun",
+        "shandianshu"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-031",
+      "batch": 1,
+      "shard": "B1-S4",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "Shadowrocket（小火箭）使用指南：订阅更新、规则分流与节点测速误区",
+      "slug": "shadowrocket-ios-guide",
+      "primaryKeyword": "Shadowrocket 教程",
+      "searchIntent": "tutorial",
+      "articleType": "client_guide",
+      "topicSlug": "clients",
+      "uniqueAngle": "针对 iOS 端 Shadowrocket 讲解订阅导入、按需分流、HTTPS 解密边界与延迟测试正确解读。",
+      "relatedBrands": [
+        "huanqiuti",
+        "jilianyun",
+        "langwang"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-032",
+      "batch": 1,
+      "shard": "B1-S4",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "Mihomo（Clash Meta）内核配置入门：核心字段、DNS 与规则集结构",
+      "slug": "mihomo-core-configuration-guide",
+      "primaryKeyword": "Mihomo 配置教程",
+      "searchIntent": "tutorial",
+      "articleType": "client_guide",
+      "topicSlug": "clients",
+      "uniqueAngle": "拆解 Mihomo 配置中最容易出错的 proxy-groups、dns 与 rule-providers 字段关系。",
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-033",
+      "batch": 1,
+      "shard": "B1-S4",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "FlClash 跨平台上手教程：Windows 与 Android 同步配置的实用技巧",
+      "slug": "flclash-cross-platform-guide",
+      "primaryKeyword": "FlClash 使用教程",
+      "searchIntent": "tutorial",
+      "articleType": "client_guide",
+      "topicSlug": "clients",
+      "uniqueAngle": "聚焦 FlClash 统一的 Flutter 界面优势，说明多端规则一致化与常见权限设置要点。",
+      "relatedBrands": [
+        "shenxingjiasu",
+        "liulianyun"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-034",
+      "batch": 1,
+      "shard": "B1-S4",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "v2rayN 桌面端配置指南：Xray 内核切换、路由规则与系统代理排错",
+      "slug": "v2rayn-windows-guide",
+      "primaryKeyword": "v2rayN 教程",
+      "searchIntent": "tutorial",
+      "articleType": "client_guide",
+      "topicSlug": "clients",
+      "uniqueAngle": "面向习惯轻量界面的 Windows 用户，梳理 v2rayN 的核心更新、协议兼容与分流规则配置。",
+      "relatedBrands": [
+        "huanqiuti",
+        "jilianyun",
+        "guangsuyun"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-035",
+      "batch": 1,
+      "shard": "B1-S4",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "v2rayNG 安卓端设置要点：分应用代理、电池优化与断连预防",
+      "slug": "v2rayng-android-guide",
+      "primaryKeyword": "v2rayNG 教程",
+      "searchIntent": "tutorial",
+      "articleType": "client_guide",
+      "topicSlug": "clients",
+      "uniqueAngle": "解决安卓系统后台杀进程导致断连的高频问题，并说明分应用绕过国内 App 的配置思路。",
+      "relatedBrands": [
+        "shandianshu",
+        "tiziyun"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-036",
+      "batch": 1,
+      "shard": "B1-S4",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "sing-box 上手与 JSON 配置框架：为什么越来越多新客户端转向该内核",
+      "slug": "sing-box-client-guide",
+      "primaryKeyword": "sing-box 教程",
+      "searchIntent": "tutorial",
+      "articleType": "client_guide",
+      "topicSlug": "clients",
+      "uniqueAngle": "介绍 sing-box 的统一内核理念、outbounds 与 route 结构，帮助进阶用户理解未来生态。",
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "feiv"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-037",
+      "batch": 1,
+      "shard": "B1-S4",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "Stash 客户端使用参考：苹果生态 Clash 规则兼容与 iCloud 同步",
+      "slug": "stash-ios-macos-guide",
+      "primaryKeyword": "Stash 教程",
+      "searchIntent": "tutorial",
+      "articleType": "client_guide",
+      "topicSlug": "clients",
+      "uniqueAngle": "面向 iOS 与 macOS 双持用户，讲解 Stash 如何平滑承接现有 YAML 订阅与规则覆写。",
+      "relatedBrands": [
+        "shanyue",
+        "guangnianti"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-038",
+      "batch": 1,
+      "shard": "B1-S4",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "Hiddify 上手评估：多协议统一界面、一键模式与进阶参数开关",
+      "slug": "hiddify-multi-platform-guide",
+      "primaryKeyword": "Hiddify 教程",
+      "searchIntent": "tutorial",
+      "articleType": "client_guide",
+      "topicSlug": "clients",
+      "uniqueAngle": "说明 Hiddify 在新手零门槛与底层 sing-box 灵活性之间的平衡，适合多设备快速部署。",
+      "relatedBrands": [
+        "feiv",
+        "yinxingren",
+        "lingdongyun"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-039",
+      "batch": 1,
+      "shard": "B1-S4",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "OpenClash 软路由部署思路：局域网透明代理、绕过内网与性能评估",
+      "slug": "openclash-router-guide",
+      "primaryKeyword": "OpenClash 教程",
+      "searchIntent": "tutorial",
+      "articleType": "client_guide",
+      "topicSlug": "clients",
+      "uniqueAngle": "从家庭网关稳定性角度梳理 OpenClash 的核心模式选择、DNS 劫持避免及设备白名单策略。",
+      "relatedBrands": [
+        "dalaoyun",
+        "langwang",
+        "muguangjiasu"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-040",
+      "batch": 1,
+      "shard": "B1-S4",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "Quantumult X 规则与分流入门：订阅解析器、策略组与重写边界",
+      "slug": "quantumult-x-guide",
+      "primaryKeyword": "Quantumult X 教程",
+      "searchIntent": "tutorial",
+      "articleType": "client_guide",
+      "topicSlug": "clients",
+      "uniqueAngle": "帮助 iOS 用户理清圈X 的分流策略写法，提醒避免滥用来源不明的远程重写脚本。",
+      "relatedBrands": [
+        "jilianyun",
+        "lingdongyun"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-041",
+      "batch": 1,
+      "shard": "B1-S5",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "Surge 进阶工作流指南：增强模式、规则性能与网络调试思路",
+      "slug": "surge-macos-ios-guide",
+      "primaryKeyword": "Surge 使用教程",
+      "searchIntent": "tutorial",
+      "articleType": "client_guide",
+      "topicSlug": "clients",
+      "uniqueAngle": "聚焦 Surge 在 macOS 与 iOS 端的网络诊断能力，说明高阶用户如何利用请求日志优化分流。",
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-042",
+      "batch": 1,
+      "shard": "B1-S5",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "Karing 客户端体验指南：跨平台订阅整合与低配置门槛实践",
+      "slug": "karing-client-guide",
+      "primaryKeyword": "Karing 使用教程",
+      "searchIntent": "tutorial",
+      "articleType": "client_guide",
+      "topicSlug": "clients",
+      "uniqueAngle": "评估 Karing 在多订阅合并与简易 UI 方面的特点，说明其适合快速上手的典型设备组合。",
+      "relatedBrands": [
+        "shenxingjiasu",
+        "sujie"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-043",
+      "batch": 1,
+      "shard": "B1-S5",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "VLESS 协议技术浅析：轻量封装、TLS 依赖与客户端支持现状",
+      "slug": "vless-protocol-explained",
+      "primaryKeyword": "VLESS 协议原理",
+      "searchIntent": "informational",
+      "articleType": "protocol_line",
+      "topicSlug": "protocols",
+      "uniqueAngle": "解释 VLESS 为何成为 2027 收录品牌的主流协议，以及它为何必须搭配外层加密与传输层理解。",
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "yunjixiexian",
+        "guangsuyun"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-044",
+      "batch": 1,
+      "shard": "B1-S5",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "Trojan 协议定位解析：为何仍有品牌保留与 VLESS 并行的双协议方案",
+      "slug": "trojan-protocol-explained",
+      "primaryKeyword": "Trojan 协议怎么样",
+      "searchIntent": "informational",
+      "articleType": "protocol_line",
+      "topicSlug": "protocols",
+      "uniqueAngle": "从伪装特征、历史兼容与客户端覆盖面说明 Trojan 在当前多协议生态中的实际价值。",
+      "relatedBrands": [
+        "jilianyun",
+        "langwang",
+        "lingdongyun"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-045",
+      "batch": 1,
+      "shard": "B1-S5",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "Hysteria2 协议边界解析：QUIC 高速优势与 UDP 限速网络限制",
+      "slug": "hysteria2-protocol-explained",
+      "primaryKeyword": "Hysteria2 协议评测",
+      "searchIntent": "informational",
+      "articleType": "protocol_line",
+      "topicSlug": "protocols",
+      "uniqueAngle": "客观对比 Hysteria2 在弱网高丢包下的吞吐优势，以及在企业网或晚高峰 UDP 限速时的回落策略。",
+      "relatedBrands": [
+        "feiv",
+        "muguangjiasu"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-046",
+      "batch": 1,
+      "shard": "B1-S5",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "Shadowsocks 协议在 2027 年的定位：AEAD 演进、兼容场景与局限",
+      "slug": "shadowsocks-2027-status",
+      "primaryKeyword": "Shadowsocks 还有用吗",
+      "searchIntent": "informational",
+      "articleType": "protocol_line",
+      "topicSlug": "protocols",
+      "uniqueAngle": "厘清传统 Shadowsocks 与 AEAD/2022 改进版的差异，说明它为何多作为兼容备选出现。",
+      "relatedBrands": [
+        "jilianyun",
+        "langwang"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-047",
+      "batch": 1,
+      "shard": "B1-S5",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "VLESS-REALITY 与传统 TLS1.3 证书方案差异：部署与客户端要求",
+      "slug": "reality-tls-overview",
+      "primaryKeyword": "VLESS REALITY 区别",
+      "searchIntent": "informational",
+      "articleType": "protocol_line",
+      "topicSlug": "protocols",
+      "uniqueAngle": "用通俗语言说明无自有域名证书场景下的握手验证思路，以及老旧客户端可能遇到的兼容报错。",
+      "relatedBrands": [
+        "huanqiuti",
+        "bianyuanjiedian"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-048",
+      "batch": 1,
+      "shard": "B1-S5",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "TLS 1.3 握手对节点连接延迟的影响：首包耗时与会话复用原理",
+      "slug": "tls-13-handshake-basics",
+      "primaryKeyword": "TLS 1.3 延迟影响",
+      "searchIntent": "informational",
+      "articleType": "protocol_line",
+      "topicSlug": "protocols",
+      "uniqueAngle": "解释为何节点 ping 值不高但打开网页仍慢，揭示 TLS 握手往返次数与 DNS 解析的叠加影响。",
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "shanyue"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-049",
+      "batch": 1,
+      "shard": "B1-S5",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "QUIC 与 UDP 流量在代理中的表现：HTTP/3、语音通话与游戏延迟",
+      "slug": "quic-udp-proxy-behavior",
+      "primaryKeyword": "UDP 代理丢包",
+      "searchIntent": "informational",
+      "articleType": "protocol_line",
+      "topicSlug": "protocols",
+      "uniqueAngle": "分析 TCP 与 UDP 转发差异，指导用户判断是否需要为视频会议或游戏单独指定策略组。",
+      "relatedBrands": [
+        "feiv",
+        "langwang",
+        "muguangjiasu"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-050",
+      "batch": 1,
+      "shard": "B1-S5",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "BGP 多线入口究竟解决什么问题：跨电信联通移动接入差异拆解",
+      "slug": "bgp-multi-line-ingress",
+      "primaryKeyword": "BGP 多线入口作用",
+      "searchIntent": "informational",
+      "articleType": "protocol_line",
+      "topicSlug": "protocols",
+      "uniqueAngle": "从三网互联互通痛点解释 BGP 接入价值，说明入口质量为何有时比出口地区更影响晚高峰。",
+      "relatedBrands": [
+        "langwang",
+        "muguangjiasu",
+        "feiv"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-051",
+      "batch": 2,
+      "shard": "B2-S1",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "十档梯队对决精简两档：环球梯与云界线的套餐选择逻辑差异",
+      "slug": "huanqiuti-vs-yunjixiexian-tiers",
+      "primaryKeyword": "环球梯和云界线对比",
+      "searchIntent": "comparison",
+      "articleType": "comparison",
+      "topicSlug": "comparisons",
+      "uniqueAngle": "聚焦多档位精细匹配与极简两档决策之间的取舍，结合参考价口径分析长期成本弹性。",
+      "relatedBrands": [
+        "huanqiuti",
+        "yunjixiexian"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-052",
+      "batch": 2,
+      "shard": "B2-S1",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "单协议 VLESS 遇到双协议 Trojan：环球梯与极连云兼容性横评",
+      "slug": "huanqiuti-vs-jilianyun-protocols",
+      "primaryKeyword": "环球梯和极连云对比",
+      "searchIntent": "comparison",
+      "articleType": "comparison",
+      "topicSlug": "comparisons",
+      "uniqueAngle": "从老旧路由器与多平台客户端兼容角度，对比两者的协议覆盖面及套餐数量差距。",
+      "relatedBrands": [
+        "huanqiuti",
+        "jilianyun"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-053",
+      "batch": 2,
+      "shard": "B2-S1",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "同样主打 IEPL 专线：大佬云 7 档与闪跃 6 档的预算阶梯对照",
+      "slug": "dalaoyun-vs-shanyue-ladder",
+      "primaryKeyword": "大佬云和闪跃对比",
+      "searchIntent": "comparison",
+      "articleType": "comparison",
+      "topicSlug": "comparisons",
+      "uniqueAngle": "在同一原价口径下比对两个多档位专线品牌的流量阶梯分布与优惠码记录信息。",
+      "relatedBrands": [
+        "dalaoyun",
+        "shanyue"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-054",
+      "batch": 2,
+      "shard": "B2-S1",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "多档选择还是精简直选：大佬云与光速云档案透明度及官网信息比较",
+      "slug": "dalaoyun-vs-guangsuyun-clarity",
+      "primaryKeyword": "大佬云和光速云对比",
+      "searchIntent": "comparison",
+      "articleType": "comparison",
+      "topicSlug": "comparisons",
+      "uniqueAngle": "结合光速云已记录官网信息与大佬云更丰富的档位覆盖，帮助偏好简约或精细的用户做判断。",
+      "relatedBrands": [
+        "dalaoyun",
+        "guangsuyun"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-055",
+      "batch": 2,
+      "shard": "B2-S1",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "位居第二梯队的正面对照：神行加速 4 档与榴莲云 5 档结构解析",
+      "slug": "shenxingjiasu-vs-liulianyun-mid",
+      "primaryKeyword": "神行加速和榴莲云对比",
+      "searchIntent": "comparison",
+      "articleType": "comparison",
+      "topicSlug": "comparisons",
+      "uniqueAngle": "针对 4 档与 5 档原价同级对手，拆解两者在优惠记录、协议与日常场景上的细微差异。",
+      "relatedBrands": [
+        "shenxingjiasu",
+        "liulianyun"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-056",
+      "batch": 2,
+      "shard": "B2-S1",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "同为 4 档 IEPL/IPLC：神行加速与闪电鼠选型先看哪三项参数",
+      "slug": "shenxingjiasu-vs-shandianshu-pick",
+      "primaryKeyword": "神行加速和闪电鼠对比",
+      "searchIntent": "comparison",
+      "articleType": "comparison",
+      "topicSlug": "comparisons",
+      "uniqueAngle": "当套餐数与协议标签高度接近时，给出按结算实时价、入口表现与售后响应决策的实操法。",
+      "relatedBrands": [
+        "shenxingjiasu",
+        "shandianshu"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-057",
+      "batch": 2,
+      "shard": "B2-S1",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "从轻度试用到重度扩容：榴莲云 5 档与闪跃 6 档升级路径对比",
+      "slug": "liulianyun-vs-shanyue-scaling",
+      "primaryKeyword": "榴莲云和闪跃对比",
+      "searchIntent": "comparison",
+      "articleType": "comparison",
+      "topicSlug": "comparisons",
+      "uniqueAngle": "站在用量逐年增长的视角，比较两者在中高流量段位上的衔接顺畅度与原价预算控制。",
+      "relatedBrands": [
+        "liulianyun",
+        "shanyue"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-058",
+      "batch": 2,
+      "shard": "B2-S1",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "双协议选手怎么挑：极连云 IPLC/IEPL 与浪网 BGP 多线定位对照",
+      "slug": "jilianyun-vs-langwang-dual-proto",
+      "primaryKeyword": "极连云和浪网对比",
+      "searchIntent": "comparison",
+      "articleType": "comparison",
+      "topicSlug": "comparisons",
+      "uniqueAngle": "两者均支持 VLESS 与 Trojan，但接入线路标签不同，本文拆解跨网家庭用户的实际考量点。",
+      "relatedBrands": [
+        "jilianyun",
+        "langwang"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-059",
+      "batch": 2,
+      "shard": "B2-S1",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "Trojan 兼容备选对决：极连云 3 档与灵动云 4 档多端适配分析",
+      "slug": "jilianyun-vs-lingdongyun-compat",
+      "primaryKeyword": "极连云和灵动云对比",
+      "searchIntent": "comparison",
+      "articleType": "comparison",
+      "topicSlug": "comparisons",
+      "uniqueAngle": "以需要兼顾旧版客户端或软路由的用户视角，对比两者在优惠码记录与档位数量上的区别。",
+      "relatedBrands": [
+        "jilianyun",
+        "lingdongyun"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-060",
+      "batch": 2,
+      "shard": "B2-S1",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "都是 3 档专线方案：光速云与光年梯在入口口径与优惠记录上的差异",
+      "slug": "guangsuyun-vs-guangnianti-three",
+      "primaryKeyword": "光速云和光年梯对比",
+      "searchIntent": "comparison",
+      "articleType": "comparison",
+      "topicSlug": "comparisons",
+      "uniqueAngle": "并排核对光速云的官网公开线索与光年梯最新跳转口径，辅助追求精简三档的用户筛查。",
+      "relatedBrands": [
+        "guangsuyun",
+        "guangnianti"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-061",
+      "batch": 2,
+      "shard": "B2-S2",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "极简两档专线对碰：云界线与速界的预算锚点及备选适配度",
+      "slug": "yunjixiexian-vs-sujie-minimal",
+      "primaryKeyword": "云界线和速界对比",
+      "searchIntent": "comparison",
+      "articleType": "comparison",
+      "topicSlug": "comparisons",
+      "uniqueAngle": "对比两个同样只有 2 档归档方案的品牌，评估其在主备组合中担任不同角色的可能。",
+      "relatedBrands": [
+        "yunjixiexian",
+        "sujie"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-062",
+      "batch": 2,
+      "shard": "B2-S2",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "带 BGP 标签怎么选：飞V（IEPL/BGP）与暮光加速（IPLC/BGP）对照",
+      "slug": "feiv-vs-muguangjiasu-bgp",
+      "primaryKeyword": "飞V和暮光加速对比",
+      "searchIntent": "comparison",
+      "articleType": "comparison",
+      "topicSlug": "comparisons",
+      "uniqueAngle": "两者均标注 BGP 与无公开优惠码口径，从专线类型与跨运营商兼容性角度给出验证顺序。",
+      "relatedBrands": [
+        "feiv",
+        "muguangjiasu"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-063",
+      "batch": 2,
+      "shard": "B2-S2",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "四档原价方案直比：飞V 与隐形人分别更适合哪类网络环境",
+      "slug": "feiv-vs-yinxingren-four",
+      "primaryKeyword": "飞V和隐形人对比",
+      "searchIntent": "comparison",
+      "articleType": "comparison",
+      "topicSlug": "comparisons",
+      "uniqueAngle": "拆解 IEPL/BGP 组合与 IEPL/IPLC 组合在不同地区宽带环境下的测试关注点。",
+      "relatedBrands": [
+        "feiv",
+        "yinxingren"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-064",
+      "batch": 2,
+      "shard": "B2-S2",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "多线出口碰上专线混合：浪网与暮光加速的协议及宽带适应面",
+      "slug": "langwang-vs-muguangjiasu-cross",
+      "primaryKeyword": "浪网和暮光加速对比",
+      "searchIntent": "comparison",
+      "articleType": "comparison",
+      "topicSlug": "comparisons",
+      "uniqueAngle": "从是否需要 Trojan 兼容性切入，说明单协议与双协议在跨品牌切换时的成本差异。",
+      "relatedBrands": [
+        "langwang",
+        "muguangjiasu"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-065",
+      "batch": 2,
+      "shard": "B2-S2",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "同处 4 档无码区间：隐形人与梯子云的横向筛选维度",
+      "slug": "yinxingren-vs-tiziyun-entry",
+      "primaryKeyword": "隐形人和梯子云对比",
+      "searchIntent": "comparison",
+      "articleType": "comparison",
+      "topicSlug": "comparisons",
+      "uniqueAngle": "在参数高度相似的同档对比中，演示如何用实际晚高峰测试和工单响应速度拉开区分度。",
+      "relatedBrands": [
+        "yinxingren",
+        "tiziyun"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-066",
+      "batch": 2,
+      "shard": "B2-S2",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "轻量备用池二选一：速界与边缘节点的 2 档结构与优惠核验",
+      "slug": "sujie-vs-bianyuanjiedian-backup",
+      "primaryKeyword": "速界和边缘节点对比",
+      "searchIntent": "comparison",
+      "articleType": "comparison",
+      "topicSlug": "comparisons",
+      "uniqueAngle": "围绕“只做备份不作主力”的需求，核对两者在协议、线路标签与优惠记录上的差异。",
+      "relatedBrands": [
+        "sujie",
+        "bianyuanjiedian"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-067",
+      "batch": 2,
+      "shard": "B2-S2",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "1 档极简碰上 2 档双选：快狸与可信云的适用人群边界对照",
+      "slug": "kuaili-vs-kexinyun-compact",
+      "primaryKeyword": "快狸和可信云对比",
+      "searchIntent": "comparison",
+      "articleType": "comparison",
+      "topicSlug": "comparisons",
+      "uniqueAngle": "分析单一固定套餐与基础双档方案在试用灵活性和后续扩容需求上的直观取舍。",
+      "relatedBrands": [
+        "kuaili",
+        "kexinyun"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-068",
+      "batch": 2,
+      "shard": "B2-S2",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "VLESS 专精还是双协议兼顾：闪电鼠与灵动云的客户端切换成本",
+      "slug": "shandianshu-vs-lingdongyun-proto",
+      "primaryKeyword": "闪电鼠和灵动云对比",
+      "searchIntent": "comparison",
+      "articleType": "comparison",
+      "topicSlug": "comparisons",
+      "uniqueAngle": "量化拥有多台不同年代设备时，多一种 Trojan 协议可能节省的客户端折腾时间。",
+      "relatedBrands": [
+        "shandianshu",
+        "lingdongyun"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-069",
+      "batch": 2,
+      "shard": "B2-S2",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "3 档 IEPL 对阵 2 档 IPLC：光年梯与边缘节点的档位覆盖对比",
+      "slug": "guangnianti-vs-bianyuanjiedian-val",
+      "primaryKeyword": "光年梯和边缘节点对比",
+      "searchIntent": "comparison",
+      "articleType": "comparison",
+      "topicSlug": "comparisons",
+      "uniqueAngle": "结合 GNT80 与 xk808 的核验提示，比较两者作为中型或备用方案的套餐弹性。",
+      "relatedBrands": [
+        "guangnianti",
+        "bianyuanjiedian"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-070",
+      "batch": 2,
+      "shard": "B2-S2",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "头部多档位横向参照：环球梯 10 档与闪跃 6 档的长期预算规划",
+      "slug": "huanqiuti-vs-shanyue-value",
+      "primaryKeyword": "环球梯和闪跃对比",
+      "searchIntent": "comparison",
+      "articleType": "comparison",
+      "topicSlug": "comparisons",
+      "uniqueAngle": "围绕年付周期与参考折后口径差异，分析大档位品牌在家庭或团队分工中的适配度。",
+      "relatedBrands": [
+        "huanqiuti",
+        "shanyue"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-071",
+      "batch": 2,
+      "shard": "B2-S3",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "榜单前三横向透视：环球梯、大佬云与云界线的结构与适用分层",
+      "slug": "top-3-brands-2027-matrix",
+      "primaryKeyword": "三大主流专线品牌对比",
+      "searchIntent": "comparison",
+      "articleType": "comparison",
+      "topicSlug": "comparisons",
+      "uniqueAngle": "从套餐数（10/7/2）、价格口径与专线定位快速建立前三名之间的清晰差异图谱。",
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "yunjixiexian"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-072",
+      "batch": 2,
+      "shard": "B2-S3",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "神行加速、榴莲云与闪电鼠三强并看：同梯队 4–5 档方案如何择优",
+      "slug": "ranks-4-to-6-tier-compare",
+      "primaryKeyword": "神行榴莲闪电鼠对比",
+      "searchIntent": "comparison",
+      "articleType": "comparison",
+      "topicSlug": "comparisons",
+      "uniqueAngle": "聚焦 4–6 位同级梯队的参数重叠区，提出按个人宽带与结算实时价决胜的实操建议。",
+      "relatedBrands": [
+        "shenxingjiasu",
+        "liulianyun",
+        "shandianshu"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-073",
+      "batch": 2,
+      "shard": "B2-S3",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "闪跃、极连云与光速云横评：多档位、双协议与官网线索的三种长板",
+      "slug": "ranks-7-to-9-tier-compare",
+      "primaryKeyword": "闪跃极连云光速云对比",
+      "searchIntent": "comparison",
+      "articleType": "comparison",
+      "topicSlug": "comparisons",
+      "uniqueAngle": "用长板视角分别剖析三者最鲜明的差异化特征，避免在同质化对比中陷入纠结。",
+      "relatedBrands": [
+        "shanyue",
+        "jilianyun",
+        "guangsuyun"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-074",
+      "batch": 2,
+      "shard": "B2-S3",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "支持 Trojan 与 VLESS 双协议的品牌盘点：极连云、浪网与灵动云",
+      "slug": "dual-protocol-brands-roundup",
+      "primaryKeyword": "双协议节点品牌对比",
+      "searchIntent": "comparison",
+      "articleType": "comparison",
+      "topicSlug": "protocols",
+      "uniqueAngle": "集中对比站内仅有的 3 个双协议记录品牌，梳理多设备混用家庭或旧内核路由器的选型优先序。",
+      "relatedBrands": [
+        "jilianyun",
+        "langwang",
+        "lingdongyun"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-075",
+      "batch": 2,
+      "shard": "B2-S3",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "带 BGP 标签的三家方案对照：飞V、浪网与暮光加速的入口思路",
+      "slug": "bgp-labeled-brands-roundup",
+      "primaryKeyword": "BGP专线品牌盘点",
+      "searchIntent": "comparison",
+      "articleType": "comparison",
+      "topicSlug": "protocols",
+      "uniqueAngle": "汇总标注 BGP 的品牌特征，指导移动/联通/电信混用环境用户如何安排对比测试。",
+      "relatedBrands": [
+        "feiv",
+        "langwang",
+        "muguangjiasu"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-076",
+      "batch": 2,
+      "shard": "B2-S3",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "精简套餐品牌合集：1–2 档方案为何有时比 10 档更容易做决定",
+      "slug": "compact-plan-brands-compare",
+      "primaryKeyword": "精简套餐节点对比",
+      "searchIntent": "comparison",
+      "articleType": "comparison",
+      "topicSlug": "comparisons",
+      "uniqueAngle": "针对选择困难用户，分析云界线、速界、边缘节点、快狸与可信云的极简结构利弊。",
+      "relatedBrands": [
+        "yunjixiexian",
+        "sujie",
+        "bianyuanjiedian",
+        "kuaili",
+        "kexinyun"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-077",
+      "batch": 2,
+      "shard": "B2-S3",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "多档位阶梯品牌对比：5 档以上方案对重度与多场景用户的优势",
+      "slug": "high-tier-plan-brands-compare",
+      "primaryKeyword": "多档位专线品牌比较",
+      "searchIntent": "comparison",
+      "articleType": "comparison",
+      "topicSlug": "billing",
+      "uniqueAngle": "说明 5–10 档套餐阶梯在控制浪费、按季动态升降档方面的财务灵活性价值。",
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "shanyue",
+        "liulianyun"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-078",
+      "batch": 2,
+      "shard": "B2-S3",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "有优惠码记录与无公开优惠码品牌怎么公平比较：先对齐结算基准",
+      "slug": "promo-code-recorded-brands-audit",
+      "primaryKeyword": "节点优惠码对比口径",
+      "searchIntent": "comparison",
+      "articleType": "comparison",
+      "topicSlug": "billing",
+      "uniqueAngle": "提醒读者不要因有无优惠码标签直接判优劣，统一折算实付原价或参考折后价后再看性价比。",
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "feiv",
+        "yinxingren",
+        "tiziyun"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-079",
+      "batch": 2,
+      "shard": "B2-S3",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "按 IEPL 与 IPLC 标签归类 20 个品牌：看懂标签背后的核验重点",
+      "slug": "iplc-vs-iepl-labeled-brands",
+      "primaryKeyword": "IEPL与IPLC品牌分类",
+      "searchIntent": "comparison",
+      "articleType": "comparison",
+      "topicSlug": "protocols",
+      "uniqueAngle": "纠正“标签越长越稳定”的误区，给出按主力专线组合筛选候选池的务实方法。",
+      "relatedBrands": [
+        "huanqiuti",
+        "yunjixiexian",
+        "guangnianti",
+        "kuaili",
+        "bianyuanjiedian"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-080",
+      "batch": 2,
+      "shard": "B2-S3",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "主备双订阅怎么搭更稳：从 20 个品牌中组合低冲突冗余方案",
+      "slug": "2027-backup-pair-combinations",
+      "primaryKeyword": "节点主备搭配建议",
+      "searchIntent": "comparison",
+      "articleType": "comparison",
+      "topicSlug": "risks",
+      "uniqueAngle": "倡导“不同协议+不同入口风格”的主备搭配原则，降低单一线路或单一协议同时故障的概率。",
+      "relatedBrands": [
+        "huanqiuti",
+        "jilianyun",
+        "langwang",
+        "yunjixiexian",
+        "kuaili"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-081",
+      "batch": 2,
+      "shard": "B2-S4",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "月付、季付与年付真实盈亏平衡点：用风险折现算清最优付费周期",
+      "slug": "monthly-vs-quarterly-vs-annual-math",
+      "primaryKeyword": "月付年付怎么选更划算",
+      "searchIntent": "informational",
+      "articleType": "pricing_analysis",
+      "topicSlug": "billing",
+      "uniqueAngle": "引入“可用月数预期”概念，量化年付折扣需要稳定运行几个月才能覆盖中断风险。",
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "shanyue"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-082",
+      "batch": 2,
+      "shard": "B2-S4",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "按量不限时流量包 vs 周期重置套餐：谁的长期持有成本更低",
+      "slug": "pay-as-you-go-vs-monthly-plan",
+      "primaryKeyword": "按量付费流量包划算吗",
+      "searchIntent": "informational",
+      "articleType": "pricing_analysis",
+      "topicSlug": "billing",
+      "uniqueAngle": "通过不同月均消耗量（10GB/50GB/200GB）划出清晰的盈亏分界线。",
+      "relatedBrands": [
+        "yunjixiexian",
+        "sujie",
+        "kuaili"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-083",
+      "batch": 2,
+      "shard": "B2-S4",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "节点倍率如何吃掉你的套餐流量：1x、1.5x 与 3x 真实消耗账本",
+      "slug": "node-multiplier-hidden-cost",
+      "primaryKeyword": "节点倍率是什么意思",
+      "searchIntent": "informational",
+      "articleType": "pricing_analysis",
+      "topicSlug": "billing",
+      "uniqueAngle": "用实际看视频与下载用例说明忽略倍率标注为何会让标称低价套餐变得更贵。",
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "shenxingjiasu"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-084",
+      "batch": 2,
+      "shard": "B2-S4",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "为什么站内仅环球梯展示 80% 参考折后价：透明口径边界说明",
+      "slug": "huanqiuti-80pct-reference-explained",
+      "primaryKeyword": "环球梯80%折后价口径",
+      "searchIntent": "informational",
+      "articleType": "pricing_analysis",
+      "topicSlug": "billing",
+      "uniqueAngle": "详细解释站点统一的归档参考口径原则，避免读者误以为其余品牌不存在实时活动或将参考价当成保价。",
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "yunjixiexian"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-085",
+      "batch": 2,
+      "shard": "B2-S4",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "首购优惠与续费原价的账单落差：避免第二年预算突然翻倍",
+      "slug": "first-order-vs-renewal-price-trap",
+      "primaryKeyword": "机场首购优惠续费陷阱",
+      "searchIntent": "informational",
+      "articleType": "pricing_analysis",
+      "topicSlug": "billing",
+      "uniqueAngle": "教用户在计算年度预算时把“续费期原价”单独列一行，提前预判长期总持有成本。",
+      "relatedBrands": [
+        "liulianyun",
+        "shandianshu",
+        "guangnianti"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-086",
+      "batch": 2,
+      "shard": "B2-S4",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "2027 节点预算分层指南：入门轻量、主流主力与重度团队怎么分配",
+      "slug": "budget-tiers-2027-planning",
+      "primaryKeyword": "2027节点预算规划",
+      "searchIntent": "commercial",
+      "articleType": "pricing_analysis",
+      "topicSlug": "billing",
+      "uniqueAngle": "不绑死失效历史低价，以当前合理月度预算区间建立可执行的选型预期与冗余预留。",
+      "relatedBrands": [
+        "huanqiuti",
+        "yunjixiexian",
+        "kuaili",
+        "dalaoyun"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-087",
+      "batch": 2,
+      "shard": "B2-S4",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "同时在线设备数限制对家庭账单的影响：多人共享前必算的一笔账",
+      "slug": "device-concurrency-cost-factor",
+      "primaryKeyword": "节点设备数限制怎么算",
+      "searchIntent": "informational",
+      "articleType": "pricing_analysis",
+      "topicSlug": "billing",
+      "uniqueAngle": "分析路由器统一出口与多终端直连在并发计费规则上的差异，避免账号触发风控或额外加购。",
+      "relatedBrands": [
+        "huanqiuti",
+        "shanyue",
+        "langwang"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-088",
+      "batch": 2,
+      "shard": "B2-S4",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "结算页隐性成本清单：汇率折算、通道手续费与最小充值额检查",
+      "slug": "payment-fee-exchange-rate-cost",
+      "primaryKeyword": "节点付款手续费注意",
+      "searchIntent": "informational",
+      "articleType": "pricing_analysis",
+      "topicSlug": "billing",
+      "uniqueAngle": "提醒读者在跨渠道结算时比较含手续费的最终应付总额，而非商品列表里的标示整数价。",
+      "relatedBrands": [
+        "guangsuyun",
+        "feiv",
+        "yinxingren"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-089",
+      "batch": 2,
+      "shard": "B2-S4",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "为什么多数人只用了 30% 套餐流量：根据历史记录动态降档省钱法",
+      "slug": "unused-traffic-waste-audit",
+      "primaryKeyword": "流量浪费怎么省钱",
+      "searchIntent": "informational",
+      "articleType": "pricing_analysis",
+      "topicSlug": "billing",
+      "uniqueAngle": "引导用户通过客户端流量统计核对过去 30 天真实用量，在下个周期及时调整档位避免浪费。",
+      "relatedBrands": [
+        "dalaoyun",
+        "liulianyun",
+        "shanyue"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-090",
+      "batch": 2,
+      "shard": "B2-S4",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "把备用订阅算进总成本：稳健用户一年到底需要准备多少网络预算",
+      "slug": "annual-tco-with-backup-budget",
+      "primaryKeyword": "代理服务年度总成本",
+      "searchIntent": "informational",
+      "articleType": "pricing_analysis",
+      "topicSlug": "billing",
+      "uniqueAngle": "提出“主力预算 80% + 备用应急 20%”的家庭与办公年度配置框架。",
+      "relatedBrands": [
+        "huanqiuti",
+        "jilianyun",
+        "kuaili"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-091",
+      "batch": 2,
+      "shard": "B2-S5",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "高校学生与学术查阅选型思路：低浪费流量规划与文献访问稳定要点",
+      "slug": "student-research-node-pick",
+      "primaryKeyword": "学生党节点怎么选",
+      "searchIntent": "commercial",
+      "articleType": "scenario_pick",
+      "topicSlug": "billing",
+      "uniqueAngle": "围绕学期忙闲波动与校园网环境特点，建议优先短周期灵活方案与规范分流规则。",
+      "relatedBrands": [
+        "yunjixiexian",
+        "sujie",
+        "guangnianti"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-092",
+      "batch": 2,
+      "shard": "B2-S5",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "设计师与创意工作者指南：Figma、素材库与大文件上传带宽考量",
+      "slug": "designer-figma-cloud-pick",
+      "primaryKeyword": "设计师节点选型",
+      "searchIntent": "commercial",
+      "articleType": "scenario_pick",
+      "topicSlug": "comparisons",
+      "uniqueAngle": "区分下载吞吐与上行稳定性的不同诉求，给出适合协同设计软件的分流例外建议。",
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "shanyue"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-093",
+      "batch": 2,
+      "shard": "B2-S5",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "跨境电商日常运营网络要点：多账号环境隔离与稳定出口思路",
+      "slug": "cross-border-ecommerce-pick",
+      "primaryKeyword": "跨境电商网络选型",
+      "searchIntent": "commercial",
+      "articleType": "scenario_pick",
+      "topicSlug": "risks",
+      "uniqueAngle": "特别强调共享机场 IP 不等同于独享商业环境，提示合规风险与分业务隔离原则。",
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "jilianyun"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-094",
+      "batch": 2,
+      "shard": "B2-S5",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "留学生假期回国与海外差旅场景：跨区访问与临时短周期衔接",
+      "slug": "overseas-study-return-pick",
+      "primaryKeyword": "短期差旅节点怎么选",
+      "searchIntent": "commercial",
+      "articleType": "scenario_pick",
+      "topicSlug": "billing",
+      "uniqueAngle": "针对几周到数月的阶段性使用需求，说明精简档位与不限时方案如何避免长期空置浪费。",
+      "relatedBrands": [
+        "kuaili",
+        "bianyuanjiedian",
+        "kexinyun"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-095",
+      "batch": 2,
+      "shard": "B2-S5",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "4K 流媒体播放体验关键因素：出口地区、高峰带宽与倍率消耗评估",
+      "slug": "4k-streaming-node-pick",
+      "primaryKeyword": "流媒体节点选购要点",
+      "searchIntent": "commercial",
+      "articleType": "scenario_pick",
+      "topicSlug": "protocols",
+      "uniqueAngle": "解析高码率视频对稳定下行和真实流量消耗的双向压力，并提示版权区差异的客观波动。",
+      "relatedBrands": [
+        "huanqiuti",
+        "shenxingjiasu",
+        "liulianyun"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-096",
+      "batch": 2,
+      "shard": "B2-S5",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "AI 工具与 API 协作网络选型：长连接稳定、IP 洁净度与分流规则",
+      "slug": "ai-workflow-node-pick",
+      "primaryKeyword": "AI工具节点怎么选",
+      "searchIntent": "commercial",
+      "articleType": "scenario_pick",
+      "topicSlug": "protocols",
+      "uniqueAngle": "聚焦网页端对话与 CLI/API 长连接对节点出口一致性及断流重试的高敏感特性。",
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "feiv",
+        "jilianyun"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-097",
+      "batch": 2,
+      "shard": "B2-S5",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "高频商旅移动办公方案：弱网漫游切换、机场 Wi-Fi 防护与轻客户端",
+      "slug": "business-travel-mobile-pick",
+      "primaryKeyword": "移动办公代理方案",
+      "searchIntent": "commercial",
+      "articleType": "scenario_pick",
+      "topicSlug": "clients",
+      "uniqueAngle": "围绕蜂窝与酒店 Wi-Fi 频繁切换的痛点，给出手机端低耗电配置与快速重连建议。",
+      "relatedBrands": [
+        "shandianshu",
+        "guangsuyun",
+        "yinxingren"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-098",
+      "batch": 2,
+      "shard": "B2-S5",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "多成员家庭网络共享方案：软路由分流、儿童设备过滤与并发评估",
+      "slug": "family-shared-router-pick",
+      "primaryKeyword": "家庭软路由节点选型",
+      "searchIntent": "commercial",
+      "articleType": "scenario_pick",
+      "topicSlug": "clients",
+      "uniqueAngle": "兼顾电视盒子、平板与手机混用场景，强调本地直连白名单和故障快速旁路开关的重要性。",
+      "relatedBrands": [
+        "dalaoyun",
+        "langwang",
+        "muguangjiasu"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-099",
+      "batch": 2,
+      "shard": "B2-S5",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "平时几乎不用只防应急：低频用户的极简备用节点挑选准则",
+      "slug": "low-frequency-backup-pick",
+      "primaryKeyword": "备用节点怎么选",
+      "searchIntent": "commercial",
+      "articleType": "scenario_pick",
+      "topicSlug": "risks",
+      "uniqueAngle": "针对每月用量极低的用户，给出以精简档位、低运维负担和独立协议为核心的挑选标准。",
+      "relatedBrands": [
+        "kuaili",
+        "yunjixiexian",
+        "sujie",
+        "kexinyun"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-100",
+      "batch": 2,
+      "shard": "B2-S5",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "跨时区协作与多地区出口需求：如何验证欧亚美节点分布与切换体验",
+      "slug": "multi-region-collaboration-pick",
+      "primaryKeyword": "多地区节点怎么评估",
+      "searchIntent": "commercial",
+      "articleType": "scenario_pick",
+      "topicSlug": "comparisons",
+      "uniqueAngle": "指导需要同时访问亚太与欧美服务的人群，关注冷门地区节点是否长期维护而非仅看热门港新日。",
+      "relatedBrands": [
+        "huanqiuti",
+        "shanyue",
+        "tiziyun",
+        "lingdongyun"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-101",
+      "batch": 3,
+      "shard": "B3-S1",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "Fake-IP 与 Redir-Host 怎么选：DNS 响应速度与本地应用兼容对比",
+      "slug": "fake-ip-vs-redir-host-guide",
+      "primaryKeyword": "Fake-IP和Redir-Host区别",
+      "searchIntent": "tutorial",
+      "articleType": "client_guide",
+      "topicSlug": "clients",
+      "uniqueAngle": "用直观的数据包流向图解两类 DNS 工作模式，并列出需要加入 Fake-IP 过滤清单的常见内网服务。",
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-102",
+      "batch": 3,
+      "shard": "B3-S1",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "Mihomo 与 sing-box RULE-SET 自动更新配置：减少规则滞后与内存占用",
+      "slug": "rule-set-auto-update-best-practice",
+      "primaryKeyword": "RULE-SET 规则集配置",
+      "searchIntent": "tutorial",
+      "articleType": "client_guide",
+      "topicSlug": "clients",
+      "uniqueAngle": "介绍如何从臃肿的大体量内联规则迁移到按需引用的外部规则集并合理设置更新间隔。",
+      "relatedBrands": [
+        "huanqiuti",
+        "jilianyun"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-103",
+      "batch": 3,
+      "shard": "B3-S1",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "Windows 与 macOS 开启 TUN 模式注意事项：虚拟网卡与路由冲突防范",
+      "slug": "tun-mode-windows-macos-guide",
+      "primaryKeyword": "TUN模式怎么设置",
+      "searchIntent": "tutorial",
+      "articleType": "client_guide",
+      "topicSlug": "clients",
+      "uniqueAngle": "说明 TUN 模式接管全局流量的优势与风险，给出和公司 VPN、虚拟机共存的排除配置。",
+      "relatedBrands": [
+        "shenxingjiasu",
+        "liulianyun"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-104",
+      "batch": 3,
+      "shard": "B3-S1",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "OpenClash 旁路由与局域网分流实战：让指定设备直连或走特定策略组",
+      "slug": "openclash-subnet-bypass-rules",
+      "primaryKeyword": "OpenClash 设备分流",
+      "searchIntent": "tutorial",
+      "articleType": "client_guide",
+      "topicSlug": "clients",
+      "uniqueAngle": "面向家庭中既有 NAS/监控又有办公电脑的混合拓扑，提供清晰的 IP 段与域名绕行思路。",
+      "relatedBrands": [
+        "langwang",
+        "muguangjiasu"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-105",
+      "batch": 3,
+      "shard": "B3-S1",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "从旧版 Clash 迁移到 Mihomo 内核：废弃字段清理与兼容核验清单",
+      "slug": "mihomo-config-migration-checklist",
+      "primaryKeyword": "Clash迁移Mihomo教程",
+      "searchIntent": "tutorial",
+      "articleType": "client_guide",
+      "topicSlug": "clients",
+      "uniqueAngle": "逐项列出规则格式变化、核心参数调整与备份还原步骤，确保平滑升级不丢自定义规则。",
+      "relatedBrands": [
+        "huanqiuti",
+        "shanyue"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-106",
+      "batch": 3,
+      "shard": "B3-S1",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "读懂 sing-box JSON 配置骨架：inbounds、outbounds、dns 与 route 分工",
+      "slug": "sing-box-json-template-anatomy",
+      "primaryKeyword": "sing-box JSON配置详解",
+      "searchIntent": "tutorial",
+      "articleType": "client_guide",
+      "topicSlug": "clients",
+      "uniqueAngle": "避免复制来路不明的长配置，带读者拆解四个核心块并掌握最小可调试模板。",
+      "relatedBrands": [
+        "feiv",
+        "dalaoyun"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-107",
+      "batch": 3,
+      "shard": "B3-S1",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "Shadowrocket 配置与模块进阶：按域名分流、自定义策略与安全边界",
+      "slug": "shadowrocket-module-basics",
+      "primaryKeyword": "Shadowrocket 模块教程",
+      "searchIntent": "tutorial",
+      "articleType": "client_guide",
+      "topicSlug": "clients",
+      "uniqueAngle": "区分分流规则、重写与脚本模块的能力边界，提醒谨慎导入第三方未审计模块。",
+      "relatedBrands": [
+        "jilianyun",
+        "lingdongyun"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-108",
+      "batch": 3,
+      "shard": "B3-S1",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "Surge 策略组设计范式：自动测速、故障转移与手动固定怎么搭配",
+      "slug": "surge-rule-groups-optimization",
+      "primaryKeyword": "Surge 策略组优化",
+      "searchIntent": "tutorial",
+      "articleType": "client_guide",
+      "topicSlug": "clients",
+      "uniqueAngle": "解释为何过度依赖 url-test 反而可能引发频繁切节点掉线，给出更稳的分组方案。",
+      "relatedBrands": [
+        "huanqiuti",
+        "guangsuyun"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-109",
+      "batch": 3,
+      "shard": "B3-S1",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "代理环境下的 DNS 分流配置原理：国内域名直连解析与海外防污染",
+      "slug": "dns-split-routing-setup",
+      "primaryKeyword": "代理DNS分流设置",
+      "searchIntent": "tutorial",
+      "articleType": "client_guide",
+      "topicSlug": "clients",
+      "uniqueAngle": "梳理 nameserver 与 fallback / dns.rules 的协作机制，解决国内网站打开慢与 CDN 漂移问题。",
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "yunjixiexian"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-110",
+      "batch": 3,
+      "shard": "B3-S1",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "多订阅并存管理工作流：主备分离切换与避免规则互相覆盖的方法",
+      "slug": "multi-subscription-profile-workflow",
+      "primaryKeyword": "多订阅管理教程",
+      "searchIntent": "tutorial",
+      "articleType": "client_guide",
+      "topicSlug": "clients",
+      "uniqueAngle": "教拥有主力与备用两条订阅的用户在主流客户端中隔离配置文件，实现故障秒级切换。",
+      "relatedBrands": [
+        "huanqiuti",
+        "jilianyun",
+        "kuaili"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-111",
+      "batch": 3,
+      "shard": "B3-S2",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "Clash Verge Rev 与 FlClash 对比：桌面精细调优 vs 跨端统一体验",
+      "slug": "clash-verge-rev-vs-flclash",
+      "primaryKeyword": "Clash Verge Rev和FlClash对比",
+      "searchIntent": "comparison",
+      "articleType": "client_guide",
+      "topicSlug": "clients",
+      "uniqueAngle": "从内存占用、界面布局、内核更新频率与安卓协同四方面帮助用户在两大热门客户端间选择。",
+      "relatedBrands": [
+        "huanqiuti",
+        "shenxingjiasu"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-112",
+      "batch": 3,
+      "shard": "B3-S2",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "v2rayN 对决 Clash Verge Rev：Windows 用户选轻量化还是规则生态",
+      "slug": "v2rayn-vs-clash-verge-rev",
+      "primaryKeyword": "v2rayN和Clash Verge Rev对比",
+      "searchIntent": "comparison",
+      "articleType": "client_guide",
+      "topicSlug": "clients",
+      "uniqueAngle": "区分“只求简单连上”与“复杂分流精细管理”两类需求，给出清晰的桌面端选择建议。",
+      "relatedBrands": [
+        "huanqiuti",
+        "jilianyun"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-113",
+      "batch": 3,
+      "shard": "B3-S2",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "Shadowrocket 与 Stash 横向对比：iOS 端价格、规则语法与双持体验",
+      "slug": "shadowrocket-vs-stash-ios",
+      "primaryKeyword": "小火箭和Stash对比",
+      "searchIntent": "comparison",
+      "articleType": "client_guide",
+      "topicSlug": "clients",
+      "uniqueAngle": "从是否同时拥有 Mac 设备、是否习惯 YAML 配置语法两个核心变量做客观区分。",
+      "relatedBrands": [
+        "shanyue",
+        "jilianyun"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-114",
+      "batch": 3,
+      "shard": "B3-S2",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "Shadowrocket 与 Quantumult X 怎么挑：轻量上手与高阶定制取舍",
+      "slug": "shadowrocket-vs-quantumult-x",
+      "primaryKeyword": "小火箭和圈X对比",
+      "searchIntent": "comparison",
+      "articleType": "client_guide",
+      "topicSlug": "clients",
+      "uniqueAngle": "厘清两款老牌 iOS 客户端在维护节奏、学习曲线与策略可视化方面的真实差异。",
+      "relatedBrands": [
+        "lingdongyun",
+        "jilianyun"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-115",
+      "batch": 3,
+      "shard": "B3-S2",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "Surge 与 Stash 定位对比：专业网络调试套件与日常规则客户端",
+      "slug": "surge-vs-stash-apple-ecosystem",
+      "primaryKeyword": "Surge和Stash对比",
+      "searchIntent": "comparison",
+      "articleType": "client_guide",
+      "topicSlug": "clients",
+      "uniqueAngle": "结合授权费用门槛与实际用到的功能覆盖率，帮助苹果生态用户避免过度消费。",
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-116",
+      "batch": 3,
+      "shard": "B3-S2",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "安卓端 v2rayNG 对比 Hiddify：传统 Xray 路线与新一代统一体验",
+      "slug": "v2rayng-vs-hiddify-android",
+      "primaryKeyword": "v2rayNG和Hiddify对比",
+      "searchIntent": "comparison",
+      "articleType": "client_guide",
+      "topicSlug": "clients",
+      "uniqueAngle": "比较两者对新协议适配速度、分应用代理易用性与老旧安卓机型耗电表现的影响。",
+      "relatedBrands": [
+        "shandianshu",
+        "feiv"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-117",
+      "batch": 3,
+      "shard": "B3-S2",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "Karing 与 Hiddify 怎么选：同样主打多平台低门槛客户端差异分析",
+      "slug": "karing-vs-hiddify-multiplatform",
+      "primaryKeyword": "Karing和Hiddify对比",
+      "searchIntent": "comparison",
+      "articleType": "client_guide",
+      "topicSlug": "clients",
+      "uniqueAngle": "聚焦新手首次安装到成功分流的步骤数与异常提示可读性，给出客观对比。",
+      "relatedBrands": [
+        "sujie",
+        "yinxingren"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-118",
+      "batch": 3,
+      "shard": "B3-S2",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "Mihomo 与 sing-box 内核对比：配置可读性、性能特征与生态走向",
+      "slug": "mihomo-vs-sing-box-core",
+      "primaryKeyword": "Mihomo和sing-box对比",
+      "searchIntent": "comparison",
+      "articleType": "client_guide",
+      "topicSlug": "clients",
+      "uniqueAngle": "从底层能力、订阅生态兼容性与规则维护成本出发，说明普通用户何时需要关心内核。",
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "feiv"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-119",
+      "batch": 3,
+      "shard": "B3-S2",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "电脑本地代理还是软路由透明代理：稳定性、维护成本与排错难度对照",
+      "slug": "desktop-vs-router-proxy-choice",
+      "primaryKeyword": "本地代理和软路由对比",
+      "searchIntent": "comparison",
+      "articleType": "client_guide",
+      "topicSlug": "clients",
+      "uniqueAngle": "提示非折腾型用户谨慎将全家流量绑在单台软路由上，列出两类架构的维护成本边界。",
+      "relatedBrands": [
+        "dalaoyun",
+        "langwang",
+        "muguangjiasu"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-120",
+      "batch": 3,
+      "shard": "B3-S2",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "iOS 与 Android 代理客户端生态差异：商店限制、后台策略与购买成本",
+      "slug": "ios-vs-android-client-ecosystem",
+      "primaryKeyword": "iOS和Android代理客户端对比",
+      "searchIntent": "comparison",
+      "articleType": "client_guide",
+      "topicSlug": "clients",
+      "uniqueAngle": "帮助跨平台换机用户提前了解苹果区域账号要求、安卓保活设置与订阅互通方式。",
+      "relatedBrands": [
+        "huanqiuti",
+        "shandianshu",
+        "jilianyun"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-121",
+      "batch": 3,
+      "shard": "B3-S3",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "TLS 握手超时报错排查：区分节点失效、SNI 阻断与本地代理环路",
+      "slug": "tls-handshake-timeout-fix",
+      "primaryKeyword": "TLS握手超时怎么解决",
+      "searchIntent": "troubleshooting",
+      "articleType": "troubleshooting",
+      "topicSlug": "clients",
+      "uniqueAngle": "教你通过错误日志关键词判断问题是出现在本机网络层、证书校验层还是远端端口。",
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-122",
+      "batch": 3,
+      "shard": "B3-S3",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "代理开启后仍出现 DNS 泄露或国内网站解析绕远：分步自检与修复",
+      "slug": "dns-leak-pollution-fix",
+      "primaryKeyword": "DNS泄露怎么排查",
+      "searchIntent": "troubleshooting",
+      "articleType": "troubleshooting",
+      "topicSlug": "risks",
+      "uniqueAngle": "提供安全合规的自检方法，演示如何收口 DNS 出口并修复国内 CDN 被分配到海外的慢加载问题。",
+      "relatedBrands": [
+        "huanqiuti",
+        "yunjixiexian"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-123",
+      "batch": 3,
+      "shard": "B3-S3",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "更新订阅报 HTTP 403 / 502 / 504 怎么处理：区分风控、域名变更与缓存",
+      "slug": "subscription-http-403-502-fix",
+      "primaryKeyword": "订阅更新403怎么办",
+      "searchIntent": "troubleshooting",
+      "articleType": "troubleshooting",
+      "topicSlug": "clients",
+      "uniqueAngle": "按状态码给出对应处理动作，避免盲目反复刷新触发服务商订阅接口临时限频。",
+      "relatedBrands": [
+        "guangsuyun",
+        "guangnianti",
+        "shanyue"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-124",
+      "batch": 3,
+      "shard": "B3-S3",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "Clash / Mihomo 导入 YAML 提示语法错误：缩进、冒号与特殊字符排查",
+      "slug": "yaml-syntax-error-fix",
+      "primaryKeyword": "YAML配置报错排查",
+      "searchIntent": "troubleshooting",
+      "articleType": "troubleshooting",
+      "topicSlug": "clients",
+      "uniqueAngle": "总结手工修改配置时最易踩的 5 个格式坑，说明如何用本地校验快速定位出错行。",
+      "relatedBrands": [
+        "dalaoyun",
+        "shenxingjiasu"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-125",
+      "batch": 3,
+      "shard": "B3-S3",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "公司内网 VPN 与代理 TUN 模式冲突断网：路由表优先级与豁免设置",
+      "slug": "tun-corporate-vpn-conflict-fix",
+      "primaryKeyword": "TUN和公司VPN冲突",
+      "searchIntent": "troubleshooting",
+      "articleType": "troubleshooting",
+      "topicSlug": "clients",
+      "uniqueAngle": "针对远程办公族高频痛点，讲解关闭 TUN 改系统代理或配置内网网段绕行的安全方案。",
+      "relatedBrands": [
+        "huanqiuti",
+        "feiv"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-126",
+      "batch": 3,
+      "shard": "B3-S3",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "特定时段网页卡顿或视频转圈：如何判断是否遭遇 UDP / QUIC 限速",
+      "slug": "udp-quic-throttling-fix",
+      "primaryKeyword": "QUIC限速怎么解决",
+      "searchIntent": "troubleshooting",
+      "articleType": "troubleshooting",
+      "topicSlug": "protocols",
+      "uniqueAngle": "演示如何在客户端或浏览器临时禁用 QUIC 做对照测试，验证是否属于 UDP QoS 干扰。",
+      "relatedBrands": [
+        "feiv",
+        "langwang",
+        "muguangjiasu"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-127",
+      "batch": 3,
+      "shard": "B3-S3",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "电脑或手机时间误差几分钟导致全节点连不上：NTP 校准与排错",
+      "slug": "system-time-drift-vless-trojan",
+      "primaryKeyword": "系统时间不对连不上节点",
+      "searchIntent": "troubleshooting",
+      "articleType": "troubleshooting",
+      "topicSlug": "clients",
+      "uniqueAngle": "解释基于时间戳防重放机制的认证流程，提醒双系统切换用户尤其要注意硬件时钟同步。",
+      "relatedBrands": [
+        "jilianyun",
+        "huanqiuti",
+        "guangsuyun"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-128",
+      "batch": 3,
+      "shard": "B3-S3",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "规则更新后反而变慢或部分 App 断网：回滚策略与直连规则补丁",
+      "slug": "rule-update-high-latency-fix",
+      "primaryKeyword": "规则更新后变慢怎么办",
+      "searchIntent": "troubleshooting",
+      "articleType": "troubleshooting",
+      "topicSlug": "clients",
+      "uniqueAngle": "教用户快速比对变更前后的匹配日志，定位误走代理的国内服务或失效的直连域名。",
+      "relatedBrands": [
+        "liulianyun",
+        "shandianshu"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-129",
+      "batch": 3,
+      "shard": "B3-S3",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "iOS 锁屏一段时间后代理断开或无法唤醒：低电量模式与按需连接检查",
+      "slug": "ios-background-disconnect-fix",
+      "primaryKeyword": "iOS锁屏断连怎么解决",
+      "searchIntent": "troubleshooting",
+      "articleType": "troubleshooting",
+      "topicSlug": "clients",
+      "uniqueAngle": "排查内存回收、低电量模式与蜂窝/Wi-Fi 切换触发的隧道重建问题，改善日常连贯性。",
+      "relatedBrands": [
+        "shanyue",
+        "lingdongyun"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-130",
+      "batch": 3,
+      "shard": "B3-S3",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "提示 7890 / 10808 端口已被占用：定位残留进程与安全修改本地端口",
+      "slug": "lan-proxy-port-conflict-fix",
+      "primaryKeyword": "代理端口被占用怎么办",
+      "searchIntent": "troubleshooting",
+      "articleType": "troubleshooting",
+      "topicSlug": "clients",
+      "uniqueAngle": "提供 Windows 与 macOS 下安全查找占用进程并规范调整监听端口的清晰步骤。",
+      "relatedBrands": [
+        "huanqiuti",
+        "tiziyun"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-131",
+      "batch": 3,
+      "shard": "B3-S4",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "延迟、下载带宽与抖动哪个更重要：按真实业务场景重排评估指标",
+      "slug": "latency-throughput-jitter-guide",
+      "primaryKeyword": "延迟抖动和带宽哪个重要",
+      "searchIntent": "informational",
+      "articleType": "protocol_line",
+      "topicSlug": "protocols",
+      "uniqueAngle": "纠正盲目追逐测速截图数字的误区，建立面向网页、视频与交互会议的分层评价标准。",
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-132",
+      "batch": 3,
+      "shard": "B3-S4",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "为什么白天飞快晚上 8–11 点变慢：晚高峰拥塞定位与对比记录法",
+      "slug": "evening-peak-congestion-diagnosis",
+      "primaryKeyword": "晚高峰节点变慢原因",
+      "searchIntent": "troubleshooting",
+      "articleType": "troubleshooting",
+      "topicSlug": "protocols",
+      "uniqueAngle": "教用户用连续多日固定时段记录对比法，区分自家宽带波动、入口拥塞还是落地负载过高。",
+      "relatedBrands": [
+        "huanqiuti",
+        "yunjixiexian",
+        "langwang"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-133",
+      "batch": 3,
+      "shard": "B3-S4",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "港台日新美节点怎么选：物理距离、绕路风险与目标服务地域匹配",
+      "slug": "ingress-region-selection-guide",
+      "primaryKeyword": "节点地区怎么选",
+      "searchIntent": "informational",
+      "articleType": "protocol_line",
+      "topicSlug": "protocols",
+      "uniqueAngle": "说明选节点不仅看距离，还要看入口与目标站点的互联路径以及自身业务所在大区。",
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "shanyue"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-134",
+      "batch": 3,
+      "shard": "B3-S4",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "单入口与多入口节点池的容灾差异：维护窗口如何避免整体失联",
+      "slug": "single-vs-multi-ingress-failover",
+      "primaryKeyword": "多入口节点容灾原理",
+      "searchIntent": "informational",
+      "articleType": "protocol_line",
+      "topicSlug": "protocols",
+      "uniqueAngle": "解释多地域入口备份如何在单机房割接或光纤故障时维持基础连通性。",
+      "relatedBrands": [
+        "dalaoyun",
+        "feiv",
+        "muguangjiasu"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-135",
+      "batch": 3,
+      "shard": "B3-S4",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "为什么IP显示目标国家却仍被服务拒访：IP信誉、风控与定位库滞后",
+      "slug": "ip-reputation-region-mismatch",
+      "primaryKeyword": "节点IP地区不对怎么办",
+      "searchIntent": "troubleshooting",
+      "articleType": "troubleshooting",
+      "topicSlug": "protocols",
+      "uniqueAngle": "解释共享机房出口的常见风控触发机制，提醒理性看待第三方 IP 归属数据库差异。",
+      "relatedBrands": [
+        "huanqiuti",
+        "jilianyun",
+        "guangsuyun"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-136",
+      "batch": 3,
+      "shard": "B3-S4",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "流媒体可用状态为什么会波动：风控更新、共享出口与DNS解锁边界",
+      "slug": "streaming-unlock-instability-why",
+      "primaryKeyword": "流媒体解锁不稳定原因",
+      "searchIntent": "informational",
+      "articleType": "protocol_line",
+      "topicSlug": "protocols",
+      "uniqueAngle": "客观说明流媒体平台风控与出口池轮换的动态博弈，避免被“永久100%解锁”宣传误导。",
+      "relatedBrands": [
+        "shenxingjiasu",
+        "liulianyun",
+        "shanyue"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-137",
+      "batch": 3,
+      "shard": "B3-S4",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "网页偶发转圈但测速不低：丢包对 TCP 重传与实时体验的放大效应",
+      "slug": "packet-loss-diagnosis-basics",
+      "primaryKeyword": "节点丢包怎么判断",
+      "searchIntent": "troubleshooting",
+      "articleType": "troubleshooting",
+      "topicSlug": "protocols",
+      "uniqueAngle": "用通俗方式说明即使 2%–5% 的小幅丢包为何也会让交互网页与远程桌面明显卡顿。",
+      "relatedBrands": [
+        "langwang",
+        "muguangjiasu",
+        "feiv"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-138",
+      "batch": 3,
+      "shard": "B3-S4",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "部分大网页打不开但小文本正常：MTU 与分片问题的基础识别",
+      "slug": "mtu-fragmentation-quirks",
+      "primaryKeyword": "MTU分片影响代理吗",
+      "searchIntent": "troubleshooting",
+      "articleType": "troubleshooting",
+      "topicSlug": "clients",
+      "uniqueAngle": "在宽带拨号、TUN 虚拟网卡或嵌套 VPN 场景下识别分片卡死现象并给出稳妥排查思路。",
+      "relatedBrands": [
+        "dalaoyun",
+        "tiziyun"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-139",
+      "batch": 3,
+      "shard": "B3-S4",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "为什么不同测速工具跑出差距巨大的数字：单线程、多线程与节点缓存",
+      "slug": "speedtest-pitfalls-explained",
+      "primaryKeyword": "节点测速误差原因",
+      "searchIntent": "informational",
+      "articleType": "concept_explainer",
+      "topicSlug": "protocols",
+      "uniqueAngle": "揭示单节点突发测试与持续真实下载的区别，引导读者用日常高频操作作为最终体感标准。",
+      "relatedBrands": [
+        "huanqiuti",
+        "shandianshu"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-140",
+      "batch": 3,
+      "shard": "B3-S4",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "看懂代理客户端日志的 5 个关键词：快速区分直连、代理与拒绝连接",
+      "slug": "client-log-reading-basics",
+      "primaryKeyword": "代理客户端日志怎么看",
+      "searchIntent": "tutorial",
+      "articleType": "troubleshooting",
+      "topicSlug": "clients",
+      "uniqueAngle": "帮零基础用户识别 MATCH、DIRECT、PROXY、dial tcp 与 EOF 等高频日志片段。",
+      "relatedBrands": [
+        "huanqiuti",
+        "jilianyun"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-141",
+      "batch": 3,
+      "shard": "B3-S5",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "IEPL 与 IPLC 在物理路径与调度弹性上有什么区别：技术边界速览",
+      "slug": "iepl-vs-iplc-physical-path",
+      "primaryKeyword": "IEPL IPLC 物理专线区别",
+      "searchIntent": "informational",
+      "articleType": "protocol_line",
+      "topicSlug": "protocols",
+      "uniqueAngle": "从二层/以太网承载特性与维护调度角度客观科普两种专线名词的异同。",
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "kuaili"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-142",
+      "batch": 3,
+      "shard": "B3-S5",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "VLESS 与 Trojan 协议开销与握手行为对照：普通用户能感知多大差异",
+      "slug": "vless-vs-trojan-overhead",
+      "primaryKeyword": "VLESS和Trojan区别",
+      "searchIntent": "comparison",
+      "articleType": "protocol_line",
+      "topicSlug": "protocols",
+      "uniqueAngle": "澄清协议本身对极限带宽影响有限的事实，帮助读者把注意力放回线路和客户端兼容。",
+      "relatedBrands": [
+        "jilianyun",
+        "langwang",
+        "lingdongyun"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-143",
+      "batch": 3,
+      "shard": "B3-S5",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "Hysteria2 拥塞控制思路浅析：为何高丢包链路快但并非万能",
+      "slug": "hysteria2-congestion-control",
+      "primaryKeyword": "Hysteria2 原理与缺点",
+      "searchIntent": "informational",
+      "articleType": "protocol_line",
+      "topicSlug": "protocols",
+      "uniqueAngle": "解释其发包策略如何应对丢包，以及在运营商严控 UDP 时可能带来的波动代价。",
+      "relatedBrands": [
+        "feiv",
+        "muguangjiasu"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-144",
+      "batch": 3,
+      "shard": "B3-S5",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "Shadowsocks 2022 改进点解读：重放防护与历史弱点修复概览",
+      "slug": "shadowsocks-2022-evolution",
+      "primaryKeyword": "Shadowsocks 2022 区别",
+      "searchIntent": "informational",
+      "articleType": "protocol_line",
+      "topicSlug": "protocols",
+      "uniqueAngle": "简明介绍新规范在密钥长度与时间校验上的升级，避免把早期协议和 modern AEAD 混为一谈。",
+      "relatedBrands": [
+        "jilianyun",
+        "langwang"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-145",
+      "batch": 3,
+      "shard": "B3-S5",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "直连、公网中转与专线在成本结构上差在哪：理解价格带合理区间",
+      "slug": "direct-relay-dedicated-cost",
+      "primaryKeyword": "中转和专线成本差异",
+      "searchIntent": "informational",
+      "articleType": "concept_explainer",
+      "topicSlug": "billing",
+      "uniqueAngle": "从带宽采购与运维成本解释不同档次服务为何存在客观价差，警惕远低于成本的异常低价。",
+      "relatedBrands": [
+        "huanqiuti",
+        "yunjixiexian",
+        "langwang"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-146",
+      "batch": 3,
+      "shard": "B3-S5",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "Anycast 与传统 BGP 接入在代理架构中的异同：就近接入并非绝对最快",
+      "slug": "anycast-vs-bgp-ingress",
+      "primaryKeyword": "Anycast和BGP区别",
+      "searchIntent": "informational",
+      "articleType": "protocol_line",
+      "topicSlug": "protocols",
+      "uniqueAngle": "用实际路由案例说明就近入口偶尔因上游回程策略导致绕路的现象与判断方式。",
+      "relatedBrands": [
+        "langwang",
+        "muguangjiasu"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-147",
+      "batch": 3,
+      "shard": "B3-S5",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "链式代理（前置+落地）适用场景与副作用：延迟叠加与排错复杂化",
+      "slug": "proxy-chaining-risks-benefits",
+      "primaryKeyword": "链式代理优缺点",
+      "searchIntent": "informational",
+      "articleType": "protocol_line",
+      "topicSlug": "protocols",
+      "uniqueAngle": "介绍何时确实需要双跳转发，以及为何普通日常访问并不建议盲目叠加代理层级。",
+      "relatedBrands": [
+        "dalaoyun",
+        "jilianyun"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-148",
+      "batch": 3,
+      "shard": "B3-S5",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "IPv4 与 IPv6 混合环境下的代理分流陷阱：避免双栈泄漏与超时等待",
+      "slug": "ipv4-vs-ipv6-exit-handling",
+      "primaryKeyword": "代理IPv6设置注意",
+      "searchIntent": "troubleshooting",
+      "articleType": "protocol_line",
+      "topicSlug": "protocols",
+      "uniqueAngle": "解释部分家庭宽带开启 IPv6 后出现的直连绕过或解析回退超时现象及关闭/适配方案。",
+      "relatedBrands": [
+        "huanqiuti",
+        "shanyue"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-149",
+      "batch": 3,
+      "shard": "B3-S5",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "WebSocket、gRPC 与原生 TCP 传输层比较：兼容性、多路复用与排错",
+      "slug": "ws-grpc-tcp-transport-diff",
+      "primaryKeyword": "WS gRPC TCP 区别",
+      "searchIntent": "informational",
+      "articleType": "protocol_line",
+      "topicSlug": "protocols",
+      "uniqueAngle": "厘清协议层与传输层的正交关系，说明为何相同 VLESS 链接的延迟特征也可能截然不同。",
+      "relatedBrands": [
+        "huanqiuti",
+        "guangsuyun",
+        "bianyuanjiedian"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-150",
+      "batch": 3,
+      "shard": "B3-S5",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "客户端与协议迭代自查清单：如何判断老旧协议是否该平稳淘汰",
+      "slug": "protocol-upgrade-checklist-2027",
+      "primaryKeyword": "代理协议升级建议 2027",
+      "searchIntent": "informational",
+      "articleType": "protocol_line",
+      "topicSlug": "protocols",
+      "uniqueAngle": "指导读者检查现有设备与订阅支持的现代协议，为长期平滑升级留足过渡窗口。",
+      "relatedBrands": [
+        "jilianyun",
+        "huanqiuti",
+        "feiv"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-151",
+      "batch": 4,
+      "shard": "B4-S1",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "订阅链接不小心发到群里或公开仓库怎么办：五分钟止损与重置流程",
+      "slug": "subscription-url-leak-recovery",
+      "primaryKeyword": "订阅链接泄露怎么处理",
+      "searchIntent": "troubleshooting",
+      "articleType": "risk_avoidance",
+      "topicSlug": "risks",
+      "uniqueAngle": "提供清晰的应急响应动作顺序，包括控制台重置、撤销旧令牌与更新全部已绑定设备。",
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "yunjixiexian"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-152",
+      "batch": 4,
+      "shard": "B4-S1",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "如何识别高仿钓鱼机场页面：核对跳转域名、邀请码与支付页特征",
+      "slug": "phishing-clone-domain-check",
+      "primaryKeyword": "仿冒机场官网怎么辨别",
+      "searchIntent": "informational",
+      "articleType": "risk_avoidance",
+      "topicSlug": "risks",
+      "uniqueAngle": "结合光速云等存在已知入口线索的例子，总结防范相似拼写域名骗取账号或资金的方法。",
+      "relatedBrands": [
+        "guangsuyun",
+        "guangnianti",
+        "huanqiuti"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-153",
+      "batch": 4,
+      "shard": "B4-S1",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "服务商出现哪些信号该暂停长周期续费：客观看待运营风险指标",
+      "slug": "provider-shutdown-warning-signs",
+      "primaryKeyword": "机场跑路前兆有哪些",
+      "searchIntent": "informational",
+      "articleType": "risk_avoidance",
+      "topicSlug": "risks",
+      "uniqueAngle": "理性列举长期无公告故障、反常超低价长年付促销、工单失联等值得警惕的客观变化。",
+      "relatedBrands": [
+        "sujie",
+        "kexinyun",
+        "tiziyun"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-154",
+      "batch": 4,
+      "shard": "B4-S1",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "为什么不建议购买所谓永久或三年套餐：从边际收益算风险账",
+      "slug": "avoid-lifetime-three-year-lockin",
+      "primaryKeyword": "永久套餐靠谱吗",
+      "searchIntent": "informational",
+      "articleType": "risk_avoidance",
+      "topicSlug": "risks",
+      "uniqueAngle": "拆解“低价买断”背后的现金流隐患与规则变动风险，推荐更可控的短周期验证节奏。",
+      "relatedBrands": [
+        "dalaoyun",
+        "yunjixiexian",
+        "kuaili"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-155",
+      "batch": 4,
+      "shard": "B4-S1",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "识别夸张宣传话术：如何判断过度承诺与缺乏依据的营销词",
+      "slug": "debunking-absolute-marketing-claims",
+      "primaryKeyword": "机场宣传话术避坑",
+      "searchIntent": "informational",
+      "articleType": "risk_avoidance",
+      "topicSlug": "risks",
+      "uniqueAngle": "帮助新手建立客观预期，警惕缺乏证据的极限词和永久稳定性口号，认清跨境网络的客观波动边界。",
+      "relatedBrands": [
+        "huanqiuti",
+        "guangsuyun",
+        "shenxingjiasu"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-156",
+      "batch": 4,
+      "shard": "B4-S1",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "连接公共 Wi-Fi 时开启代理就万无一失吗：厘清 HTTPS 与端到端边界",
+      "slug": "public-wifi-proxy-security",
+      "primaryKeyword": "公共WiFi用代理安全吗",
+      "searchIntent": "informational",
+      "articleType": "risk_avoidance",
+      "topicSlug": "risks",
+      "uniqueAngle": "区分传输隧道加密、目标站点 HTTPS 与本机终端安全三个独立层级，避免盲目放松警惕。",
+      "relatedBrands": [
+        "huanqiuti",
+        "jilianyun"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-157",
+      "batch": 4,
+      "shard": "B4-S1",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "购买订阅时的账号与支付隐私卫生：独立邮箱、强密码与最小信息原则",
+      "slug": "payment-privacy-hygiene",
+      "primaryKeyword": "代理账号安全设置",
+      "searchIntent": "informational",
+      "articleType": "risk_avoidance",
+      "topicSlug": "risks",
+      "uniqueAngle": "建议避免复用工作主邮箱与重要银行密码，并做好二步验证与独立凭证管理。",
+      "relatedBrands": [
+        "yinxingren",
+        "feiv",
+        "shandianshu"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-158",
+      "batch": 4,
+      "shard": "B4-S1",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "把订阅丢进不明在线订阅转换网站有多危险：凭据暴露与本地替代法",
+      "slug": "online-subconverter-risks",
+      "primaryKeyword": "在线订阅转换安全吗",
+      "searchIntent": "informational",
+      "articleType": "risk_avoidance",
+      "topicSlug": "risks",
+      "uniqueAngle": "揭示第三方公开转换后端截留订阅链接的隐患，推荐优先使用客户端原生支持或本地转换。",
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "jilianyun"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-159",
+      "batch": 4,
+      "shard": "B4-S1",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "如何阅读服务商隐私与使用条款：重点检查日志说明、并发与滥用判定",
+      "slug": "reading-provider-privacy-terms",
+      "primaryKeyword": "机场隐私条款怎么看",
+      "searchIntent": "informational",
+      "articleType": "risk_avoidance",
+      "topicSlug": "risks",
+      "uniqueAngle": "把枯燥条款浓缩为 5 个必看条目，帮助读者理解哪些行为会触发自动封号或清空流量。",
+      "relatedBrands": [
+        "kexinyun",
+        "guangnianti",
+        "muguangjiasu"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-160",
+      "batch": 4,
+      "shard": "B4-S1",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "网络工具使用的合规与责任边界：安全学习、工作访问与禁止用途提醒",
+      "slug": "compliance-legal-boundaries",
+      "primaryKeyword": "代理工具合规边界",
+      "searchIntent": "informational",
+      "articleType": "risk_avoidance",
+      "topicSlug": "risks",
+      "uniqueAngle": "重申遵守所在地法律法规与服务平台规则的重要性，明确参考站点仅提供技术与选购信息。",
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-161",
+      "batch": 4,
+      "shard": "B4-S2",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "下单前核验退款条款清单：区分不退不换、按天折算与工单响应窗口",
+      "slug": "verify-refund-policy-before-buy",
+      "primaryKeyword": "机场退款政策怎么看",
+      "searchIntent": "informational",
+      "articleType": "risk_avoidance",
+      "topicSlug": "risks",
+      "uniqueAngle": "教读者避免依赖口头承诺，下单前先截图保留有效期内关于退款、试用与换购的明文规则。",
+      "relatedBrands": [
+        "yunjixiexian",
+        "guangsuyun",
+        "sujie"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-162",
+      "batch": 4,
+      "shard": "B4-S2",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "遭遇长时间断连且无恢复时间表：切换备用与保存证据的步骤",
+      "slug": "outage-no-eta-action-plan",
+      "primaryKeyword": "节点长时间断连怎么办",
+      "searchIntent": "troubleshooting",
+      "articleType": "risk_avoidance",
+      "topicSlug": "risks",
+      "uniqueAngle": "避免陷入无休止等待，制定超过阈值即启用备用短周期方案并暂停自动续费的预案。",
+      "relatedBrands": [
+        "shanyue",
+        "tiziyun",
+        "bianyuanjiedian"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-163",
+      "batch": 4,
+      "shard": "B4-S2",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "无痛更换服务商全流程：保留本地分流规则、只替换订阅源的方法",
+      "slug": "smooth-provider-migration-guide",
+      "primaryKeyword": "更换机场怎么保留规则",
+      "searchIntent": "tutorial",
+      "articleType": "client_guide",
+      "topicSlug": "clients",
+      "uniqueAngle": "解耦规则层与节点层，让用户换品牌时不用重做所有自定义直连与代理例外。",
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "jilianyun"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-164",
+      "batch": 4,
+      "shard": "B4-S2",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "双订阅日常维护指南：如何定期巡检备用线路确保关键时刻真能用",
+      "slug": "dual-subscription-redundancy-ops",
+      "primaryKeyword": "备用订阅怎么维护",
+      "searchIntent": "tutorial",
+      "articleType": "risk_avoidance",
+      "topicSlug": "risks",
+      "uniqueAngle": "指出备用订阅长期不更新反而容易过期或失效，给出每月 2 分钟的轻量巡检习惯。",
+      "relatedBrands": [
+        "huanqiuti",
+        "kuaili",
+        "yunjixiexian"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-165",
+      "batch": 4,
+      "shard": "B4-S2",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "别再照着过期帖子找已失效超低价历史套餐：2027 真实成本基准校准",
+      "slug": "dead-ultra-low-price-plans-warning",
+      "primaryKeyword": "超低价历史套餐避坑",
+      "searchIntent": "informational",
+      "articleType": "pricing_analysis",
+      "topicSlug": "billing",
+      "uniqueAngle": "解释互联网旧文残留价格为何失真，提醒读者以当前归档参考口径和结账实时报价为准。",
+      "relatedBrands": [
+        "huanqiuti",
+        "yunjixiexian",
+        "kuaili"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-166",
+      "batch": 4,
+      "shard": "B4-S2",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "结账时优惠码核验要点：首购限制、指定周期与大小写敏感检查",
+      "slug": "checkout-promo-code-verification",
+      "primaryKeyword": "节点优惠码无效原因",
+      "searchIntent": "troubleshooting",
+      "articleType": "pricing_analysis",
+      "topicSlug": "billing",
+      "uniqueAngle": "逐一排查优惠码无法抵扣的常见原因，提醒以结算页实付金额为准而非仅看展示字样。",
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "shenxingjiasu",
+        "guangnianti"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-167",
+      "batch": 4,
+      "shard": "B4-S2",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "套餐流量重置规则核对：自然月 1 号重置还是购买日起算 30 天",
+      "slug": "plan-reset-rule-spot-check",
+      "primaryKeyword": "套餐流量什么时候重置",
+      "searchIntent": "informational",
+      "articleType": "pricing_analysis",
+      "topicSlug": "billing",
+      "uniqueAngle": "对比两种重置算法对月底购入用户的实际流量影响，避免误以为首月少给流量。",
+      "relatedBrands": [
+        "liulianyun",
+        "shandianshu",
+        "shanyue"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-168",
+      "batch": 4,
+      "shard": "B4-S2",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "出现扣款成功但套餐未到账怎么办：工单沟通与凭证留存清单",
+      "slug": "billing-dispute-evidence-list",
+      "primaryKeyword": "付款未到账工单模板",
+      "searchIntent": "troubleshooting",
+      "articleType": "risk_avoidance",
+      "topicSlug": "risks",
+      "uniqueAngle": "列出订单号、支付时间、截图脱敏要点与规范工单表述，提高异常订单处理效率。",
+      "relatedBrands": [
+        "feiv",
+        "yinxingren",
+        "lingdongyun"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-169",
+      "batch": 4,
+      "shard": "B4-S2",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "仍在用停止维护的老旧客户端？平滑迁移到活跃内核的安全理由",
+      "slug": "abandon-defunct-clients-list",
+      "primaryKeyword": "停更代理客户端风险",
+      "searchIntent": "informational",
+      "articleType": "risk_avoidance",
+      "topicSlug": "clients",
+      "uniqueAngle": "分析长期无安全补丁的旧内核在协议兼容、DNS 缺陷和系统适配上的潜在隐患。",
+      "relatedBrands": [
+        "jilianyun",
+        "guangsuyun",
+        "huanqiuti"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-170",
+      "batch": 4,
+      "shard": "B4-S2",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "年度订阅盘点习惯：清理闲置账号、核查扣款授权与更新客户端",
+      "slug": "annual-subscription-audit-routine",
+      "primaryKeyword": "年度节点订阅盘点",
+      "searchIntent": "informational",
+      "articleType": "pricing_analysis",
+      "topicSlug": "billing",
+      "uniqueAngle": "用一页年度清单收拢所有在用与停用订阅，防止遗忘的续费账单和泄露隐患长期残留。",
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "shanyue",
+        "kexinyun"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-171",
+      "batch": 4,
+      "shard": "B4-S3",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "2027 梯子选购理清思路：需求定位、协议兼容与预算控制全图",
+      "slug": "2027-ladder-selection-guide",
+      "primaryKeyword": "2027梯子选择指南",
+      "searchIntent": "commercial",
+      "articleType": "scenario_pick",
+      "topicSlug": "comparisons",
+      "uniqueAngle": "为初次系统选型的中文用户搭建从零开始的三阶段决策图谱，避免盲目跟风热榜。",
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "yunjixiexian",
+        "jilianyun"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-172",
+      "batch": 4,
+      "shard": "B4-S3",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "2027 怎么判断节点稳不稳定：超越单一测速截图的四个观测维度",
+      "slug": "2027-stable-node-criteria",
+      "primaryKeyword": "2027稳定节点标准",
+      "searchIntent": "informational",
+      "articleType": "concept_explainer",
+      "topicSlug": "protocols",
+      "uniqueAngle": "用连续可用率、晚高峰抖动、节点维护公告频率与备用协议数量替代主观印象评价。",
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "feiv"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-173",
+      "batch": 4,
+      "shard": "B4-S3",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "2027 专线机场对比逻辑：先对齐口径与档位再谈线路和协议",
+      "slug": "2027-dedicated-line-compare-logic",
+      "primaryKeyword": "2027专线机场对比",
+      "searchIntent": "comparison",
+      "articleType": "comparison",
+      "topicSlug": "comparisons",
+      "uniqueAngle": "示范一套可复用的横向对比表结构，让读者面对任意两个服务商都能快速看出核心差异。",
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "shenxingjiasu",
+        "shanyue"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-174",
+      "batch": 4,
+      "shard": "B4-S3",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "2027 低频用户按量方案选购：什么时候该选精简包而不是包月主力",
+      "slug": "2027-payg-traffic-guide",
+      "primaryKeyword": "2027按量流量包选购",
+      "searchIntent": "commercial",
+      "articleType": "pricing_analysis",
+      "topicSlug": "billing",
+      "uniqueAngle": "从全年真实使用天数测算低频用户的最佳组合，杜绝为闲置带宽持续买单。",
+      "relatedBrands": [
+        "yunjixiexian",
+        "sujie",
+        "kuaili",
+        "bianyuanjiedian"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-175",
+      "batch": 4,
+      "shard": "B4-S3",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "2027 多设备家庭方案规划：手机、平板、电脑与客厅终端如何分工",
+      "slug": "2027-multi-device-family-plan",
+      "primaryKeyword": "2027多设备节点方案",
+      "searchIntent": "commercial",
+      "articleType": "scenario_pick",
+      "topicSlug": "clients",
+      "uniqueAngle": "结合设备并发上限与客户端维护成本，设计兼顾易用性和容错性的家庭拓扑。",
+      "relatedBrands": [
+        "dalaoyun",
+        "langwang",
+        "muguangjiasu",
+        "huanqiuti"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-176",
+      "batch": 4,
+      "shard": "B4-S3",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "2027 Windows 代理配置核对清单：系统代理、TUN 与防火墙例外",
+      "slug": "2027-windows-proxy-checklist",
+      "primaryKeyword": "2027 Windows代理配置",
+      "searchIntent": "tutorial",
+      "articleType": "client_guide",
+      "topicSlug": "clients",
+      "uniqueAngle": "聚焦 Windows 10/11 环境下高频出现的网卡休眠、安全软件拦截与终端环境变量问题。",
+      "relatedBrands": [
+        "huanqiuti",
+        "jilianyun",
+        "guangsuyun"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-177",
+      "batch": 4,
+      "shard": "B4-S3",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "2027 macOS 代理配置核对清单：菜单栏客户端、睡眠唤醒与 CLI 代理",
+      "slug": "2027-macos-proxy-checklist",
+      "primaryKeyword": "2027 macOS代理配置",
+      "searchIntent": "tutorial",
+      "articleType": "client_guide",
+      "topicSlug": "clients",
+      "uniqueAngle": "兼顾苹果芯片 Mac 的续航、终端 Git/Homebrew 代理变量与公司 Wi-Fi 自动切换。",
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "shanyue"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-178",
+      "batch": 4,
+      "shard": "B4-S3",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "2027 iOS 代理客户端选型对比：不同预算与苹果生态深度下的推荐路线",
+      "slug": "2027-ios-client-selection",
+      "primaryKeyword": "2027 iOS代理客户端选择",
+      "searchIntent": "comparison",
+      "articleType": "client_guide",
+      "topicSlug": "clients",
+      "uniqueAngle": "横向梳理 Shadowrocket、Stash、Quantumult X 与 Surge 各自不可替代的受众区间。",
+      "relatedBrands": [
+        "jilianyun",
+        "shanyue",
+        "lingdongyun"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-179",
+      "batch": 4,
+      "shard": "B4-S3",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "2027 Android 代理客户端选型对比：轻巧省电、规则灵活与多端同步",
+      "slug": "2027-android-client-selection",
+      "primaryKeyword": "2027 Android代理客户端选择",
+      "searchIntent": "comparison",
+      "articleType": "client_guide",
+      "topicSlug": "clients",
+      "uniqueAngle": "针对安卓碎片化后台机制，比较 v2rayNG、FlClash 与 Hiddify 的日常稳定性取向。",
+      "relatedBrands": [
+        "shandianshu",
+        "liulianyun",
+        "tiziyun",
+        "feiv"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-180",
+      "batch": 4,
+      "shard": "B4-S3",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "2027 新手第一条订阅避坑手册：从注册、导入到安全验收的 7 步",
+      "slug": "2027-beginner-first-subscription",
+      "primaryKeyword": "2027新手节点入门",
+      "searchIntent": "tutorial",
+      "articleType": "scenario_pick",
+      "topicSlug": "risks",
+      "uniqueAngle": "用零术语白话带完全没接触过订阅概念的新手平稳完成首次部署与安全核验。",
+      "relatedBrands": [
+        "huanqiuti",
+        "yunjixiexian",
+        "shenxingjiasu"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-181",
+      "batch": 4,
+      "shard": "B4-S4",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "商业 VPN 与专线节点服务的体验分野：客户端省心度与晚高峰表现",
+      "slug": "commercial-vpn-vs-dedicated-node",
+      "primaryKeyword": "商业VPN和专线节点对比",
+      "searchIntent": "comparison",
+      "articleType": "concept_explainer",
+      "topicSlug": "protocols",
+      "uniqueAngle": "客观比较两类产品在隐私审计、跨境线路拥塞控制与自定义分流上的各自长短。",
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-182",
+      "batch": 4,
+      "shard": "B4-S4",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "免费代理与公开节点列表的真实代价：速度波动、隐私风险与时间成本",
+      "slug": "true-cost-of-free-proxies",
+      "primaryKeyword": "免费节点有什么风险",
+      "searchIntent": "informational",
+      "articleType": "risk_avoidance",
+      "topicSlug": "risks",
+      "uniqueAngle": "剖析“零元节点”常见的流量劫持、明文注入与高掉线率问题，提醒敏感账号切勿经过。",
+      "relatedBrands": [
+        "yunjixiexian",
+        "kuaili"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-183",
+      "batch": 4,
+      "shard": "B4-S4",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "自建 VPS 节点与成品订阅总账对比：金钱、运维时间与线路差距",
+      "slug": "self-hosted-vps-vs-subscription",
+      "primaryKeyword": "自建节点和买机场哪个好",
+      "searchIntent": "comparison",
+      "articleType": "concept_explainer",
+      "topicSlug": "billing",
+      "uniqueAngle": "算清海外 VPS 租金、优化线路加价以及日常排错耗时，帮用户判断何时适合自建或购买。",
+      "relatedBrands": [
+        "huanqiuti",
+        "jilianyun",
+        "langwang"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-184",
+      "batch": 4,
+      "shard": "B4-S4",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "原服务商停止服务后怎么半小时重建环境：本地配置备份的平时功夫",
+      "slug": "rebuild-env-after-shutdown",
+      "primaryKeyword": "机场失效后快速切换",
+      "searchIntent": "tutorial",
+      "articleType": "risk_avoidance",
+      "topicSlug": "risks",
+      "uniqueAngle": "展示平时做好“订阅源与自定义规则分离”如何在突发切换时省去大量重新折腾时间。",
+      "relatedBrands": [
+        "huanqiuti",
+        "yunjixiexian",
+        "jilianyun"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-185",
+      "batch": 4,
+      "shard": "B4-S4",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "共享出口节点与独享静态 IP 差别在哪：普通浏览与风控业务的边界",
+      "slug": "shared-node-vs-dedicated-ip",
+      "primaryKeyword": "共享节点和独享IP区别",
+      "searchIntent": "informational",
+      "articleType": "concept_explainer",
+      "topicSlug": "protocols",
+      "uniqueAngle": "厘清机场绝大多数线路属于多用户共享出口，避免对特定风控场景产生不切实际的预期。",
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-186",
+      "batch": 4,
+      "shard": "B4-S4",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "原生 IP 与广播 IP 概念辨析：到底什么时候需要关注这个指标",
+      "slug": "native-ip-vs-broadcast-ip",
+      "primaryKeyword": "原生IP和广播IP区别",
+      "searchIntent": "informational",
+      "articleType": "concept_explainer",
+      "topicSlug": "protocols",
+      "uniqueAngle": "减少对营销名词的焦虑，讲清楚普通办公查阅与特定区域服务对 IP 归属的敏感差异。",
+      "relatedBrands": [
+        "shenxingjiasu",
+        "liulianyun",
+        "shanyue"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-187",
+      "batch": 4,
+      "shard": "B4-S4",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "家宽出口与机房出口技术特征对比：成本、稳定度与真实用途边界",
+      "slug": "residential-vs-datacenter-exit",
+      "primaryKeyword": "家宽IP和机房IP区别",
+      "searchIntent": "informational",
+      "articleType": "concept_explainer",
+      "topicSlug": "protocols",
+      "uniqueAngle": "指出机房带宽在吞吐与稳定度上的优势，以及住宅代理通常伴随更高成本和波动风险。",
+      "relatedBrands": [
+        "dalaoyun",
+        "feiv"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-188",
+      "batch": 4,
+      "shard": "B4-S4",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "自动测速策略组（url-test）真的好用吗：防止会话频繁切换的小技巧",
+      "slug": "auto-select-url-test-pros-cons",
+      "primaryKeyword": "url-test自动选择缺点",
+      "searchIntent": "informational",
+      "articleType": "client_guide",
+      "topicSlug": "clients",
+      "uniqueAngle": "解释短间隔测速切节点反而容易中断长连接和触发账号验证，推荐改用容差较大的 fallback。",
+      "relatedBrands": [
+        "huanqiuti",
+        "shanyue",
+        "guangsuyun"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-189",
+      "batch": 4,
+      "shard": "B4-S4",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "规则分流模式与全局模式使用边界：什么时候才需要临时切到全局",
+      "slug": "rule-mode-vs-global-mode",
+      "primaryKeyword": "规则模式和全局模式区别",
+      "searchIntent": "informational",
+      "articleType": "concept_explainer",
+      "topicSlug": "clients",
+      "uniqueAngle": "帮新手戒掉常开全局导致国内网速变慢、流量白白翻倍的习惯，说明临时切换全局的正确时机。",
+      "relatedBrands": [
+        "huanqiuti",
+        "tiziyun",
+        "yinxingren"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-190",
+      "batch": 4,
+      "shard": "B4-S4",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "代理协议加密与 HTTPS 有什么关系：纠正“多层加密就绝对匿名”误区",
+      "slug": "proxy-encryption-vs-https",
+      "primaryKeyword": "代理加密和HTTPS关系",
+      "searchIntent": "informational",
+      "articleType": "concept_explainer",
+      "topicSlug": "risks",
+      "uniqueAngle": "用清晰的分层视角解释传输通道加密和端到端应用层加密各自保护的对象。",
+      "relatedBrands": [
+        "jilianyun",
+        "langwang",
+        "kexinyun"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-191",
+      "batch": 4,
+      "shard": "B4-S5",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "三大双协议收录品牌深比：极连云、浪网与灵动云的多端实战取舍",
+      "slug": "trojan-vless-trio-deep-compare",
+      "primaryKeyword": "极连云浪网灵动云对比",
+      "searchIntent": "comparison",
+      "articleType": "comparison",
+      "topicSlug": "comparisons",
+      "uniqueAngle": "以协议灵活性为唯一主轴，从套餐数量、线路标注与优惠记录拆解三者的互补位置。",
+      "relatedBrands": [
+        "jilianyun",
+        "langwang",
+        "lingdongyun"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-192",
+      "batch": 4,
+      "shard": "B4-S5",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "少即是多还是选择受限：站内 1–2 档套餐品牌全景盘点",
+      "slug": "minimal-1-2-plan-brands-guide",
+      "primaryKeyword": "精简档位专线品牌盘点",
+      "searchIntent": "comparison",
+      "articleType": "brand_review",
+      "topicSlug": "brands",
+      "uniqueAngle": "集中检视 5 个精简档位品牌，帮助厌恶复杂价目表的用户快速定位候选对象。",
+      "relatedBrands": [
+        "yunjixiexian",
+        "sujie",
+        "bianyuanjiedian",
+        "kuaili",
+        "kexinyun"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-193",
+      "batch": 4,
+      "shard": "B4-S5",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "4 档主流结构横切面：神行加速、闪电鼠、飞V、隐形人等参数对照",
+      "slug": "mid-4-plan-brands-landscape",
+      "primaryKeyword": "4档套餐专线品牌横评",
+      "searchIntent": "comparison",
+      "articleType": "comparison",
+      "topicSlug": "comparisons",
+      "uniqueAngle": "梳理站内占比最高的 4 档套餐群像，提取协议、BGP 标签与优惠记录三个关键筛选锚点。",
+      "relatedBrands": [
+        "shenxingjiasu",
+        "shandianshu",
+        "feiv",
+        "yinxingren",
+        "langwang",
+        "muguangjiasu",
+        "lingdongyun",
+        "tiziyun"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-194",
+      "batch": 4,
+      "shard": "B4-S5",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "多档位阶梯深看：环球梯 10 档、大佬云 7 档与闪跃 6 档的弹性价值",
+      "slug": "high-ladder-brands-deep-audit",
+      "primaryKeyword": "多档位专线阶梯解析",
+      "searchIntent": "comparison",
+      "articleType": "pricing_analysis",
+      "topicSlug": "billing",
+      "uniqueAngle": "从“流量按需调整”和“家庭多层级预算匹配”角度评估高档位数量带来的长期便利。",
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "shanyue"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-195",
+      "batch": 4,
+      "shard": "B4-S5",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "有码记录组 vs 无码直标组：如何在 20 个收录品牌间避免锚定偏差",
+      "slug": "promo-tracked-vs-clean-price",
+      "primaryKeyword": "节点价格锚定偏差分析",
+      "searchIntent": "informational",
+      "articleType": "pricing_analysis",
+      "topicSlug": "billing",
+      "uniqueAngle": "提示心理学上的折扣锚定效应，教读者先看原价单 GB 与实付周期总额再看优惠码。",
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "guangnianti",
+        "feiv",
+        "yinxingren",
+        "tiziyun"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-196",
+      "batch": 4,
+      "shard": "B4-S5",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "2027 预算敏感型用户搭配思路：用精简主力加备用控制全年开支",
+      "slug": "budget-conscious-2027-combos",
+      "primaryKeyword": "预算敏感节点搭配方案",
+      "searchIntent": "commercial",
+      "articleType": "scenario_pick",
+      "topicSlug": "billing",
+      "uniqueAngle": "提供不依赖失效超低价历史套餐的理性省钱组合框架，平衡稳定性与年支出上限。",
+      "relatedBrands": [
+        "yunjixiexian",
+        "guangsuyun",
+        "sujie",
+        "kuaili"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-197",
+      "batch": 4,
+      "shard": "B4-S5",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "2027 开发者与 API 调用节点工作流：CLI 环境变量、分流与重试容错",
+      "slug": "developer-api-node-workflow-2027",
+      "primaryKeyword": "开发者CLI代理配置",
+      "searchIntent": "tutorial",
+      "articleType": "scenario_pick",
+      "topicSlug": "clients",
+      "uniqueAngle": "围绕终端 curl、Git、Docker 与语言包管理器场景，给出清晰可控的本地代理开关脚本思路。",
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "jilianyun"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-198",
+      "batch": 4,
+      "shard": "B4-S5",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "2027 海外求学与科研文献访问路线：浏览器分流、数据库直连与校网兼容",
+      "slug": "academic-literature-access-2027",
+      "primaryKeyword": "学术文献访问分流指南",
+      "searchIntent": "commercial",
+      "articleType": "scenario_pick",
+      "topicSlug": "clients",
+      "uniqueAngle": "避免科研人员误将学校内网数据库流量走海外出口导致鉴权失败，提供规范的例外配置思路。",
+      "relatedBrands": [
+        "huanqiuti",
+        "shenxingjiasu",
+        "guangnianti"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-199",
+      "batch": 4,
+      "shard": "B4-S5",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "2027 小型跨区团队分流规范：统一规则模板、凭据隔离与权限交接",
+      "slug": "cross-region-team-routing-spec",
+      "primaryKeyword": "团队代理分流规范",
+      "searchIntent": "informational",
+      "articleType": "scenario_pick",
+      "topicSlug": "risks",
+      "uniqueAngle": "强调不要共用个人主订阅，给出小型研发或运营团队在凭据管理和变更记录上的安全基线。",
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "shanyue",
+        "langwang"
+      ],
+      "faqTargetCount": 10
+    },
+    {
+      "id": "JDK-200",
+      "batch": 4,
+      "shard": "B4-S5",
+      "pilotCandidate": false,
+      "status": "published",
+      "title": "2027 年终订阅复盘与续费决策清单：用一年记录决定留任、降档还是迁移",
+      "slug": "2027-year-end-renewal-checklist",
+      "primaryKeyword": "年度节点续费决策清单",
+      "searchIntent": "informational",
+      "articleType": "pricing_analysis",
+      "topicSlug": "billing",
+      "uniqueAngle": "以流量利用率、晚高峰满意度、工单响应与实付年成本四张表，完成理性年度续费审计。",
+      "relatedBrands": [
+        "huanqiuti",
+        "dalaoyun",
+        "yunjixiexian",
+        "jilianyun",
+        "kuaili"
+      ],
+      "faqTargetCount": 10
+    }
+  ]
+}

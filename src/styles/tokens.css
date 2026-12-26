@@ -1,0 +1,115 @@
+/**
+ * 节点库2027 (https://jiedianku2027.top/)
+ * Design System Tokens — Archival Atlas & Specimen Ledger
+ * CSS variable prefix: --jdk-*
+ *
+ * Palette: mineral-sage birch paper + oxidized moss-viridian + archival bronze
+ * Radius: sharp architectural 2px–4px ledger corners
+ */
+
+:root {
+  /* ---- Core Surface & Neutral Paper Palette (EXACT) ---- */
+  --jdk-canvas: #F2F4F0;
+  --jdk-surface: #FBFCFA;
+  --jdk-tray: #E6EAE3;
+  --jdk-border: #CFD6CA;
+  --jdk-border-strong: #A5B2A1;
+
+  /* ---- Ink Hierarchy (EXACT) ---- */
+  --jdk-ink: #16201C;
+  --jdk-ink-secondary: #3E4D46;
+  --jdk-ink-muted: #5A6860;
+
+  /* ---- Primary Accent: Oxidized Moss-Viridian (EXACT) ---- */
+  --jdk-accent: #1E5B43;
+  --jdk-accent-hover: #14402F;
+  --jdk-accent-wash: #E0EBE5;
+
+  /* ---- Secondary Reference Accent: Archival Bronze (EXACT) ---- */
+  --jdk-bronze: #8C5A2B;
+  --jdk-bronze-wash: #F3ECE4;
+
+  /* ---- Deep Moss Footer Palette (EXACT) ---- */
+  --jdk-footer-bg: #12201A;
+  --jdk-footer-surface: #1A2D25;
+  --jdk-footer-border: #2C4339;
+  --jdk-footer-ink: #EBF0EC;
+  --jdk-footer-muted: #A6B6AD;
+
+  /* ---- Semantic Status Colors (EXACT) ---- */
+  --jdk-ok: #1B6B4A;
+  --jdk-warn: #8F6018;
+  --jdk-err: #9A3434;
+
+  /* ---- Subtle Derived Tints (composed strictly from palette) ---- */
+  --jdk-ok-wash: #E3EFE9;
+  --jdk-warn-wash: #F5EEE2;
+  --jdk-err-wash: #F4E8E8;
+  --jdk-row-hover: #ECF0E9;
+  --jdk-header-bg: rgba(251, 252, 250, 0.94);
+
+  /* ---- Typography Stacks (EXACT) ---- */
+  --jdk-font-display: "Noto Serif SC", "Songti SC", "STSong", "Source Han Serif SC", Georgia, serif;
+  --jdk-font-sans: "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --jdk-font-mono: "Cascadia Mono", "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+
+  /* ---- Type Scale ---- */
+  --jdk-text-xs: 0.75rem;      /* 12px */
+  --jdk-text-sm: 0.875rem;     /* 14px */
+  --jdk-text-base: 1rem;       /* 16px */
+  --jdk-text-md: 1.0625rem;    /* 17px */
+  --jdk-text-lg: 1.25rem;      /* 20px */
+  --jdk-text-xl: clamp(1.375rem, 1.15rem + 0.75vw, 1.625rem);
+  --jdk-text-2xl: clamp(1.625rem, 1.3rem + 1.2vw, 2.125rem);
+  --jdk-text-3xl: clamp(1.875rem, 1.45rem + 1.8vw, 2.75rem);
+  --jdk-text-4xl: clamp(2.125rem, 1.55rem + 2.4vw, 3.25rem);
+
+  --jdk-leading-tight: 1.2;
+  --jdk-leading-snug: 1.38;
+  --jdk-leading-normal: 1.6;
+  --jdk-leading-relaxed: 1.78;
+
+  /* ---- Spacing Scale (4px Architectural Grid) ---- */
+  --jdk-space-1: 0.25rem;   /* 4px */
+  --jdk-space-2: 0.5rem;    /* 8px */
+  --jdk-space-3: 0.75rem;   /* 12px */
+  --jdk-space-4: 1rem;      /* 16px */
+  --jdk-space-5: 1.25rem;   /* 20px */
+  --jdk-space-6: 1.5rem;    /* 24px */
+  --jdk-space-8: 2rem;      /* 32px */
+  --jdk-space-10: 2.5rem;   /* 40px */
+  --jdk-space-12: 3rem;     /* 48px */
+  --jdk-space-16: 4rem;     /* 64px */
+  --jdk-space-20: 5rem;     /* 80px */
+
+  /* ---- Sharp Architectural Radii (EXACT) ---- */
+  --jdk-radius-xs: 2px;
+  --jdk-radius-sm: 3px;
+  --jdk-radius-md: 4px;
+
+  /* ---- Layout Dimensions ---- */
+  --jdk-container-max: 1240px;
+  --jdk-prose-max: 72ch;
+  --jdk-header-h: 64px;
+
+  /* ---- Hairline Rules & Flat Ledger Elevation ---- */
+  --jdk-rule-hairline: 1px solid var(--jdk-border);
+  --jdk-rule-strong-line: 1px solid var(--jdk-border-strong);
+  --jdk-rule-accent: 2px solid var(--jdk-accent);
+  --jdk-shadow-none: none;
+  --jdk-shadow-ledger: 0 1px 0 rgba(22, 32, 28, 0.04);
+  --jdk-shadow-popover: 0 8px 24px -8px rgba(22, 32, 28, 0.12), 0 1px 2px rgba(22, 32, 28, 0.06);
+
+  /* ---- Layering ---- */
+  --jdk-z-base: 1;
+  --jdk-z-sticky: 20;
+  --jdk-z-header: 40;
+  --jdk-z-drawer: 60;
+  --jdk-z-modal: 80;
+  --jdk-z-skip: 100;
+
+  /* ---- Transitions ---- */
+  --jdk-ease: cubic-bezier(0.2, 0.6, 0.3, 1);
+  --jdk-dur-fast: 120ms;
+  --jdk-dur-base: 180ms;
+}

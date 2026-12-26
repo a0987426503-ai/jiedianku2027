@@ -1,0 +1,136 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { ALL_BRANDS, ALL_PLANS } from '../../../lib/ssot';
+import { buildBreadcrumbSchema } from '../../../lib/schema';
+
+const brandMap = Object.fromEntries(ALL_BRANDS.map((b) => [b.slug, b]));
+const items = ALL_PLANS.map((p) => {
+  const b = brandMap[p.brandSlug];
+  const cycleGroup = (p.billingCycle === 'annual' || p.quotaScope === 'annual_shared_pool') ? 'annual' : p.billingCycle;
+  return {
+    brandSlug: b.slug,
+    brandName: b.name,
+    rank: b.rank,
+    protocols: b.protocols,
+    planName: p.name,
+    cycleGroup,
+    billingLabel: p.pricing.billingLabel,
+    comparePrice: p.pricing.monthlyEquivDisplayCny ?? p.pricing.displayPriceCny,
+    primaryText: p.pricing.primaryDisplayText,
+    secondaryText: p.pricing.secondaryDisplayText,
+    quotaLabel: p.pricing.quotaLabel,
+    costPerGb: p.pricing.costPerGbDisplay,
+  };
+});
+
+const schemas = [
+  buildBreadcrumbSchema([
+    { name: '首页', href: '/' },
+    { name: '实用工具', href: '/tools/' },
+    { name: '预算与周期筛选器', href: '/tools/budget-finder/' },
+  ]),
+];
+---
+
+<BaseLayout
+  title="预算与周期筛选器 — 快速定位匹配套餐 | 节点库2027"
+  description="根据预算上限、计费周期（月付/年付/不限时）与协议条件，从 78 档归档参考套餐中即时筛选。"
+  pathname="/tools/budget-finder/"
+  schemas={schemas}
+>
+  <section class="jdk-page-head">
+    <div class="jdk-container">
+      <nav class="jdk-breadcrumb" aria-label="面包屑">
+        <a href="/">首页</a><span>/</span><a href="/tools/">实用工具</a><span>/</span><span>预算与周期筛选器</span>
+      </nav>
+      <h1>预算与周期筛选器</h1>
+      <p class="jdk-page-lead">筛选条件支持通过首页直达链接传递；月付与年付按月均参考金额比较，不限时买断包按总价筛选。</p>
+
+      <div class="jdk-bf-controls">
+        <label class="jdk-field">
+          <span>计费周期</span>
+          <select id="bf-cycle">
+            <option value="all">全部周期</option>
+            <option value="monthly">月付</option>
+            <option value="annual">年付/弹性年付</option>
+            <option value="onetime">不限时买断包</option>
+          </select>
+        </label>
+        <label class="jdk-field">
+          <span>协议要求</span>
+          <select id="bf-proto">
+            <option value="all">不限协议</option>
+            <option value="VLESS">VLESS</option>
+            <option value="Trojan">Trojan</option>
+          </select>
+        </label>
+        <label class="jdk-field">
+          <span>价格上限（元）</span>
+          <input type="number" id="bf-max" min="1" step="1" placeholder="不限" />
+        </label>
+      </div>
+      <p class="jdk-bf-status" id="bf-status"></p>
+    </div>
+  </section>
+
+  <section class="jdk-section">
+    <div class="jdk-container">
+      <div class="jdk-table-wrap">
+        <table class="jdk-ledger-table">
+          <thead>
+            <tr>
+              <th>序号</th>
+              <th>品牌</th>
+              <th>套餐名称</th>
+              <th>周期</th>
+              <th>参考价</th>
+              <th>流量规则</th>
+              <th>单 GB 参考</th>
+            </tr>
+          </thead>
+          <tbody id="bf-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <script id="jdk-bf-data" type="application/json" set:html={JSON.stringify(items)} />
+</BaseLayout>
+
+<style>
+  .jdk-bf-controls {
+    margin-top: 16px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 220px));
+    gap: 12px;
+  }
+  .jdk-field {
+    display: grid;
+    gap: 5px;
+    font-size: 0.85rem;
+    color: var(--jdk-ink-secondary);
+  }
+  .jdk-field input,
+  .jdk-field select {
+    min-height: 40px;
+    padding: 6px 10px;
+    border: 1px solid var(--jdk-border-strong);
+    border-radius: var(--jdk-radius-xs);
+    background: var(--jdk-surface);
+    color: var(--jdk-ink);
+  }
+  .jdk-bf-status {
+    margin: 12px 0 0;
+    font-size: 0.84rem;
+    color: var(--jdk-ink-muted);
+    font-family: var(--jdk-font-mono);
+  }
+  .jdk-section {
+    padding-top: 22px;
+  }
+  @media (max-width: 720px) {
+    .jdk-bf-controls {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

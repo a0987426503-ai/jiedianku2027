@@ -1,0 +1,102 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { buildBreadcrumbSchema } from '../../lib/schema';
+
+const tools = [
+  { code: 'TL-01', title: '单 GB 成本计算器', href: '/tools/cost-calculator/', desc: '按月付、年付按月重置、全年共用总量及不限时买断四种口径，精确计算每 GB 参考成本与折合月均价。' },
+  { code: 'TL-02', title: '双品牌并排对比', href: '/tools/compare/', desc: '从 20 家核心服务商中任选两家，直接对照线路属性、协议类型、套餐数量、公开券码及全部归档方案。' },
+  { code: 'TL-03', title: '预算与周期筛选器', href: '/tools/budget-finder/', desc: '输入月均预算上限、计费方式与关注协议，从 78 档归档参考套餐中实时筛出匹配选项。' },
+  { code: 'TL-04', title: '客户端与协议速查矩阵', href: '/tools/client-matrix/', desc: '梳理桌面与移动端主流代理客户端的公开协议支持概况，辅助核对订阅兼容性。' },
+];
+
+const schemas = [
+  buildBreadcrumbSchema([
+    { name: '首页', href: '/' },
+    { name: '实用工具', href: '/tools/' },
+  ]),
+];
+---
+
+<BaseLayout
+  title="实用工具中心 — 计费折算、品牌对比与预算筛选 | 节点库2027"
+  description="节点库2027 决策工具合集：包含单 GB 成本计算器、双品牌并排对比、预算周期筛选器及客户端协议速查矩阵，全部在浏览器本地实时运算。"
+  pathname="/tools/"
+  schemas={schemas}
+>
+  <section class="jdk-page-head">
+    <div class="jdk-container">
+      <nav class="jdk-breadcrumb" aria-label="面包屑">
+        <a href="/">首页</a><span>/</span><span>实用工具</span>
+      </nav>
+      <h1>实用选型工具中心</h1>
+      <p class="jdk-page-lead">所有工具均基于本站统一归档数据在本地浏览器实时计算，不收集用户输入，也不篡改服务商原始套餐周期。</p>
+    </div>
+  </section>
+
+  <section class="jdk-section">
+    <div class="jdk-container jdk-tool-grid">
+      {tools.map((t) => (
+        <a href={t.href} class="jdk-tool-card">
+          <span class="jdk-tool-code">{t.code}</span>
+          <h2>{t.title}</h2>
+          <p>{t.desc}</p>
+          <span class="jdk-tool-go">打开工具 →</span>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .jdk-section {
+    padding-top: 28px;
+  }
+  .jdk-tool-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .jdk-tool-card {
+    background: var(--jdk-surface);
+    border: 1px solid var(--jdk-border);
+    border-top: 3px solid var(--jdk-accent);
+    border-radius: var(--jdk-radius-sm);
+    padding: 20px;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .jdk-tool-card:hover {
+    background: var(--jdk-accent-wash);
+  }
+  .jdk-tool-code {
+    font-family: var(--jdk-font-mono);
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--jdk-bronze);
+  }
+  .jdk-tool-card h2 {
+    margin: 0;
+    font-family: var(--jdk-font-display);
+    font-size: 1.2rem;
+  }
+  .jdk-tool-card p {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: var(--jdk-ink-secondary);
+  }
+  .jdk-tool-go {
+    margin-top: auto;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--jdk-accent);
+  }
+  @media (max-width: 640px) {
+    .jdk-tool-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

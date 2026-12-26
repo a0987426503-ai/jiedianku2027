@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { buildBreadcrumbSchema } from '../../lib/schema';
+
+const schemas = [
+  buildBreadcrumbSchema([
+    { name: '首页', href: '/' },
+    { name: '站内检索', href: '/search/' },
+  ]),
+];
+---
+
+<BaseLayout
+  title="站内检索 — 全文查找服务商、套餐与问答 | 节点库2027"
+  description="使用本地 WebAssembly 检索引擎快速查找节点库2027 中的服务商档案、参考套餐、专题知识与常见问答。"
+  pathname="/search/"
+  noindex={true}
+  pagefindIgnore={true}
+  schemas={schemas}
+>
+  <section class="jdk-page-head">
+    <div class="jdk-container">
+      <nav class="jdk-breadcrumb" aria-label="面包屑">
+        <a href="/">首页</a><span>/</span><span>站内检索</span>
+      </nav>
+      <h1>站内全文检索</h1>
+      <p class="jdk-page-lead">在浏览器本地离线检索本站全部服务商档案、套餐记录、专题页面与常见问答。</p>
+    </div>
+  </section>
+
+  <section class="jdk-section">
+    <div class="jdk-container">
+      <div id="jdk-pagefind-root" class="jdk-search-box">
+        <p class="jdk-search-fallback" id="jdk-search-tip">正在加载检索组件…</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+<style>
+  .jdk-section {
+    padding-top: 26px;
+  }
+  .jdk-search-box {
+    background: var(--jdk-surface);
+    border: 1px solid var(--jdk-border-strong);
+    border-radius: var(--jdk-radius-sm);
+    padding: 20px;
+    min-height: 220px;
+  }
+  .jdk-search-fallback {
+    font-size: 0.9rem;
+    color: var(--jdk-ink-muted);
+    margin: 0;
+  }
+  :global(.pagefind-ui__search-input) {
+    border-radius: var(--jdk-radius-xs) !important;
+    border-color: var(--jdk-border-strong) !important;
+    background: var(--jdk-canvas) !important;
+    color: var(--jdk-ink) !important;
+  }
+</style>

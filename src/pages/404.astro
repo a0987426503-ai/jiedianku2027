@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="页面未找到（404） | 节点库2027"
+  description="您访问的页面不存在或已迁移，可返回节点库2027 首页或通过导航查阅服务商档案、资费账本与常见问答。"
+  pathname="/404/"
+  noindex={true}
+  pagefindIgnore={true}
+>
+  <section class="jdk-section jdk-404">
+    <div class="jdk-container">
+      <p class="jdk-kicker">HTTP 404</p>
+      <h1>未找到对应档案页面</h1>
+      <p class="jdk-page-lead">该地址可能已变更或输入有误，您可以返回以下常用入口继续检索。</p>
+      <div class="jdk-404-links">
+        <a href="/" class="jdk-btn jdk-btn-primary">返回首页</a>
+        <a href="/rankings/" class="jdk-btn jdk-btn-ghost">综合推荐总榜</a>
+        <a href="/articles/" class="jdk-btn jdk-btn-ghost">文章目录</a>
+        <a href="/faq/" class="jdk-btn jdk-btn-ghost">常见问答</a>
+        <a href="/search/" class="jdk-btn jdk-btn-ghost">站内检索</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .jdk-404 {
+    padding: 72px 0 88px;
+  }
+  .jdk-404-links {
+    margin-top: 22px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+</style>

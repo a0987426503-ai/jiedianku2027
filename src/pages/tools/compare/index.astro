@@ -1,0 +1,176 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { getAllBrandsWithPlans } from '../../../lib/ssot';
+import { buildBreadcrumbSchema } from '../../../lib/schema';
+
+const brands = getAllBrandsWithPlans();
+const payload = brands.map((b) => ({
+  slug: b.slug,
+  name: b.name,
+  rank: b.rank,
+  lineType: b.lineType,
+  protocols: b.protocols,
+  promoCode: b.promoCode,
+  planCount: b.planCount,
+  officialUrl: b.officialUrl,
+  affiliateUrl: b.affiliateUrl,
+  lowestText: b.lowestMonthlyEquiv.pricing.primaryDisplayText,
+  lowestSub: b.lowestMonthlyEquiv.pricing.secondaryDisplayText,
+  plans: b.plans.map((p) => ({
+    name: p.name,
+    billingLabel: p.pricing.billingLabel,
+    primaryText: p.pricing.primaryDisplayText,
+    secondaryText: p.pricing.secondaryDisplayText,
+    quotaLabel: p.pricing.quotaLabel,
+    costPerGb: p.pricing.costPerGbDisplay,
+  })),
+}));
+
+const schemas = [
+  buildBreadcrumbSchema([
+    { name: '首页', href: '/' },
+    { name: '实用工具', href: '/tools/' },
+    { name: '双品牌并排对比', href: '/tools/compare/' },
+  ]),
+];
+---
+
+<BaseLayout
+  title="双品牌并排对比工具 — 20 家档案同口径对照 | 节点库2027"
+  description="选择任意两家核心服务商，在同一表格中对比线路属性、协议栈、公开券码与全部归档参考套餐。"
+  pathname="/tools/compare/"
+  schemas={schemas}
+>
+  <section class="jdk-page-head">
+    <div class="jdk-container">
+      <nav class="jdk-breadcrumb" aria-label="面包屑">
+        <a href="/">首页</a><span>/</span><a href="/tools/">实用工具</a><span>/</span><span>双品牌并排对比</span>
+      </nav>
+      <h1>双品牌并排对比</h1>
+      <p class="jdk-page-lead">从统一归档库中任选两家服务商进行并列对照，直观查看计费周期、流量规则与协议差异。</p>
+
+      <div class="jdk-compare-selects">
+        <label class="jdk-field">
+          <span>对比品牌 A</span>
+          <select id="cmp-a">
+            {brands.map((b, i) => <option value={b.slug} selected={i === 0}>#{b.rank} {b.name}</option>)}
+          </select>
+        </label>
+        <label class="jdk-field">
+          <span>对比品牌 B</span>
+          <select id="cmp-b">
+            {brands.map((b, i) => <option value={b.slug} selected={i === 1}>#{b.rank} {b.name}</option>)}
+          </select>
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <section class="jdk-section">
+    <div class="jdk-container">
+      <div class="jdk-table-wrap">
+        <table class="jdk-ledger-table" id="jdk-cmp-table">
+          <thead>
+            <tr>
+              <th>对比维度</th>
+              <th id="cmp-head-a">—</th>
+              <th id="cmp-head-b">—</th>
+            </tr>
+          </thead>
+          <tbody id="jdk-cmp-body"></tbody>
+        </table>
+      </div>
+      <div class="jdk-cmp-plans" id="jdk-cmp-plans"></div>
+
+      <article class="jdk-tool-guide">
+        <h2>并排对照时的三个实用观察点</h2>
+        <ul>
+          <li><strong>先对周期再比数字：</strong>左列若选按月扣费的入门包、右列选按年一次结清的长期包，直接比总额没有意义；应先看折合每月支出与当月是否独立刷新额度。</li>
+          <li><strong>留意协议覆盖面：</strong>手里同时有旧款路由器与较新手机的读者，可重点留意是否同时列出 VLESS 与 Trojan，降低跨设备导入配置时的兼容摩擦。</li>
+          <li><strong>区分券码与入口性质：</strong>部分品牌没有发布公开折扣券码，但这不代表不能正常使用；点击跳转前请留意邀请参数是否完整带入注册页。</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <script id="jdk-cmp-data" type="application/json" set:html={JSON.stringify(payload)} />
+</BaseLayout>
+
+<style>
+  .jdk-tool-guide {
+    margin-top: 28px;
+    padding: 20px;
+    background: var(--jdk-surface);
+    border: 1px solid var(--jdk-border);
+    border-left: 3px solid var(--jdk-bronze);
+    border-radius: var(--jdk-radius-sm);
+  }
+  .jdk-tool-guide h2 {
+    margin: 0 0 10px;
+    font-family: var(--jdk-font-display);
+    font-size: 1.1rem;
+  }
+  .jdk-tool-guide ul {
+    margin: 0;
+    padding-left: 18px;
+    display: grid;
+    gap: 8px;
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: var(--jdk-ink-secondary);
+  }
+  .jdk-compare-selects {
+    margin-top: 16px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 280px));
+    gap: 14px;
+  }
+  .jdk-field {
+    display: grid;
+    gap: 5px;
+    font-size: 0.85rem;
+    color: var(--jdk-ink-secondary);
+  }
+  .jdk-field select {
+    min-height: 40px;
+    padding: 6px 10px;
+    border: 1px solid var(--jdk-border-strong);
+    border-radius: var(--jdk-radius-xs);
+    background: var(--jdk-surface);
+    color: var(--jdk-ink);
+  }
+  .jdk-section {
+    padding-top: 26px;
+  }
+  .jdk-cmp-plans {
+    margin-top: 24px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .jdk-cmp-col {
+    background: var(--jdk-surface);
+    border: 1px solid var(--jdk-border);
+    border-radius: var(--jdk-radius-sm);
+    padding: 16px;
+    min-width: 0;
+  }
+  .jdk-cmp-col h2 {
+    margin: 0 0 12px;
+    font-family: var(--jdk-font-display);
+    font-size: 1.1rem;
+  }
+  .jdk-cmp-plan-item {
+    padding: 10px 0;
+    border-top: 1px dashed var(--jdk-border);
+    font-size: 0.86rem;
+    display: grid;
+    gap: 2px;
+  }
+  @media (max-width: 720px) {
+    .jdk-compare-selects,
+    .jdk-cmp-plans {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

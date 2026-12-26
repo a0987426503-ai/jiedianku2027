@@ -1,0 +1,96 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BrandCard from '../../components/ui/BrandCard.astro';
+import { getAllBrandsWithPlans } from '../../lib/ssot';
+import { ALL_BRAND_PROFILES } from '../../lib/content';
+import { buildBreadcrumbSchema, buildItemListSchema } from '../../lib/schema';
+
+const brands = getAllBrandsWithPlans();
+const profileMap = Object.fromEntries(ALL_BRAND_PROFILES.map((p) => [p.slug, p]));
+
+const schemas = [
+  buildBreadcrumbSchema([
+    { name: '首页', href: '/' },
+    { name: '节点品牌档案', href: '/providers/' },
+  ]),
+  buildItemListSchema(
+    '20 家核心服务商独立档案目录',
+    brands.map((b) => ({ name: `${b.name} 档案`, url: `/providers/${b.slug}/`, position: b.rank }))
+  ),
+];
+---
+
+<BaseLayout
+  title="节点品牌档案库 — 20 家核心服务商名录 | 节点库2027"
+  description="浏览 20 家核心跨境网络服务商的独立档案，支持按月付、年付、不限时流量包与协议特性快速筛选。"
+  pathname="/providers/"
+  schemas={schemas}
+>
+  <section class="jdk-page-head">
+    <div class="jdk-container">
+      <nav class="jdk-breadcrumb" aria-label="面包屑">
+        <a href="/">首页</a><span>/</span><span>节点品牌</span>
+      </nav>
+      <h1>品牌档案索引库</h1>
+      <p class="jdk-page-lead">按总榜编排收录的独立档案册：每册均涵盖该商家的已知线路标识、协议范围、全量归档档位与十则专属答疑，可通过下方按钮快速筛出含月付、年付或买断包的条目。</p>
+      <div class="jdk-filter-bar" role="group" aria-label="按计费特征筛选">
+        <button type="button" class="jdk-filter-btn is-active" data-filter="all">全部（20）</button>
+        <button type="button" class="jdk-filter-btn" data-filter="monthly">含月付</button>
+        <button type="button" class="jdk-filter-btn" data-filter="annual">含年付</button>
+        <button type="button" class="jdk-filter-btn" data-filter="onetime">含不限时包</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="jdk-section">
+    <div class="jdk-container">
+      <div class="jdk-card-grid" id="jdk-provider-grid">
+        {brands.map((b) => (
+          <BrandCard brand={b} tagline={profileMap[b.slug]?.tagline} />
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .jdk-filter-bar {
+    margin-top: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .jdk-filter-btn {
+    padding: 6px 14px;
+    min-height: 36px;
+    border: 1px solid var(--jdk-border-strong);
+    border-radius: var(--jdk-radius-xs);
+    background: var(--jdk-surface);
+    color: var(--jdk-ink);
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+  .jdk-filter-btn.is-active {
+    background: var(--jdk-accent);
+    border-color: var(--jdk-accent);
+    color: #fff;
+  }
+  .jdk-section {
+    padding-top: 28px;
+  }
+  .jdk-card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  @media (max-width: 980px) {
+    .jdk-card-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 560px) {
+    .jdk-card-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

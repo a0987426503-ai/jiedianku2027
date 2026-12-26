@@ -1,0 +1,57 @@
+---
+import '../styles/tokens.css';
+import '../styles/global.css';
+import SeoHead from '../components/seo/SeoHead.astro';
+import SiteHeader from '../components/ui/SiteHeader.astro';
+import SiteFooter from '../components/ui/SiteFooter.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  pathname: string;
+  ogType?: 'website' | 'article';
+  noindex?: boolean;
+  schemas?: Record<string, unknown>[];
+  datePublished?: string;
+  dateModified?: string;
+  pagefindIgnore?: boolean;
+}
+
+const {
+  title,
+  description,
+  pathname,
+  ogType = 'website',
+  noindex = false,
+  schemas = [],
+  datePublished,
+  dateModified,
+  pagefindIgnore = false,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <SeoHead
+      title={title}
+      description={description}
+      pathname={pathname}
+      ogType={ogType}
+      noindex={noindex}
+      schemas={schemas}
+      datePublished={datePublished}
+      dateModified={dateModified}
+    />
+  </head>
+  <body>
+    <a href="#main-content" class="jdk-skip-link">跳至主要内容</a>
+    <SiteHeader currentPath={pathname} />
+    <main id="main-content" data-pagefind-body={pagefindIgnore ? undefined : ''}>
+      <slot />
+    </main>
+    <SiteFooter />
+    <div id="jdk-toast" class="jdk-toast" role="status" aria-live="polite" hidden></div>
+    <script src="/scripts/site.js" defer></script>
+  </body>
+</html>

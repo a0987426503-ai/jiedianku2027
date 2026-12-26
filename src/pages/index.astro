@@ -1,0 +1,454 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BrandCard from '../components/ui/BrandCard.astro';
+import FaqAccordion from '../components/ui/FaqAccordion.astro';
+import { getAllBrandsWithPlans, getSiteStats } from '../lib/ssot';
+import { ALL_BRAND_PROFILES, ALL_SITE_FAQS, ALL_TOPICS, getFaqStats } from '../lib/content';
+import { buildWebSiteSchema, buildOrganizationSchema, buildItemListSchema, buildFaqPageSchema } from '../lib/schema';
+
+const brands = getAllBrandsWithPlans();
+const stats = getSiteStats();
+const faqStats = getFaqStats();
+const profileMap = Object.fromEntries(ALL_BRAND_PROFILES.map((p) => [p.slug, p]));
+const homeFaqs = ALL_SITE_FAQS.slice(0, 6);
+const topSix = brands.slice(0, 6);
+
+const schemas = [
+  buildWebSiteSchema(),
+  buildOrganizationSchema(),
+  buildItemListSchema(
+    '节点库2027 推荐序号总榜（前6家速览）',
+    topSix.map((b) => ({ name: b.name, url: `/providers/${b.slug}/`, position: b.rank }))
+  ),
+  buildFaqPageSchema(homeFaqs),
+];
+---
+
+<BaseLayout
+  title="节点库2027 — 档案式跨境节点与资费检索图鉴"
+  description="节点库2027 以档案账本形式收录 20 家跨境网络服务商基础资料、78 档归档参考套餐、计费折算工具、客户端选型专题与 216 条实用问答。"
+  pathname="/"
+  schemas={schemas}
+>
+  <!-- 独特非对称图鉴首屏：无单品牌广告横幅，左侧定位引言 + 右侧中性检索导航台 -->
+  <section class="jdk-hero">
+    <div class="jdk-container jdk-hero-grid">
+      <div class="jdk-hero-copy">
+        <p class="jdk-kicker">跨境节点与资费检索图鉴</p>
+        <h1 class="jdk-hero-title">把计费规则、协议差异与节点档案摊开对照</h1>
+        <p class="jdk-hero-lead">
+          这里不是单一品牌的推广落地页。节点库2027 将 20 家核心服务商的线路属性、支持协议、78 档参考套餐与年付折算口径整理在同一套档案标准下，方便按预算、周期和客户端理性筛选。
+        </p>
+        <div class="jdk-hero-actions">
+          <a href="/rankings/" class="jdk-btn jdk-btn-primary">浏览综合推荐总榜</a>
+          <a href="/pricing/" class="jdk-btn jdk-btn-ghost">进入资费对比账本</a>
+        </div>
+      </div>
+
+      <aside class="jdk-finder-panel" aria-label="快速选型检索台">
+        <div class="jdk-finder-head">
+          <span class="jdk-finder-title">按需求直达索引</span>
+          <span class="jdk-finder-code">IDX-2027</span>
+        </div>
+        <form action="/tools/budget-finder/" method="get" class="jdk-finder-form">
+          <label class="jdk-field">
+            <span>常见计费方式</span>
+            <select name="cycle">
+              <option value="all">全部周期</option>
+              <option value="monthly">按月计费</option>
+              <option value="annual">年付（优先看月均）</option>
+              <option value="onetime">一次性不限时包</option>
+            </select>
+          </label>
+          <label class="jdk-field">
+            <span>协议关注点</span>
+            <select name="protocol">
+              <option value="all">全部协议</option>
+              <option value="VLESS">VLESS</option>
+              <option value="Trojan">Trojan</option>
+            </select>
+          </label>
+          <button type="submit" class="jdk-btn jdk-btn-primary jdk-finder-submit">筛选匹配方案</button>
+        </form>
+        <div class="jdk-finder-quick">
+          <a href="/tools/cost-calculator/">单 GB 成本计算</a>
+          <a href="/tools/compare/">双品牌并排对比</a>
+          <a href="/articles/">文章目录</a>
+          <a href="/faq/">常见问答（{faqStats.totalUniqueFaqCount}）</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 核心榜单速览：统一卡片规格，禁止单一品牌广告化独占 -->
+  <section class="jdk-section">
+    <div class="jdk-container">
+      <div class="jdk-section-head">
+        <div>
+          <h2 class="jdk-section-title">综合推荐总榜速览</h2>
+          <p class="jdk-section-sub">
+            共收录 {stats.brandCount} 家核心服务商、{stats.planCount} 档归档参考套餐；下方先展示前 6 位，排序规则详见<a href="/methodology/">收录与排序口径</a>。
+          </p>
+        </div>
+        <a href="/rankings/" class="jdk-section-more">查看全部 20 家总榜 →</a>
+      </div>
+
+      <div class="jdk-card-grid">
+        {topSix.map((brand) => (
+          <BrandCard brand={brand} tagline={profileMap[brand.slug]?.tagline} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 档案账本预览：横向快速对比 -->
+  <section class="jdk-section jdk-section-tray">
+    <div class="jdk-container">
+      <div class="jdk-section-head">
+        <div>
+          <h2 class="jdk-section-title">计费周期与入口类型分布</h2>
+          <p class="jdk-section-sub">按统一口径统计全部 {stats.planCount} 档归档套餐，全年共用流量不会误拆成月流量。</p>
+        </div>
+        <a href="/pricing/" class="jdk-section-more">打开完整资费账本 →</a>
+      </div>
+
+      <div class="jdk-metric-strip">
+        <a href="/pricing/#cycle-monthly" class="jdk-metric-cell">
+          <span class="jdk-metric-num">{stats.monthlyPlanCount}</span>
+          <span class="jdk-metric-label">月付档位</span>
+          <span class="jdk-metric-desc">按月重置流量，试错成本低</span>
+        </a>
+        <a href="/pricing/#cycle-annual" class="jdk-metric-cell">
+          <span class="jdk-metric-num">{stats.annualPlanCount}</span>
+          <span class="jdk-metric-label">年付/弹性年付档位</span>
+          <span class="jdk-metric-desc">前台优先展示月均折算成本</span>
+        </a>
+        <a href="/pricing/#cycle-onetime" class="jdk-metric-cell">
+          <span class="jdk-metric-num">{stats.onetimePlanCount}</span>
+          <span class="jdk-metric-label">不限时买断包</span>
+          <span class="jdk-metric-desc">适合低频备用与跨月留存</span>
+        </a>
+        <a href="/providers/" class="jdk-metric-cell">
+          <span class="jdk-metric-num">{stats.promoCodeCount}</span>
+          <span class="jdk-metric-label">含公开券码品牌</span>
+          <span class="jdk-metric-desc">提供一键复制与原始大小写校验</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 四大专题索引与实用入口 -->
+  <section class="jdk-section">
+    <div class="jdk-container">
+      <div class="jdk-section-head">
+        <div>
+          <h2 class="jdk-section-title">选型专题与实用入口</h2>
+          <p class="jdk-section-sub">围绕客户端兼容、线路协议、计费规则与订阅风险四个维度整理阅读路径。</p>
+        </div>
+        <a href="/articles/" class="jdk-section-more">进入文章目录 →</a>
+      </div>
+
+      <div class="jdk-topic-grid">
+        {ALL_TOPICS.map((topic, idx) => (
+          <a href={`/topics/${topic.slug}/`} class="jdk-topic-card">
+            <span class="jdk-topic-idx">0{idx + 1}</span>
+            <h3 class="jdk-topic-title">{topic.title}</h3>
+            <p class="jdk-topic-desc">{topic.shortDesc}</p>
+            <span class="jdk-topic-link">查阅专题 →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 精选常见问答：与 JSON-LD 逐条 1:1 -->
+  <section class="jdk-section">
+    <div class="jdk-container">
+      <div class="jdk-section-head">
+        <div>
+          <h2 class="jdk-section-title">高频核对问答</h2>
+          <p class="jdk-section-sub">摘录自全站常见问答中心，覆盖排序口径、参考价含义与计费辨析。</p>
+        </div>
+        <a href="/faq/" class="jdk-section-more">查看全部 {faqStats.totalUniqueFaqCount} 条问答 →</a>
+      </div>
+      <FaqAccordion items={homeFaqs} openFirst={true} />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .jdk-hero {
+    border-bottom: 1px solid var(--jdk-border);
+    background: var(--jdk-canvas);
+    padding: 40px 0 44px;
+  }
+  .jdk-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+    gap: 32px;
+    align-items: start;
+  }
+  .jdk-kicker {
+    margin: 0 0 10px;
+    font-family: var(--jdk-font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    color: var(--jdk-accent);
+    font-weight: 600;
+  }
+  .jdk-hero-title {
+    margin: 0 0 14px;
+    font-family: var(--jdk-font-display);
+    font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+    line-height: 1.24;
+    color: var(--jdk-ink);
+  }
+  .jdk-hero-lead {
+    margin: 0 0 22px;
+    font-size: 0.98rem;
+    line-height: 1.78;
+    color: var(--jdk-ink-secondary);
+    max-width: 62ch;
+  }
+  .jdk-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .jdk-finder-panel {
+    background: var(--jdk-surface);
+    border: 1px solid var(--jdk-border-strong);
+    border-top: 3px solid var(--jdk-accent);
+    border-radius: var(--jdk-radius-sm);
+    padding: 18px;
+    min-width: 0;
+  }
+  .jdk-finder-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--jdk-border);
+  }
+  .jdk-finder-title {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--jdk-ink);
+  }
+  .jdk-finder-code {
+    font-family: var(--jdk-font-mono);
+    font-size: 0.74rem;
+    color: var(--jdk-ink-muted);
+  }
+  .jdk-finder-form {
+    display: grid;
+    gap: 12px;
+  }
+  .jdk-field {
+    display: grid;
+    gap: 5px;
+    font-size: 0.82rem;
+    color: var(--jdk-ink-secondary);
+  }
+  .jdk-field select {
+    width: 100%;
+    min-height: 40px;
+    padding: 6px 10px;
+    border: 1px solid var(--jdk-border-strong);
+    border-radius: var(--jdk-radius-xs);
+    background: var(--jdk-canvas);
+    color: var(--jdk-ink);
+    font-size: 0.9rem;
+  }
+  .jdk-finder-submit {
+    width: 100%;
+    justify-content: center;
+    min-height: 40px;
+  }
+  .jdk-finder-quick {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--jdk-border);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    font-size: 0.82rem;
+  }
+  .jdk-finder-quick a {
+    color: var(--jdk-accent);
+    text-decoration: none;
+  }
+  .jdk-finder-quick a:hover {
+    text-decoration: underline;
+  }
+  .jdk-section {
+    padding: 44px 0 0;
+  }
+  .jdk-section-tray {
+    margin-top: 44px;
+    padding: 36px 0;
+    background: var(--jdk-tray);
+    border-top: 1px solid var(--jdk-border);
+    border-bottom: 1px solid var(--jdk-border);
+  }
+  .jdk-section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 10px 20px;
+    margin-bottom: 20px;
+  }
+  .jdk-section-title {
+    margin: 0 0 4px;
+    font-family: var(--jdk-font-display);
+    font-size: 1.4rem;
+    color: var(--jdk-ink);
+  }
+  .jdk-section-sub {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--jdk-ink-muted);
+    line-height: 1.55;
+  }
+  .jdk-section-sub a {
+    color: var(--jdk-accent);
+  }
+  .jdk-section-more {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--jdk-accent);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .jdk-section-more:hover {
+    text-decoration: underline;
+  }
+  .jdk-card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .jdk-metric-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border: 1px solid var(--jdk-border-strong);
+    background: var(--jdk-surface);
+    border-radius: var(--jdk-radius-sm);
+    overflow: hidden;
+  }
+  .jdk-metric-cell {
+    padding: 18px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    text-decoration: none;
+    color: inherit;
+    border-right: 1px solid var(--jdk-border);
+    min-width: 0;
+  }
+  .jdk-metric-cell:last-child {
+    border-right: 0;
+  }
+  .jdk-metric-cell:hover {
+    background: var(--jdk-accent-wash);
+  }
+  .jdk-metric-num {
+    font-family: var(--jdk-font-mono);
+    font-size: 1.7rem;
+    font-weight: 700;
+    color: var(--jdk-accent);
+    line-height: 1.1;
+  }
+  .jdk-metric-label {
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: var(--jdk-ink);
+  }
+  .jdk-metric-desc {
+    font-size: 0.8rem;
+    color: var(--jdk-ink-muted);
+    line-height: 1.45;
+  }
+  .jdk-topic-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .jdk-topic-card {
+    background: var(--jdk-surface);
+    border: 1px solid var(--jdk-border);
+    border-radius: var(--jdk-radius-sm);
+    padding: 18px 16px;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+  }
+  .jdk-topic-card:hover {
+    border-color: var(--jdk-accent);
+  }
+  .jdk-topic-idx {
+    font-family: var(--jdk-font-mono);
+    font-size: 0.78rem;
+    color: var(--jdk-bronze);
+    font-weight: 700;
+  }
+  .jdk-topic-title {
+    margin: 0;
+    font-family: var(--jdk-font-display);
+    font-size: 1.05rem;
+    color: var(--jdk-ink);
+  }
+  .jdk-topic-desc {
+    margin: 0;
+    font-size: 0.84rem;
+    line-height: 1.6;
+    color: var(--jdk-ink-secondary);
+  }
+  .jdk-topic-link {
+    margin-top: auto;
+    font-size: 0.82rem;
+    color: var(--jdk-accent);
+    font-weight: 600;
+  }
+  @media (max-width: 980px) {
+    .jdk-hero-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .jdk-card-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .jdk-metric-strip,
+    .jdk-topic-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .jdk-metric-cell:nth-child(2) {
+      border-right: 0;
+    }
+    .jdk-metric-cell:nth-child(1),
+    .jdk-metric-cell:nth-child(2) {
+      border-bottom: 1px solid var(--jdk-border);
+    }
+  }
+  @media (max-width: 560px) {
+    .jdk-hero {
+      padding: 28px 0 32px;
+    }
+    .jdk-card-grid,
+    .jdk-metric-strip,
+    .jdk-topic-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .jdk-metric-cell {
+      border-right: 0;
+      border-bottom: 1px solid var(--jdk-border);
+    }
+    .jdk-metric-cell:last-child {
+      border-bottom: 0;
+    }
+  }
+</style>

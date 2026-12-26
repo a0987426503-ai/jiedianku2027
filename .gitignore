@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.astro/
+qa-output/
+zips/
+*.zip
+*.log
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db

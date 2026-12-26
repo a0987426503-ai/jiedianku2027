@@ -1,0 +1,74 @@
+---
+import type { ComputedPlanPrice } from '../../lib/pricing';
+import { formatCny } from '../../lib/pricing';
+
+interface Props {
+  pricing: ComputedPlanPrice;
+  compact?: boolean;
+}
+
+const { pricing, compact = false } = Astro.props;
+---
+
+<div class:list={['jdk-price-stack', { 'is-compact': compact }]}>
+  <div class="jdk-price-main-row">
+    <span class="jdk-price-main">{pricing.primaryDisplayText}</span>
+    {pricing.isDiscounted && (
+      <span class="jdk-badge-ref">{pricing.discountLabel}</span>
+    )}
+  </div>
+  <div class="jdk-price-sub">
+    {pricing.secondaryDisplayText}
+  </div>
+  {!compact && pricing.isDiscounted && pricing.monthlyEquivOriginalCny !== null && (
+    <div class="jdk-price-strike">
+      原折合 {formatCny(pricing.monthlyEquivOriginalCny)}/月 · 原年付 {formatCny(pricing.originalPriceCny)}
+    </div>
+  )}
+</div>
+
+<style>
+  .jdk-price-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+  .jdk-price-main-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px;
+  }
+  .jdk-price-main {
+    font-family: var(--jdk-font-mono);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--jdk-ink);
+  }
+  .jdk-price-stack.is-compact .jdk-price-main {
+    font-size: 0.96rem;
+  }
+  .jdk-badge-ref {
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 1px 5px;
+    border-radius: var(--jdk-radius-xs);
+    background: var(--jdk-bronze-wash);
+    color: var(--jdk-bronze);
+    border: 1px solid #dccbb8;
+    white-space: nowrap;
+  }
+  .jdk-price-sub {
+    font-size: 0.78rem;
+    line-height: 1.4;
+    color: var(--jdk-ink-muted);
+    overflow-wrap: anywhere;
+  }
+  .jdk-price-strike {
+    font-family: var(--jdk-font-mono);
+    font-size: 0.74rem;
+    color: var(--jdk-ink-muted);
+    text-decoration: line-through;
+  }
+</style>

@@ -1,0 +1,41 @@
+{
+  "name": "jiedianku2027-top",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "description": "节点库2027 (https://jiedianku2027.top/) — 档案式跨境节点与资费检索图鉴",
+  "scripts": {
+    "dev": "astro dev",
+    "check": "astro check",
+    "typecheck": "tsc --noEmit",
+    "build": "astro build && npx pagefind --site dist",
+    "build:astro": "astro build",
+    "index:search": "npx pagefind --site dist",
+    "preview": "astro preview",
+    "qa:ssot": "node scripts/verify-ssot.mjs",
+    "qa:pilot": "node scripts/verify-pilot-articles.mjs",
+    "qa:articles": "node scripts/verify-articles-all.mjs",
+    "qa:pricing": "node scripts/verify-pricing.mjs",
+    "qa:verify": "node scripts/qa-verify.mjs",
+    "qa:originality": "node scripts/check-originality.mjs",
+    "qa:visual": "node scripts/check-template-diff.mjs",
+    "qa:browser": "node scripts/run-browser-qa.mjs",
+    "qa:all": "npm.cmd run check && npm.cmd run typecheck && npm.cmd run qa:ssot && npm.cmd run build && npm.cmd run qa:pricing && npm.cmd run qa:verify && npm.cmd run qa:originality && npm.cmd run qa:visual && npm.cmd run qa:browser",
+    "pack:zips": "node scripts/build-zips.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "pagefind": "^1.4.0",
+    "typescript": "^5.9.2"
+  },
+  "overrides": {
+    "css-select": "^7.0.0",
+    "css-what": "^8.1.0",
+    "domutils": "^4.1.2"
+  }
+}

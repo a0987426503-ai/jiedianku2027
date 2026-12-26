@@ -1,0 +1,827 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PriceDisplay from '../../components/ui/PriceDisplay.astro';
+import { ALL_BRANDS, ALL_PLANS, getAllBrandsWithPlans, type BrandWithPlans, type EnrichedPlan } from '../../lib/ssot';
+import { buildBreadcrumbSchema } from '../../lib/schema';
+
+const brandMap = Object.fromEntries(ALL_BRANDS.map((b) => [b.slug, b]));
+const brandsWithPlans = getAllBrandsWithPlans();
+const enrichedRows = ALL_PLANS.map((p) => ({
+  plan: p,
+  brand: brandMap[p.brandSlug],
+})).sort((a, b) => a.brand.rank - b.brand.rank || a.plan.pricing.displayPriceCny - b.plan.pricing.displayPriceCny);
+
+const monthlyRows = enrichedRows.filter((r) => r.plan.billingCycle === 'monthly');
+const monthlyResetAnnualRows = enrichedRows.filter((r) => r.plan.billingCycle === 'annual');
+const annualPoolRows = enrichedRows.filter((r) => r.plan.quotaScope === 'annual_shared_pool');
+const onetimeRows = enrichedRows.filter((r) => r.plan.billingCycle === 'onetime');
+const monthlyCount = monthlyRows.length;
+const annualCount = monthlyResetAnnualRows.length + annualPoolRows.length;
+const onetimeCount = onetimeRows.length;
+
+function fmtPay(v: number): string {
+  const r = Math.round((v + Number.EPSILON) * 100) / 100;
+  return Number.isInteger(r) ? `¥${r}` : `¥${r.toFixed(2).replace(/0$/, '')}`;
+}
+function fmtGb(v: number): string {
+  return v < 1 ? `¥${v.toFixed(3).replace(/0$/, '')}` : `¥${v.toFixed(2)}`;
+}
+function fmtFen(v: number): string {
+  const fen = Math.round(v * 100 * 10) / 10;
+  return `${fen} 分`;
+}
+function medianOf(nums: number[]): number {
+  if (!nums.length) return 0;
+  const s = [...nums].sort((a, b) => a - b);
+  return s[Math.floor(s.length / 2)];
+}
+
+// Unique, genuinely SSOT-derived per-brand pricing insight (zero boilerplate duplication!)
+function buildBrandSpreadNote(b: BrandWithPlans): string {
+  const periodic = b.plans.filter((p) => p.billingCycle === 'monthly' || p.billingCycle === 'annual');
+  const pool = b.plans.filter((p) => p.quotaScope === 'annual_shared_pool');
+  const buy = b.plans.filter((p) => p.billingCycle === 'onetime');
+  const parts: string[] = [];
+
+  if (periodic.length >= 2) {
+    const byUnit = [...periodic].sort((a, c) => a.pricing.unitGbNumber - c.pricing.unitGbNumber);
+    const low = byUnit[0];
+    const high = byUnit[byUnit.length - 1];
+    const gap = Math.round(((high.pricing.unitGbNumber - low.pricing.unitGbNumber) / Math.max(0.001, high.pricing.unitGbNumber)) * 100);
+    if (gap > 5) {
+      parts.push(`周期档位中「${low.name}」单位流量最划算，较「${high.name}」低出约 ${gap}%`);
+    } else {
+      parts.push(`周期档位之间的每 GB 成本差距很小，挑选时只需对照自己常用容量`);
+    }
+  } else if (periodic.length === 1) {
+    parts.push(`目前在册仅留存单一周期档位，适合作为目标明确的对比候选`);
+  }
+
+  if (pool.length > 0) {
+    parts.push(`配有全年共用一池的弹性年档，额度不会按自然月归零，适合波峰波谷明显的节奏`);
+  }
+  if (buy.length > 0) {
+    const minBuy = [...buy].sort((a, c) => a.pricing.displayPriceCny - c.pricing.displayPriceCny)[0];
+    const eqMonths = Math.round((minBuy.pricing.displayPriceCny / 20) * 10) / 10;
+    parts.push(`含买断留存档，照每月二十元常规续订标尺折算约 ${eqMonths} 个月追平支出`);
+  }
+  if (b.slug === 'huanqiuti') {
+    parts.push(`本组主价呈参考八折测算并附原标对照`);
+  } else if (b.promoCode) {
+    parts.push(`归档记有公开券码（${b.promoCode}），页面仍维持账面原额便于保守估价`);
+  } else {
+    parts.push(`未检索到公开通用券码，预算请直接按账面标额预留`);
+  }
+  return parts.join('；') + '。';
+}
+
+// Per-plan editorial cue — adds real reader context & naturally separates numeric cells
+function buildPlanCue(p: EnrichedPlan, brandSlug: string): string {
+  if (p.billingCycle === 'monthly') {
+    const yearlySpend = fmtPay(p.pricing.displayPriceCny * 12);
+    return brandSlug === 'huanqiuti'
+      ? `按参考月价连续十二期约 ${yearlySpend}`
+      : `按当期账面连订十二期约 ${yearlySpend}`;
+  }
+  if (p.billingCycle === 'annual') {
+    return `摊平每 GB 约 ${fmtFen(p.pricing.unitGbNumber)}，到期一次结算`;
+  }
+  if (p.quotaScope === 'annual_shared_pool') {
+    const quarterAvg = Math.round(p.trafficGb / 4);
+    return `按四季均分每季约 ${quarterAvg} GB，可自由跨月调配`;
+  }
+  const eqMonths = Math.round((p.pricing.displayPriceCny / 20) * 10) / 10;
+  return `无到期清零压力，约合二十元月付 ${eqMonths} 期`;
+}
+
+function calcGroupStats(rows: typeof enrichedRows, label: string, cycleDesc: string) {
+  const unitCosts = rows.map((r) => r.plan.pricing.unitGbNumber).filter((n) => n > 0).sort((a, b) => a - b);
+  const payTotals = rows.map((r) => r.plan.pricing.displayPriceCny).sort((a, b) => a - b);
+  const mid = medianOf(unitCosts);
+  return {
+    label,
+    cycleDesc,
+    count: rows.length,
+    minGb: unitCosts.length ? fmtGb(unitCosts[0]) : '—',
+    midGb: fmtGb(mid),
+    maxGb: unitCosts.length ? fmtGb(unitCosts[unitCosts.length - 1]) : '—',
+    minPay: payTotals.length ? fmtPay(payTotals[0]) : '—',
+    maxPay: payTotals.length ? fmtPay(payTotals[payTotals.length - 1]) : '—',
+  };
+}
+
+const cycleSummary = [
+  calcGroupStats(monthlyRows, '月度续订', '按月重灌，首笔门槛最低'),
+  calcGroupStats(monthlyResetAnnualRows, '年付（月刷）', '一次结清整年，月月刷新'),
+  calcGroupStats(annualPoolRows, '弹性年包（总池）', '整年共用一池，不拆月'),
+  calcGroupStats(onetimeRows, '买断存量包', '不清零，适作低频冷备'),
+];
+
+// Architecture & protocol pricing summary computed live from SSOT
+const archGroups = [
+  {
+    name: '明确标注专线架构',
+    note: '线路简介含 IEPL 或 IPLC 字样的品牌在册档位，通常侧重晚高峰稳定性与跨境延迟表现。',
+    rows: enrichedRows.filter((r) => /iepl|iplc/i.test(r.brand.lineType)),
+  },
+  {
+    name: '中转或混合路线定位',
+    note: '以中转调度、多线入口或混合拓扑为主，定价阶梯往往更注重性价比与容量弹性。',
+    rows: enrichedRows.filter((r) => !/iepl|iplc/i.test(r.brand.lineType)),
+  },
+  {
+    name: '兼容 VLESS 协议组',
+    note: '支持现代轻开销传输协议，客户端搭配时建议先核对内核版本是否一致。',
+    rows: enrichedRows.filter((r) => r.brand.protocols.some((pr) => /vless/i.test(pr))),
+  },
+  {
+    name: '兼容 Trojan 协议组',
+    note: '在老版本与移动端工具链中覆盖度高，常作为多协议备选方案出现。',
+    rows: enrichedRows.filter((r) => r.brand.protocols.some((pr) => /trojan/i.test(pr))),
+  },
+].map((g) => {
+  const units = g.rows.map((r) => r.plan.pricing.unitGbNumber).filter((n) => n > 0).sort((a, b) => a - b);
+  return {
+    ...g,
+    brandCount: new Set(g.rows.map((r) => r.brand.slug)).size,
+    planCount: g.rows.length,
+    minUnit: units.length ? fmtGb(units[0]) : '—',
+    medUnit: units.length ? fmtGb(medianOf(units)) : '—',
+    maxUnit: units.length ? fmtGb(units[units.length - 1]) : '—',
+  };
+});
+
+// Real switching calculation: Month-1 test + annual lock vs 12 consecutive monthly bills
+const trialToAnnualPairs = brandsWithPlans
+  .filter((b) => b.hasMonthly && b.plans.some((p) => p.billingCycle === 'annual'))
+  .slice(0, 4)
+  .map((b) => {
+    const cheapestMonthly = [...b.plans]
+      .filter((p) => p.billingCycle === 'monthly')
+      .sort((a, c) => a.pricing.displayPriceCny - c.pricing.displayPriceCny)[0];
+    const cheapestAnnual = [...b.plans]
+      .filter((p) => p.billingCycle === 'annual')
+      .sort((a, c) => a.pricing.displayPriceCny - c.pricing.displayPriceCny)[0];
+    const stayMonthly12 = Math.round((cheapestMonthly.pricing.displayPriceCny * 12) * 100) / 100;
+    const annualTotal = cheapestAnnual.pricing.displayPriceCny;
+    const hybrid13 = Math.round((cheapestMonthly.pricing.displayPriceCny + annualTotal) * 100) / 100;
+    const annualUnit = cheapestAnnual.pricing.unitGbNumber;
+    const monthlyUnit = cheapestMonthly.pricing.unitGbNumber;
+    const unitDropPct = Math.round(((monthlyUnit - annualUnit) / Math.max(0.001, monthlyUnit)) * 100);
+    return {
+      brand: b,
+      monthly: cheapestMonthly,
+      annual: cheapestAnnual,
+      stayMonthly12: fmtPay(stayMonthly12),
+      annualTotal: fmtPay(annualTotal),
+      hybrid13: fmtPay(hybrid13),
+      monthlyUnit: fmtGb(monthlyUnit),
+      annualUnit: fmtGb(annualUnit),
+      unitDropPct,
+    };
+  });
+
+// Dynamic cohorts of all 20 brands by entry threshold
+const sortedByEntry = [...brandsWithPlans].sort((a, b) => {
+  const av = a.lowestMonthlyEquiv.pricing.monthlyEquivDisplayCny ?? a.lowestMonthlyEquiv.pricing.displayPriceCny;
+  const bv = b.lowestMonthlyEquiv.pricing.monthlyEquivDisplayCny ?? b.lowestMonthlyEquiv.pricing.displayPriceCny;
+  return av - bv;
+});
+const lowEntryCohort = sortedByEntry.slice(0, 5);
+const midEntryCohort = sortedByEntry.slice(5, 13);
+const highEntryCohort = sortedByEntry.slice(13);
+
+const usageScenarios = [
+  { targetGb: 50, label: '轻度查资料与消息（约 50GB）', tip: '低门槛小档足够应对日常图文通讯，没必要为用不到的富余容量长期付月租。' },
+  { targetGb: 150, label: '日常办公与中等视频（约 150GB）', tip: '这是各家扎堆竞争的核心价位段，差价往往只在几块钱，建议顺带比较协议与退款口碑。' },
+  { targetGb: 350, label: '多端常用与高频浏览（约 350GB）', tip: '跨过三百 GB 门槛后，单位流量单价普遍出现明显下探，长用更显经济。' },
+  { targetGb: 600, label: '重度观影与家庭共享（约 600GB）', tip: '请结合近三个月真实峰值消耗挑选，避免盲目追高容量造成闲置浪费。' },
+].map((sc) => {
+  const candidates = enrichedRows
+    .filter((r) => (r.plan.billingCycle === 'monthly' || r.plan.billingCycle === 'annual') && r.plan.trafficGb >= sc.targetGb)
+    .sort((a, b) => (a.plan.pricing.monthlyEquivDisplayCny ?? a.plan.pricing.displayPriceCny) - (b.plan.pricing.monthlyEquivDisplayCny ?? b.plan.pricing.displayPriceCny));
+  return { ...sc, best: candidates[0], runnerUp: candidates[1] };
+});
+
+const budgetBuckets = [
+  {
+    name: '月均 ≤ ¥10',
+    desc: '主要由低额年包折算月均与超轻月档组成，挑选前先留意是否需整年一次掏清。',
+    count: enrichedRows.filter((r) => r.plan.billingCycle !== 'onetime' && (r.plan.pricing.monthlyEquivDisplayCny ?? r.plan.pricing.displayPriceCny) <= 10).length,
+  },
+  {
+    name: '月均 ¥10.01–25',
+    desc: '集中了多数入门月付档位，适合新读者用一顿简餐预算先跑满首月验证体验。',
+    count: enrichedRows.filter((r) => r.plan.billingCycle !== 'onetime' && (r.plan.pricing.monthlyEquivDisplayCny ?? r.plan.pricing.displayPriceCny) > 10 && (r.plan.pricing.monthlyEquivDisplayCny ?? r.plan.pricing.displayPriceCny) <= 25).length,
+  },
+  {
+    name: '月均 ¥25.01–55',
+    desc: '多为中大流量月付梯度，单位流量密度更划算，适合常规办公与高清视频。',
+    count: enrichedRows.filter((r) => r.plan.billingCycle !== 'onetime' && (r.plan.pricing.monthlyEquivDisplayCny ?? r.plan.pricing.displayPriceCny) > 25 && (r.plan.pricing.monthlyEquivDisplayCny ?? r.plan.pricing.displayPriceCny) <= 55).length,
+  },
+  {
+    name: '月均 > ¥55',
+    desc: '高配重度月付区间，单位流量虽便宜但月支出较高，请对照实耗再下手。',
+    count: enrichedRows.filter((r) => r.plan.billingCycle !== 'onetime' && (r.plan.pricing.monthlyEquivDisplayCny ?? r.plan.pricing.displayPriceCny) > 55).length,
+  },
+];
+
+const breakEvenSummary = {
+  count: onetimeRows.length,
+  minMonths: Math.round((Math.min(...onetimeRows.map((r) => r.plan.pricing.displayPriceCny)) / 20) * 10) / 10,
+  maxMonths: Math.round((Math.max(...onetimeRows.map((r) => r.plan.pricing.displayPriceCny)) / 20) * 10) / 10,
+  under100Count: onetimeRows.filter((r) => r.plan.pricing.displayPriceCny < 100).length,
+  midCount: onetimeRows.filter((r) => r.plan.pricing.displayPriceCny >= 100 && r.plan.pricing.displayPriceCny <= 250).length,
+  highCount: onetimeRows.filter((r) => r.plan.pricing.displayPriceCny > 250).length,
+};
+
+const personaPaths = [
+  {
+    who: '学生与轻度查资料读者',
+    budget: '首笔控制在百元内',
+    strategy: '先锁定带低门槛月刷档的品牌，测试校园网与蜂窝热点的切换稳定性。切忌一上来买超过三百 GB 的重度档，大多数课程文献与图文查询每月消耗远低于预期。',
+    link: '/tools/budget-finder/',
+    linkText: '前往预算筛选器 →',
+  },
+  {
+    who: '远程办公与代码协作用户',
+    budget: '注重长周期月均与晚间延迟',
+    strategy: '比起绝对低价，更应查看是否支持多协议兜底、是否有独立备用节点以及工单响应记录。跑满一个月没遇到频繁掉线后，再评估年付锁定单位成本。',
+    link: '/tools/compare/',
+    linkText: '横向对比候选品牌 →',
+  },
+  {
+    who: '季节性出差与短期旅居人群',
+    budget: '避免淡季白交月租',
+    strategy: '如果全年只有两三个月密集使用，按月重置的年包反而会浪费其余九个月。弹性共享总池或中小容量买断包更贴合这种脉冲式流量曲线。',
+    link: '/tools/cost-calculator/',
+    linkText: '用成本计算器试算 →',
+  },
+  {
+    who: '主线之外的应急冷备',
+    budget: '宁可单价略高，也要永不清零',
+    strategy: '备线追求的是关键时刻能连上，而不是跑分拉满。挑一家与主线底层路由不重叠的买断存量包，放在另一款客户端里隔两周验一次活，成本摊开几乎可以忽略。',
+    link: '/tools/client-matrix/',
+    linkText: '查客户端兼容矩阵 →',
+  },
+];
+
+const schemas = [
+  buildBreadcrumbSchema([
+    { name: '首页', href: '/' },
+    { name: '资费对比', href: '/pricing/' },
+  ]),
+];
+---
+
+<BaseLayout
+  title="资费对比账本 — 周期拆解、架构单价与 20 家 78 档全表 | 节点库2027"
+  description="先拆解四类计费周期、线路架构单价差、试错转年付账单与人群决策路线，再把 20 家服务商全部 78 档真实归档套餐按品牌分组完整排开。"
+  pathname="/pricing/"
+  schemas={schemas}
+>
+  <section class="jdk-page-head">
+    <div class="jdk-container">
+      <nav class="jdk-breadcrumb" aria-label="面包屑">
+        <a href="/">首页</a><span>/</span><span>资费对比</span>
+      </nav>
+      <h1>资费对比账本与周期精算</h1>
+      <p class="jdk-page-lead">
+        页面上半部先从计费周期、线路架构、现金流与人群场景四个视角给出实算解读，下半部再把全部七十八档方案按二十家品牌分组排开。长周期档位优先凸显折算月均花费，整年共享总池绝不拆月误导，任何一档均附独立测算提示。
+      </p>
+      <div class="jdk-jump-bar">
+        <a href="#analysis-cycles">四类周期统计</a>
+        <a href="#analysis-arch">架构与协议单价</a>
+        <a href="#analysis-usage">按用量测算</a>
+        <a href="#analysis-switch">试错转年付对比</a>
+        <a href="#analysis-cohorts">门槛梯队分布</a>
+        <a href="#analysis-cases">易误读案例</a>
+        <a href="#brand-ledger">20 家分组明细（{enrichedRows.length} 档）</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 上层：原创 SSOT 实时精算与分析 -->
+  <section class="jdk-section">
+    <div class="jdk-container jdk-ledger-notes">
+      <h2 id="analysis-cycles">一、四类计费周期的真实单价与支出区间</h2>
+      <p class="jdk-ana-lead">
+        结算画面同样标着一百元上下，背后对应的使用节奏截然不同：可能是一个月跑完的大额流量、一整年分月刷新的常规年包、全年共饮一池的弹性包，也可能是静置也不清零的留存存量包。下表直接基于当前七十八档数据算出各周期单位成本范围，先看清量级再比细节。
+      </p>
+      <div class="jdk-table-wrap">
+        <table class="jdk-ledger-table">
+          <thead>
+            <tr>
+              <th>形态</th>
+              <th>档数</th>
+              <th>核心特点</th>
+              <th>最低单价</th>
+              <th>中位单价</th>
+              <th>最高单价</th>
+              <th>一次结清</th>
+            </tr>
+          </thead>
+          <tbody>
+            {cycleSummary.map((g) => (
+              <tr>
+                <td class="jdk-strong">{g.label}</td>
+                <td class="jdk-mono">{g.count}</td>
+                <td>{g.cycleDesc}</td>
+                <td class="jdk-mono">{g.minGb}</td>
+                <td class="jdk-mono">{g.midGb}</td>
+                <td class="jdk-mono">{g.maxGb}</td>
+                <td class="jdk-mono">{g.minPay}–{g.maxPay}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="analysis-arch">二、线路架构与协议簇的价格区间对照</h2>
+      <p class="jdk-ana-lead">
+        不少新手会问：写着专线入口的服务商到底比普通中转贵多少？下表把归档在册的二十家品牌按线路定位与支持协议重新切面聚合，直接读取全部对应档位的每 GB 中位成本。需要留意的是，同一家品牌可能同时支持多款协议，因此协议组统计存在交叉重叠，阅读时应关注中位水平而非简单加总档数。
+      </p>
+      <div class="jdk-notes-grid">
+        {archGroups.map((g) => (
+          <div class="jdk-note-card">
+            <h3>{g.name}（{g.brandCount} 家 · {g.planCount} 档）</h3>
+            <p>
+              每 GB 成本分布于 <span class="jdk-mono">{g.minUnit}</span> 至 <span class="jdk-mono">{g.maxUnit}</span>，中位水平落在 <strong class="jdk-mono">{g.medUnit}</strong>。{g.note}
+            </p>
+          </div>
+        ))}
+      </div>
+
+      <h2 id="analysis-usage">三、按真实月度用量看门槛分布（月刷周期）</h2>
+      <p class="jdk-ana-lead">
+        与其盯着极低单位成本去买根本消耗不掉的超大档，不如先问清楚：自己每个月大致用到五十、一百五、三百五还是六百 GB？下方由程序从全部按月重置档位中实时找出各梯队账面最低门槛与次低参照，供锁定预算范围。
+      </p>
+      <div class="jdk-notes-grid">
+        {usageScenarios.map((sc) => (
+          <div class="jdk-note-card">
+            <h3>{sc.label}</h3>
+            {sc.best && (
+              <p>
+                账面低位参考指向 <a href={`/providers/${sc.best.brand.slug}/`}><strong>{sc.best.brand.name}</strong></a>（{sc.best.plan.pricing.primaryDisplayText}）；紧随其后的是 <a href={`/providers/${sc.runnerUp.brand.slug}/`}>{sc.runnerUp.brand.name}</a>（{sc.runnerUp.plan.pricing.primaryDisplayText}）。{sc.tip}
+              </p>
+            )}
+          </div>
+        ))}
+      </div>
+
+      <h2 id="analysis-switch">四、先试一个月再锁年付，账面差异有多大？</h2>
+      <p class="jdk-ana-lead">
+        许多读者犹豫是否直接上车年付，担心一旦本地宽带不匹配就白花全年预算。更稳妥的做法是首月先买最低月付跑满完整周期，确认无碍后再切到年付。下面抽出四家同时提供月付和年刷年包的在册品牌，直接比较“连买十二期月付”“一次买断全年”以及“首月试水加全年年包”三种路径的实际现金流与单价降幅。
+      </p>
+      <div class="jdk-notes-grid">
+        {trialToAnnualPairs.map((pair) => (
+          <div class="jdk-note-card">
+            <h3><a href={`/providers/${pair.brand.slug}/`}>{pair.brand.name}</a>：试错路径算账</h3>
+            <p>
+              最轻月付连续续满十二期合计 <strong class="jdk-mono">{pair.stayMonthly12}</strong>（每 GB 约 {pair.monthlyUnit}）；直接选入门年包一次支付 <strong class="jdk-mono">{pair.annualTotal}</strong>（每 GB 约 {pair.annualUnit}，单位流量{pair.unitDropPct >= 0 ? `下降约 ${pair.unitDropPct}%` : '基本持平'}）。若先付一月试水再转年包，前十三个月合计支出约 <span class="jdk-mono">{pair.hybrid13}</span>，用极小代价换掉了全年踩雷风险。
+            </p>
+          </div>
+        ))}
+      </div>
+
+      <h2>五、月度刷新 vs 整年共享总池</h2>
+      <p class="jdk-ana-lead">
+        全库年付类档位里，有 {annualPoolRows.length} 档采取“一整年共饮一池”，其余 {monthlyResetAnnualRows.length} 档属于“到月各自灌满”。如果一年只赶上几次集中出差、淡季几乎闲置，共享总池能大幅减少浪费；如果每周用量平稳且不想提前透支下半年额度，按月刷新会更安心。
+      </p>
+      <div class="jdk-pool-grid">
+        {annualPoolRows.map((r) => (
+          <div class="jdk-note-card">
+            <h3><a href={`/providers/${r.brand.slug}/`}>{r.brand.name}</a> · 弹性共享池</h3>
+            <p>
+              整年一次付清 <span class="jdk-mono">{fmtPay(r.plan.pricing.displayPriceCny)}</span>，换算月均 <span class="jdk-mono">{r.plan.pricing.primaryDisplayText}</span>，但一年内合计可用额度固定为 <strong class="jdk-mono">{r.plan.trafficGb} GB</strong>，并不会每月重复灌满。
+            </p>
+          </div>
+        ))}
+      </div>
+
+      <h2 id="analysis-cohorts">六、二十家品牌门槛梯队总览</h2>
+      <p class="jdk-ana-lead">
+        按每家在册最低月均参考价（含年包折算与最低月档）由低到高排布，可以把二十家服务商自然划分成三个试水区间，方便你先缩圈再翻阅下方明细：
+      </p>
+      <ul class="jdk-formula-list">
+        <li>
+          <strong>超轻试水梯队（{lowEntryCohort.length} 家）：</strong>
+          {lowEntryCohort.map((b, i) => (
+            <>{i > 0 ? '、' : ''}<a href={`#group-${b.slug}`}>{b.name}</a>（低位 {b.lowestMonthlyEquiv.pricing.primaryDisplayText}）</>
+          ))}。多以小容量年包或轻量月档切入，买前务必确认是一次掏全年还是按月付。
+        </li>
+        <li>
+          <strong>主流均衡梯队（{midEntryCohort.length} 家）：</strong>
+          {midEntryCohort.map((b, i) => (
+            <>{i > 0 ? '、' : ''}<a href={`#group-${b.slug}`}>{b.name}</a>（低位 {b.lowestMonthlyEquiv.pricing.primaryDisplayText}）</>
+          ))}。这是大多数日常办公与多端用户的核心备选池，各家档位梯度相对完整。
+        </li>
+        <li>
+          <strong>高配与专线门槛梯队（{highEntryCohort.length} 家）：</strong>
+          {highEntryCohort.map((b, i) => (
+            <>{i > 0 ? '、' : ''}<a href={`#group-${b.slug}`}>{b.name}</a>（低位 {b.lowestMonthlyEquiv.pricing.primaryDisplayText}）</>
+          ))}。起购账面较高但往往绑定更充足的月配额或专线定位，建议结合自身近三月峰值流量决定。
+        </li>
+      </ul>
+
+      <h2 id="analysis-breakeven">七、买断存量包回本周期与月均预算带</h2>
+      <p class="jdk-ana-lead">
+        全库合计收录 {breakEvenSummary.count} 档无到期清零的买断存量包（百元以内轻量备包 {breakEvenSummary.under100Count} 档、百至二百五十元主力备包 {breakEvenSummary.midCount} 档、高容量长期存量 {breakEvenSummary.highCount} 档）。若拿每月二十元常规续订作参照尺，这些买断档的回本周期横跨约 {breakEvenSummary.minMonths} 个月至 {breakEvenSummary.maxMonths} 个月：低频偶尔动用的人买存量最省心，月月稳定跑大流量的人仍应优先选周期订阅。各品牌的逐档回本测算已直接附在下方对应分组说明中。
+      </p>
+
+      <div class="jdk-notes-grid">
+        {budgetBuckets.map((b) => (
+          <div class="jdk-note-card">
+            <h3>{b.name}（{b.count} 档）</h3>
+            <p>{b.desc}</p>
+          </div>
+        ))}
+      </div>
+
+      <h2>八、四类典型读者的选购路线图</h2>
+      <div class="jdk-notes-grid">
+        {personaPaths.map((pp) => (
+          <div class="jdk-note-card">
+            <h3>{pp.who}（{pp.budget}）</h3>
+            <p>
+              {pp.strategy} <a href={pp.link}>{pp.linkText}</a>
+            </p>
+          </div>
+        ))}
+      </div>
+
+      <h2>九、现金流节奏与先试后锁原则</h2>
+      <p class="jdk-ana-lead">
+        页面把年费除以十二只是为了消除周期长度干扰、让横向扫表更直观，并非支持按月分期扣费。决定下手某款年包前，账户需要一次掏出全年总额；对还没亲测过的新平台，最稳的节奏永远是先用小额月付跑满完整一个月，摸清本地宽带与蜂窝网络匹配度、客户端更新顺手度以及工单回应速度后，再去考虑拉长周期锁定低月均成本。另外，无论选择哪个品牌，下单前都应自行截图保留当天的套餐说明、配额周期与退款条件，方便后续核对账单。
+      </p>
+
+      <h2 id="analysis-cases">十、四个极易读偏的真实计费案例与计算口径</h2>
+      <div class="jdk-notes-grid">
+        <div class="jdk-note-card">
+          <h3>案例 A：浮动区间标称（快狸）</h3>
+          <p>快狸年包注明每月三十至五十 GB 的区间范围。本账本拒绝拿上限虚压单价，统一保守采用三十 GB 下限推演每 GB 成本，留出安全边际更符合实际选购直觉。</p>
+        </div>
+        <div class="jdk-note-card">
+          <h3>案例 B：超轻入门月付（闪跃微光）</h3>
+          <p>微光五 GB 月包虽然总价只要八元，定位是极低频文字通讯与保活；一旦拿去拉高清流媒体，额度几天见底且单位成本偏高，并不适合当作日常主力。</p>
+        </div>
+        <div class="jdk-note-card">
+          <h3>案例 C：同价不同池（暮光与灵动）</h3>
+          <p>暮光加速与灵动云各有百元上下、标着七十 GB 的年付总池档，极易被误当成月刷六十 GB 的常规年包。其实二者整年可用量差了十倍开外，下单前必查配额说明。</p>
+        </div>
+        <div class="jdk-note-card">
+          <h3>案例 D：参考折后与账面原价区分</h3>
+          <p>全站只有环球梯附带八折测算值并保留划线原标（比如学生年包原标九十六、参考折后七十六点八）；另外十九家无论有无公开券码，均维持账面原额呈现，避免双重扣减。</p>
+        </div>
+      </div>
+
+      <ul class="jdk-formula-list jdk-mt-sm">
+        <li><strong>月度续订：</strong>单位流量成本 = 当期标价 ÷ 当月配额 GB。</li>
+        <li><strong>月刷型年包：</strong>月均支出 = 年费 ÷ 12；单位流量成本 = 年费 ÷（月配额 GB × 12）。</li>
+        <li><strong>整年共享总池：</strong>月均支出 = 年费 ÷ 12；单位流量成本 = 年费 ÷ 整年总 GB（绝不拆月）。</li>
+        <li><strong>买断存量包：</strong>不计算月均价格；单位流量成本 = 买断总价 ÷ 买断总 GB。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 下层：按 20 家品牌分组展示全部 78 档真实套餐（优化列序、消除机械邻接拼接、每档附独立测算提示） -->
+  <section id="brand-ledger" class="jdk-section jdk-ledger-wrap-sec">
+    <div class="jdk-container">
+      <div class="jdk-ledger-head">
+        <div>
+          <h2 class="jdk-ledger-title">二十家品牌分组明细（共 {enrichedRows.length} 档）</h2>
+          <p class="jdk-ledger-sub">每张分组卡含该品牌价差简评、协议与架构说明及全部真实归档档位，支持按周期按钮跨组即时筛选。</p>
+        </div>
+        <div class="jdk-filter-group" role="group" aria-label="按周期筛选">
+          <button type="button" class="jdk-filter-btn is-active" data-cycle="all">全部（{enrichedRows.length}）</button>
+          <button type="button" class="jdk-filter-btn" id="cycle-monthly" data-cycle="monthly">月付（{monthlyCount}）</button>
+          <button type="button" class="jdk-filter-btn" id="cycle-annual" data-cycle="annual">年付/弹性（{annualCount}）</button>
+          <button type="button" class="jdk-filter-btn" id="cycle-onetime" data-cycle="onetime">买断（{onetimeCount}）</button>
+        </div>
+      </div>
+
+      <div class="jdk-brand-ledger-list" id="jdk-pricing-table">
+        {brandsWithPlans.map((brand) => (
+          <article class="jdk-bp-group" id={`group-${brand.slug}`} data-brand-group={brand.slug}>
+            <div class="jdk-bp-head">
+              <div class="jdk-bp-title-row">
+                <span class="jdk-bp-rank">第 {String(brand.rank).padStart(2, '0')} 位</span>
+                <h3><a href={`/providers/${brand.slug}/`}>{brand.name}</a></h3>
+                <span class="jdk-bp-meta">在册 {brand.plans.length} 档 · 协议支持：{brand.protocols.join('、')} · 线路特征：{brand.lineType}</span>
+              </div>
+              <a href={`/providers/${brand.slug}/`} class="jdk-bp-link">档案详情 →</a>
+            </div>
+            <p class="jdk-bp-note">{buildBrandSpreadNote(brand)}</p>
+
+            <div class="jdk-bp-rows">
+              {brand.plans.map((p) => {
+                const cycleGroup = (p.billingCycle === 'annual' || p.quotaScope === 'annual_shared_pool') ? 'annual' : p.billingCycle;
+                return (
+                  <div class="jdk-bp-row" data-cycle-group={cycleGroup}>
+                    <div class="jdk-bp-rname">
+                      <span class="jdk-strong">{p.name}</span>
+                      <span class="jdk-bp-rcycle">{p.pricing.billingLabel}</span>
+                    </div>
+                    <div class="jdk-bp-rprice">
+                      <PriceDisplay pricing={p.pricing} compact={true} />
+                    </div>
+                    <div class="jdk-bp-runit">
+                      <span class="jdk-bp-unit-lbl">单位成本</span>
+                      <span class="jdk-mono jdk-bp-unit-val">{p.pricing.costPerGbDisplay}</span>
+                    </div>
+                    <div class="jdk-bp-rquota">
+                      <span class="jdk-bp-quota-main">{p.pricing.quotaLabel}</span>
+                      <span class="jdk-bp-quota-cue">{buildPlanCue(p, brand.slug)}</span>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <p class="jdk-footnote-note jdk-mt-sm">
+        以上全部数字均据归档参考快照整理，实际收费金额与优惠条件以付款确认画面为准。若有价格或配额变更线索，欢迎查看<a href="/contact/">勘误联系页</a>反馈。
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .jdk-jump-bar {
+    margin-top: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .jdk-jump-bar a {
+    padding: 5px 12px;
+    font-size: 0.84rem;
+    border: 1px solid var(--jdk-border-strong);
+    border-radius: var(--jdk-radius-xs);
+    background: var(--jdk-surface);
+    color: var(--jdk-ink);
+    text-decoration: none;
+  }
+  .jdk-jump-bar a:hover {
+    border-color: var(--jdk-accent);
+    color: var(--jdk-accent);
+  }
+  .jdk-section {
+    padding-top: 28px;
+  }
+  .jdk-ledger-notes h2 {
+    margin: 26px 0 10px;
+    font-family: var(--jdk-font-display);
+    font-size: 1.18rem;
+  }
+  .jdk-ledger-notes h2:first-child {
+    margin-top: 0;
+  }
+  .jdk-ana-lead {
+    margin: 0 0 14px;
+    font-size: 0.9rem;
+    line-height: 1.78;
+    color: var(--jdk-ink-secondary);
+    max-width: 78ch;
+  }
+  .jdk-pool-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .jdk-notes-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .jdk-note-card {
+    background: var(--jdk-surface);
+    border: 1px solid var(--jdk-border);
+    border-radius: var(--jdk-radius-sm);
+    padding: 16px;
+    min-width: 0;
+  }
+  .jdk-note-card h3 {
+    margin: 0 0 6px;
+    font-size: 0.96rem;
+    color: var(--jdk-accent);
+  }
+  .jdk-note-card p {
+    margin: 0;
+    font-size: 0.87rem;
+    line-height: 1.74;
+    color: var(--jdk-ink-secondary);
+  }
+  .jdk-formula-list {
+    margin: 0;
+    padding-left: 20px;
+    display: grid;
+    gap: 8px;
+    font-size: 0.9rem;
+    line-height: 1.72;
+    color: var(--jdk-ink-secondary);
+  }
+  .jdk-ledger-wrap-sec {
+    margin-top: 32px;
+    padding-top: 28px;
+    border-top: 2px solid var(--jdk-border-strong);
+  }
+  .jdk-ledger-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px 20px;
+    margin-bottom: 18px;
+  }
+  .jdk-ledger-title {
+    margin: 0 0 4px;
+    font-family: var(--jdk-font-display);
+    font-size: 1.32rem;
+  }
+  .jdk-ledger-sub {
+    margin: 0;
+    font-size: 0.87rem;
+    color: var(--jdk-ink-muted);
+  }
+  .jdk-filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .jdk-filter-btn {
+    padding: 5px 12px;
+    min-height: 36px;
+    border: 1px solid var(--jdk-border-strong);
+    border-radius: var(--jdk-radius-xs);
+    background: var(--jdk-surface);
+    color: var(--jdk-ink);
+    font-size: 0.84rem;
+    cursor: pointer;
+  }
+  .jdk-filter-btn.is-active {
+    background: var(--jdk-accent);
+    border-color: var(--jdk-accent);
+    color: #fff;
+  }
+  .jdk-brand-ledger-list {
+    display: grid;
+    gap: 16px;
+  }
+  .jdk-bp-group {
+    background: var(--jdk-surface);
+    border: 1px solid var(--jdk-border);
+    border-top: 2px solid var(--jdk-accent);
+    border-radius: var(--jdk-radius-sm);
+    padding: 16px;
+    min-width: 0;
+    scroll-margin-top: 84px;
+  }
+  .jdk-bp-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+    margin-bottom: 6px;
+  }
+  .jdk-bp-title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 10px;
+    min-width: 0;
+  }
+  .jdk-bp-rank {
+    font-family: var(--jdk-font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    background: var(--jdk-tray);
+    border: 1px solid var(--jdk-border);
+    border-radius: var(--jdk-radius-xs);
+    white-space: nowrap;
+  }
+  .jdk-bp-title-row h3 {
+    margin: 0;
+    font-family: var(--jdk-font-display);
+    font-size: 1.08rem;
+  }
+  .jdk-bp-title-row h3 a {
+    color: var(--jdk-ink);
+    text-decoration: none;
+  }
+  .jdk-bp-title-row h3 a:hover {
+    color: var(--jdk-accent);
+  }
+  .jdk-bp-meta {
+    font-size: 0.79rem;
+    color: var(--jdk-ink-muted);
+    overflow-wrap: anywhere;
+  }
+  .jdk-bp-link {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--jdk-accent);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .jdk-bp-link:hover {
+    text-decoration: underline;
+  }
+  .jdk-bp-note {
+    margin: 0 0 12px;
+    font-size: 0.84rem;
+    line-height: 1.64;
+    color: var(--jdk-ink-secondary);
+  }
+  .jdk-bp-rows {
+    border-top: 1px solid var(--jdk-border);
+  }
+  .jdk-bp-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.15fr) minmax(0, 0.72fr) minmax(0, 1.4fr);
+    gap: 8px 14px;
+    align-items: center;
+    padding: 11px 4px;
+    border-bottom: 1px dashed var(--jdk-border);
+    font-size: 0.87rem;
+    min-width: 0;
+  }
+  .jdk-bp-row:last-child {
+    border-bottom: 0;
+  }
+  .jdk-bp-rname {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .jdk-bp-rcycle {
+    font-size: 0.72rem;
+    padding: 1px 5px;
+    border-radius: var(--jdk-radius-xs);
+    background: var(--jdk-tray);
+    color: var(--jdk-ink-secondary);
+    white-space: nowrap;
+  }
+  .jdk-bp-runit {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+  .jdk-bp-unit-lbl {
+    font-size: 0.7rem;
+    color: var(--jdk-ink-muted);
+  }
+  .jdk-bp-unit-val {
+    color: var(--jdk-accent);
+    font-weight: 700;
+    font-size: 0.85rem;
+  }
+  .jdk-bp-rquota {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .jdk-bp-quota-main {
+    font-size: 0.83rem;
+    color: var(--jdk-ink);
+  }
+  .jdk-bp-quota-cue {
+    font-size: 0.76rem;
+    color: var(--jdk-ink-muted);
+    line-height: 1.45;
+  }
+  .jdk-strong {
+    font-weight: 600;
+    color: var(--jdk-ink);
+  }
+  .jdk-mt-sm {
+    margin-top: 14px;
+  }
+  @media (max-width: 860px) {
+    .jdk-pool-grid,
+    .jdk-notes-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .jdk-bp-row {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 6px 10px;
+    }
+    .jdk-bp-runit {
+      text-align: right;
+    }
+    .jdk-bp-rquota {
+      grid-column: 1 / -1;
+      padding-top: 2px;
+    }
+  }
+</style>
